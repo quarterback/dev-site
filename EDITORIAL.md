@@ -54,14 +54,16 @@ Set by Ron, 7 November 2026. Every edit to any of the three sites keeps this:
 
 ## Writing mechanics
 
+For new public-facing copy, use AP style (29 November 2026). Use AP date abbreviations with specific dates, spell out month names when used alone with a year, omit the serial comma in simple series and retain it where necessary for clarity. Preserve official names and published titles. Use first person and contractions on .dev. Lead with present work and documented contributions. Each research area should have evidence from teaching, published writing, speaking or completed work. Related fields can appear as secondary subject terms; do not present them as credentials. Remove generic claims, filler, forced contrasts, rhetorical triplets and promotional summaries. Apply the no-ai-slop/humanizer review before shipping. Preserve personal voice and do not invent evidence.
+
 Conventions taken from Ron's existing corpus, not imposed on it.
 
 | Convention | Ruling | Why |
 | --- | --- | --- |
 | Contractions | Use them in first person | Every first-person page already does: "I'm a systems designer", "Build what's missing". Copy without them reads as written by someone else. This is the fastest tell that an agent wrote a section. |
 | Em dashes | Allowed | Used throughout the corpus by choice. `STYLE-04` is **off** in `.editorial.json` for this reason; it alone produced 94% of the findings on first run. The humanizer skill defers to the writer's sample on dashes, and this is the sample. |
-| Dates | Day first: "22 October 2026" | Every colophon and the career register use it. `STYLE-05` is **off** for this reason. Keep `talks.html` style dates ("Sep. 2025") as they are. |
-| Serial comma | Use it | "content strategy, information architecture, digital services, governance, and delivery leadership". |
+| Dates | AP style for new public copy | Preserve historical titles and archived pages. |
+| Serial comma | AP style | Omit in simple series; use where needed for clarity. |
 | Headings | Sentence case, name the subject | `STYLE-07` is on. A heading reading "Overview" fails it, and should. |
 | Numbers | Spell out in prose where the corpus does ("more than a hundred people signed up"), figures where precision is the point ("more than 40 designers", "400+ engagements") | Both patterns are already in use and both are deliberate. |
 | Person | First person on the live pages, third person in meta descriptions and OG tags | Already the split across all three sites. |
