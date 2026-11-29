@@ -23,7 +23,6 @@
 <meta name="twitter:image" content="https://ronbronson.dev/assets/dev-ron-mic.jpg" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/gallery/PPNeueMontreal-Extrabold.woff2" crossorigin />
 <link rel="stylesheet" href="assets/workshop.css" />
-<script>try { if (localStorage.getItem("rb-theme") === "coffee") document.documentElement.setAttribute("data-theme", "coffee"); } catch (e) {}</script>
 <style>
   .research-affiliation { margin-top: 16px; font-size: 17px; }
   .research-index { margin-top: 24px; border-top: 1px solid var(--soft); }
@@ -39,6 +38,10 @@
     .research-talks li { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
+<link rel="stylesheet" href="assets/research.css" />
+<meta name="theme-color" content="#1f2bff" />
+<script>try{if(sessionStorage.getItem("rb-dissolve")){document.documentElement.classList.add("dissolving");setTimeout(function(){document.documentElement.classList.remove("dissolving")},1000)}}catch(e){}</script>
+<script src="assets/dissolve.js" defer></script>
 </head>
 <body>
 <div class="w-wrap">
@@ -47,7 +50,7 @@
   <header class="top">
     <div class="top__in g">
       <a class="top__name" href="#top">Ron Bronson</a>
-      <nav aria-label="Main navigation"><a href="#research">Research</a><a href="#writing">Writing</a><a href="#talks">Talks</a><a href="#contact" data-contact>Contact</a><span class="sw" role="group" aria-label="Colour theme"><button type="button" class="sw--snow" data-theme-pick="snow" aria-pressed="true" aria-label="Snow theme" title="Snow"></button><button type="button" class="sw--coffee" data-theme-pick="coffee" aria-pressed="false" aria-label="Coffee theme" title="Coffee"></button></span></nav>
+      <nav aria-label="Main navigation"><a href="#research">Research</a><a href="#writing">Writing</a><a href="#talks">Talks</a><a href="projects.html" data-dissolve="room">Projects</a><a href="#contact" data-contact>Contact</a></nav>
     </div>
   </header>
 
@@ -118,34 +121,15 @@
     </div>
     <div>
       <h2>Colophon, with digressions</h2>
-      <p><b>Type</b> PP Neue Montreal, Switzer, IBM Plex Mono</p>
-      <p><b>Built with</b> HTML, CSS, JavaScript, SVG</p>
+      <p><b>Type</b> IBM Plex Sans Condensed, IBM Plex Mono, PP Neue Montreal</p>
+      <p><b>Built with</b> HTML, CSS, JavaScript, SVG, canvas</p>
       <p><b>Embeds</b> YouTube</p>
-      <p><b>Colorways</b> Snow and Coffee</p>
+      <p><b>Color</b> Cobalt, white and lime</p>
       <p><b>Hosting</b> GitHub, Vercel</p>
       <p class="digression" id="digression">Inexplicably, a Green Bay Packers shareholder.</p>
     </div>
   </footer>
 
-  <script>
-    /* Colour theme: the two swatches in the top bar set data-theme on
-       <html> and remember the pick. The head script applies it early. */
-    (function () {
-      var root = document.documentElement;
-      var btns = document.querySelectorAll("[data-theme-pick]");
-      function sync() {
-        var cur = root.getAttribute("data-theme") || "snow";
-        for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-theme-pick") === cur ? "true" : "false");
-      }
-      for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", function () {
-        var t = this.getAttribute("data-theme-pick");
-        if (t === "snow") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", t);
-        try { localStorage.setItem("rb-theme", t); } catch (e) {}
-        sync();
-      });
-      sync();
-    })();
-  </script>
   <script>
     /* Digressions — one aside, picked at random per load (never the same
        one twice in a row). Add or edit entries in DIGRESSIONS; the footer

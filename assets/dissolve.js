@@ -10,10 +10,7 @@
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function colourFor(target) {
-    if (target === "room") return "#1f2bff";
-    var coffee = false;
-    try { coffee = localStorage.getItem("rb-theme") === "coffee"; } catch (e) {}
-    return coffee ? "#432818" : "#fffbfa";
+    return "#1f2bff";
   }
 
   function run(colour, clearing, done) {

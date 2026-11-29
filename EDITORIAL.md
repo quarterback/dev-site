@@ -7,7 +7,7 @@ This document belongs to Ron Bronson. His latest explicit instruction takes prec
 - Publisher and author: Ron Bronson.
 - Primary readers: people interested in critical urbanism, economic sociology, civilian mission engineering, sociotechnical systems, resilience, repair, and speculative computation.
 - The homepage introduces the research interests and connects readers with existing writing, talks, and independent inquiry. Software may support an inquiry but is not the primary subject of the site.
-- Preserve existing project pages, tool pages, arcade, and published URLs. Do not promote the project catalogue, arcade, tools, or pull tab from the homepage or primary navigation. The former homepage is preserved at `workshop-archive.html`.
+- Preserve existing project pages, tool pages, arcade, and published URLs. Keep a Projects link in the homepage navigation, pointing to the original interactive projects room. Do not feature the project catalogue, arcade, tools or pull tab on the homepage. Preserve the room's interactive graphics, models and transitions. The research homepage uses the Projects room's original cobalt, white and lime palette and IBM Plex typography. The former homepage is preserved at `workshop-archive.html`.
 - Sideline Engineering is at `blog.ronbronson.dev`; the other publication is at `blog.ronbronson.com`. Preserve original link hosts.
 
 ## Voice and register
