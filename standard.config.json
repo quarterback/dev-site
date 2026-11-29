@@ -1,8 +1,8 @@
 {
   "publication": {
     "url": "https://ronbronson.dev",
-    "name": "Ron Bronson — Design Engineer",
-    "description": "Ron Bronson's technical and applied R&D site: schemas, decision models, simulations, tools and working software for messy 0-to-1 problems.",
+    "name": "Ron Bronson — Independent research",
+    "description": "Ron Bronson is a startup founder and assistant professor of practice at the University of Michigan. His work covers critical urbanism, consequence design, public mechanics, mission engineering and speculative computation.",
     "icon": "favicon.png",
     "preferences": {
       "showInDiscover": true

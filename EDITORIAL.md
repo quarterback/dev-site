@@ -4,11 +4,11 @@ This document belongs to Ron Bronson. His latest explicit instruction takes prec
 
 ## Purpose and audience
 
-- **Publisher or author:** Ron Bronson.
-- **Primary readers and tasks:** engineers, and people checking whether he builds or only talks. Someone who followed a link from a project, a conference organiser confirming he ships, a collaborator evaluating a protocol experiment.
-- **What this publication should help people accomplish:** find a working thing, understand the problem it solves, and see what his own contribution to it was.
-- **Source of approved product facts:** each project's own page in `projects/`, and `atproto/index.html` for protocol work status.
-- **This site's blog is Sideline Engineering, at `blog.ronbronson.dev`.** `blog.ronbronson.com` is the other publication and its posts 404 here. Never swap one host for the other in a URL; check the post exists where you are pointing.
+- Publisher and author: Ron Bronson.
+- Primary readers: people interested in critical urbanism, economic sociology, civilian mission engineering, sociotechnical systems, resilience, repair, and speculative computation.
+- The homepage introduces the research interests and connects readers with existing writing, talks, and independent inquiry. Software may support an inquiry but is not the primary subject of the site.
+- Preserve existing project pages, tool pages, arcade, and published URLs. Keep a Projects link in the homepage navigation, pointing to the original interactive projects room. Do not feature the project catalogue, arcade, tools or pull tab on the homepage. Preserve the room's interactive graphics, models and transitions. The research homepage uses the Projects room's original cobalt, white and lime palette and IBM Plex typography. The former homepage is preserved at `workshop-archive.html`.
+- Sideline Engineering is at `blog.ronbronson.dev`; the other publication is at `blog.ronbronson.com`. Preserve original link hosts.
 
 ## Voice and register
 
@@ -28,7 +28,7 @@ Short sentences, no staging, and a fact at the end that only he could supply. Th
 
 | Type | Reader question and job | Required sections | Primary source |
 | --- | --- | --- | --- |
-| Home | "What has he actually shipped?" | the catalogue, each card with status, audience, and his contribution | the project pages |
+| Home | "What does he investigate and write about?" | introduction, research interests, selected writing and talks | existing writing, talks, and Ron’s stated research interests |
 | Project | "How does this work and what did he decide?" | problem, model, what shipped, what changed after release | the project itself |
 
 ## The specs rows, and the one that is missing
@@ -37,22 +37,24 @@ Each project card carries `Status`, `Audience`, and `My contribution`. There is 
 
 `Status` is a claim about the world. "Live" means live today. Check it before a release, and change it when a project goes quiet.
 
-**This site is a campaign, not a personal site.** It argues one thing, "Problems are designed", and the games, simulations, live exercises and software on it are the record behind that claim. Every section should read as evidence for it, and the page ends with an ask. The service practice belongs on ronbronson.design; the person belongs on ronbronson.com. Set by Ron on 5 November 2026.
+**This is Ron's independent research and writing site.** The home page emphasizes sustained intellectual interests. The professional practice belongs on ronbronson.design; the personal introduction belongs on ronbronson.com. Set by Ron on 29 November 2026.
 
 ## Identity across the three sites
 
 Set by Ron, 7 November 2026. Every edit to any of the three sites keeps this:
 
 - Ron is a designer, a technology executive, and a hands-on AI practitioner, all in the present tense.
-- Name multi-agent orchestration, context engineering, and agent tooling explicitly, alongside UX, service design, information architecture, and content design. Masthead also spells out human-computer interaction (HCI).
-- Describe what he directs, builds, and tests. Keep Michigan, 18F, and Vloora prominent.
+- Name technical methods when relevant to an inquiry. Do not turn the .dev homepage into a technical capability catalogue.
+- On .dev, emphasize research questions and published work. Mention institutional affiliations when relevant and current.
 - Support technical claims with specific workflows and artifacts, and keep the broader range of his work visible.
-- The test: a visitor to any one site can tell what kind of designer he is, see that he still practices, and see how his responsibility and thinking have grown.
+- The .dev test: a reader can identify Ron’s research interests and find existing writing or talks without browsing a software catalogue.
 - New copy goes through the humanizer pass and prosekeep before it ships.
 - No placeholders on any page. If the content doesn't exist, delete the reference.
 - Voice: ronbronson.design is written in the third person; ronbronson.dev and masthead are written in the first person, with contractions. Meta descriptions and OG tags are third person on all three. Set by Ron, 7 November 2026.
 
 ## Writing mechanics
+
+For new public-facing copy, use AP style (Nov. 29, 2026). Use AP date abbreviations with specific dates, spell out month names when used alone with a year, omit the serial comma in simple series and retain it where necessary for clarity. Preserve official names and published titles. Use first person and contractions on .dev. Lead with present work and documented contributions. Avoid institution, institutions and institutional as generic stand-ins for governments, agencies, companies, public services, rules or systems. Name the actual actor or mechanism. Each research area should have evidence from teaching, published writing, speaking or completed work. Related fields can appear as secondary subject terms; do not present them as credentials. Remove generic claims, filler, forced contrasts, rhetorical triplets and promotional summaries. Apply the no-ai-slop/humanizer review before shipping. Preserve personal voice and do not invent evidence.
 
 Conventions taken from Ron's existing corpus, not imposed on it.
 
@@ -60,8 +62,8 @@ Conventions taken from Ron's existing corpus, not imposed on it.
 | --- | --- | --- |
 | Contractions | Use them in first person | Every first-person page already does: "I'm a systems designer", "Build what's missing". Copy without them reads as written by someone else. This is the fastest tell that an agent wrote a section. |
 | Em dashes | Allowed | Used throughout the corpus by choice. `STYLE-04` is **off** in `.editorial.json` for this reason; it alone produced 94% of the findings on first run. The humanizer skill defers to the writer's sample on dashes, and this is the sample. |
-| Dates | Day first: "22 October 2026" | Every colophon and the career register use it. `STYLE-05` is **off** for this reason. Keep `talks.html` style dates ("Sep. 2025") as they are. |
-| Serial comma | Use it | "content strategy, information architecture, digital services, governance, and delivery leadership". |
+| Dates | AP style for new public copy | Preserve historical titles and archived pages. |
+| Serial comma | AP style | Omit in simple series; use where needed for clarity. |
 | Headings | Sentence case, name the subject | `STYLE-07` is on. A heading reading "Overview" fails it, and should. |
 | Numbers | Spell out in prose where the corpus does ("more than a hundred people signed up"), figures where precision is the point ("more than 40 designers", "400+ engagements") | Both patterns are already in use and both are deliberate. |
 | Person | First person on the live pages, third person in meta descriptions and OG tags | Already the split across all three sites. |
@@ -79,7 +81,7 @@ Conventions taken from Ron's existing corpus, not imposed on it.
 
 **Decisions an agent may not revise on its own:**
 
-- Positioning. Which of the three sites makes which argument is set by rule 7 of the 25 October editorial reference: masthead is the person and the worldview, `.design` is a service practice, `.dev` is a campaign for "Problems are designed", with shipped software as its proof (changed by Ron, 5 November 2026).
+- Positioning. Masthead is the personal introduction; .design is the professional practice and record; .dev is the independent research and writing platform. The 29 November 2026 direction supersedes the earlier shipped-software campaign.
 - Any claim of authority held: headcount set, hiring approved, who he advised, what he was accountable for.
 - Any project's status. "Live" is a claim about the world, not a style choice.
 - Any number. A figure may be carried from existing copy or from the career register. It may not be rounded, upgraded, or invented.
