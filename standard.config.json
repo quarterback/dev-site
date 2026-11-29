@@ -1,8 +1,8 @@
 {
   "publication": {
     "url": "https://ronbronson.dev",
-    "name": "Ron Bronson — Design Engineer",
-    "description": "Ron Bronson's technical and applied R&D site: schemas, decision models, simulations, tools and working software for messy 0-to-1 problems.",
+    "name": "Ron Bronson — Independent research",
+    "description": "Ron Bronson writes about critical urbanism, sociotechnical systems, civilian mission engineering, infrastructure repair, and speculative computation.",
     "icon": "favicon.png",
     "preferences": {
       "showInDiscover": true

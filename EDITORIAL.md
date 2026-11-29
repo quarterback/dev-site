@@ -4,11 +4,11 @@ This document belongs to Ron Bronson. His latest explicit instruction takes prec
 
 ## Purpose and audience
 
-- **Publisher or author:** Ron Bronson.
-- **Primary readers and tasks:** engineers, and people checking whether he builds or only talks. Someone who followed a link from a project, a conference organiser confirming he ships, a collaborator evaluating a protocol experiment.
-- **What this publication should help people accomplish:** find a working thing, understand the problem it solves, and see what his own contribution to it was.
-- **Source of approved product facts:** each project's own page in `projects/`, and `atproto/index.html` for protocol work status.
-- **This site's blog is Sideline Engineering, at `blog.ronbronson.dev`.** `blog.ronbronson.com` is the other publication and its posts 404 here. Never swap one host for the other in a URL; check the post exists where you are pointing.
+- Publisher and author: Ron Bronson.
+- Primary readers: people interested in critical urbanism, economic sociology, civilian mission engineering, sociotechnical systems, resilience, repair, and speculative computation.
+- The homepage introduces the research interests and connects readers with existing writing, talks, and independent inquiry. Software may support an inquiry but is not the primary subject of the site.
+- Preserve existing project pages, tool pages, arcade, and published URLs. Do not promote the project catalogue, arcade, tools, or pull tab from the homepage or primary navigation. The former homepage is preserved at `workshop-archive.html`.
+- Sideline Engineering is at `blog.ronbronson.dev`; the other publication is at `blog.ronbronson.com`. Preserve original link hosts.
 
 ## Voice and register
 
@@ -28,7 +28,7 @@ Short sentences, no staging, and a fact at the end that only he could supply. Th
 
 | Type | Reader question and job | Required sections | Primary source |
 | --- | --- | --- | --- |
-| Home | "What has he actually shipped?" | the catalogue, each card with status, audience, and his contribution | the project pages |
+| Home | "What does he investigate and write about?" | introduction, research interests, selected writing and talks | existing writing, talks, and Ron’s stated research interests |
 | Project | "How does this work and what did he decide?" | problem, model, what shipped, what changed after release | the project itself |
 
 ## The specs rows, and the one that is missing
@@ -37,17 +37,17 @@ Each project card carries `Status`, `Audience`, and `My contribution`. There is 
 
 `Status` is a claim about the world. "Live" means live today. Check it before a release, and change it when a project goes quiet.
 
-**This site is a campaign, not a personal site.** It argues one thing, "Problems are designed", and the games, simulations, live exercises and software on it are the record behind that claim. Every section should read as evidence for it, and the page ends with an ask. The service practice belongs on ronbronson.design; the person belongs on ronbronson.com. Set by Ron on 5 November 2026.
+**This is Ron's independent research and writing site.** The home page emphasizes sustained intellectual interests. The professional practice belongs on ronbronson.design; the personal introduction belongs on ronbronson.com. Set by Ron on 29 November 2026.
 
 ## Identity across the three sites
 
 Set by Ron, 7 November 2026. Every edit to any of the three sites keeps this:
 
 - Ron is a designer, a technology executive, and a hands-on AI practitioner, all in the present tense.
-- Name multi-agent orchestration, context engineering, and agent tooling explicitly, alongside UX, service design, information architecture, and content design. Masthead also spells out human-computer interaction (HCI).
-- Describe what he directs, builds, and tests. Keep Michigan, 18F, and Vloora prominent.
+- Name technical methods when relevant to an inquiry. Do not turn the .dev homepage into a technical capability catalogue.
+- On .dev, emphasize research questions and published work. Mention institutional affiliations when relevant and current.
 - Support technical claims with specific workflows and artifacts, and keep the broader range of his work visible.
-- The test: a visitor to any one site can tell what kind of designer he is, see that he still practices, and see how his responsibility and thinking have grown.
+- The .dev test: a reader can identify Ron’s research interests and find existing writing or talks without browsing a software catalogue.
 - New copy goes through the humanizer pass and prosekeep before it ships.
 - No placeholders on any page. If the content doesn't exist, delete the reference.
 - Voice: ronbronson.design is written in the third person; ronbronson.dev and masthead are written in the first person, with contractions. Meta descriptions and OG tags are third person on all three. Set by Ron, 7 November 2026.
@@ -79,7 +79,7 @@ Conventions taken from Ron's existing corpus, not imposed on it.
 
 **Decisions an agent may not revise on its own:**
 
-- Positioning. Which of the three sites makes which argument is set by rule 7 of the 25 October editorial reference: masthead is the person and the worldview, `.design` is a service practice, `.dev` is a campaign for "Problems are designed", with shipped software as its proof (changed by Ron, 5 November 2026).
+- Positioning. Masthead is the personal introduction; .design is the professional practice and record; .dev is the independent research and writing platform. The 29 November 2026 direction supersedes the earlier shipped-software campaign.
 - Any claim of authority held: headcount set, hiring approved, who he advised, what he was accountable for.
 - Any project's status. "Live" is a claim about the world, not a style choice.
 - Any number. A figure may be carried from existing copy or from the career register. It may not be rounded, upgraded, or invented.
