@@ -78,3 +78,5 @@
 **Instruction.** Ron: "Get rid of the jargon and you can just lead with AX posts if needed but i'm not sure how useful it is".
 
 **Change.** The Agent experience section and its four headings are gone. Its two blog posts now open the Writing and talks list: Who Holds the Pen? (January 2026) and Context Engineering for LLMs Starts With Systems, Not Prompts (June 2025). The Vloora post on decision models left the page, because its publication date was unclear in the Vloora source and the list needs one. The order is now introduction, open source and developer tools, research and practice, writing and talks. `EDITORIAL.md` matches. Checked at 1440 and on iPhone 14 emulation.
+
+**Follow up.** Ron: "Get rid of the second graf re building open source tools because its already there. Get rid of technology and everyday life. Its not adding anything". Both are gone. The introduction now opens on the Zeroback line. The page keeps an `<h1>` reading "Ron Bronson" for screen readers and search, hidden from view, so the heading order still starts at level one. Checked at 1440 and on iPhone 14 emulation.
