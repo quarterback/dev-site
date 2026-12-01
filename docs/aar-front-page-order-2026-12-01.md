@@ -62,3 +62,13 @@
 **Instruction.** Ron: "Get rid of selected software on this page its distracting".
 
 **Change.** The Selected software section is gone from the front page, along with its All projects and Arcade links. The projects stay one click away through Projects in the nav. The order is now introduction, open source and developer tools, agent experience, research and practice, writing and talks, and `EDITORIAL.md` says the same. Checked at 1440 and on iPhone 14 emulation, with no errors and no horizontal scroll.
+
+## Addendum: introduction trimmed
+
+**Instruction.** Ron:
+- Cut "where I teach interaction design and public mechanics". The title should read assistant professor of practice in urban technology at the University of Michigan Taubman College of Architecture and Urban Planning.
+- Drop "My work on agent experience covers context engineering, multi-agent orchestration, delegated authority and human oversight. I also build simulation engines, statistical models and applications across sports, economics and public administration."
+- Drop "My background includes front-end engineering, information architecture, design systems and product development."
+- The opening line becomes: "I'm a service-first product designer, software developer and founder of Zeroback, a totally free membership management platform for nonprofits and associations."
+
+**Change.** All four, in his words. I corrected the typos in his message and kept AP style. The Agent experience section below the introduction still uses the four topic headings (context engineering, multi-agent orchestration, delegated authority, human oversight); he cut them from the introduction only. Checked at 1440 and on iPhone 14 emulation.
