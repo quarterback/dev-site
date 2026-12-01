@@ -48,3 +48,9 @@
 - A later pass could add a small script that reads versions from the registry so the page cannot drift.
 
 **Trace:** none reconciled; this record is from the session transcript.
+
+## Addendum: the nav
+
+**Instruction.** Ron: "i dont want anchors in the nav! Link to the dev blog, projects and github and maybe ronbronson.design".
+
+**Change.** The nav no longer jumps to sections on the page. It links to Projects (`projects.html`, keeping the dissolve into the cobalt room), Blog (`blog.ronbronson.dev`), GitHub (`github.com/quarterback`) and Design (`ronbronson.design`). The labels match the Projects page's own nav. Contact left the nav; Email stays in the links under the introduction and in the footer. Checked at 1440 and on iPhone 14 emulation, with no errors and no horizontal scroll.
