@@ -72,3 +72,9 @@
 - The opening line becomes: "I'm a service-first product designer, software developer and founder of Zeroback, a totally free membership management platform for nonprofits and associations."
 
 **Change.** All four, in his words. I corrected the typos in his message and kept AP style. The Agent experience section below the introduction still uses the four topic headings (context engineering, multi-agent orchestration, delegated authority, human oversight); he cut them from the introduction only. Checked at 1440 and on iPhone 14 emulation.
+
+## Addendum: Agent experience section removed
+
+**Instruction.** Ron: "Get rid of the jargon and you can just lead with AX posts if needed but i'm not sure how useful it is".
+
+**Change.** The Agent experience section and its four headings are gone. Its two blog posts now open the Writing and talks list: Who Holds the Pen? (January 2026) and Context Engineering for LLMs Starts With Systems, Not Prompts (June 2025). The Vloora post on decision models left the page, because its publication date was unclear in the Vloora source and the list needs one. The order is now introduction, open source and developer tools, research and practice, writing and talks. `EDITORIAL.md` matches. Checked at 1440 and on iPhone 14 emulation.
