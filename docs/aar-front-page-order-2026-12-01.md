@@ -1,0 +1,50 @@
+# Agent Action Record: dev-site front page reordered around open source and agent experience (1 December 2026)
+
+**Review date:** 2026-12-01
+**Reviewed by:** agent self-review
+**Agent / system:** Claude Code (cloud session)
+**Task or period under review:** Rewriting `index.html` to Ron's new order and introduction
+**Accountable human (name or role):** Ron Bronson, site owner
+
+## 1. Intent: what was supposed to happen
+**Instruction given (actual wording, excerpts):** "I want to redo the dev-site order and language so its more clear and puts the right projects in front of people and cuts the fluff." It gave a four-paragraph introduction to use. "Immediately below the introduction, I would establish a dedicated Open source & developer tools section." Four starting tools: Closedtab, Prosekeep, Red Pen Editor, PBBG Content Schema. "Each entry should link to its GitHub repository, npm package and documentation where available. Package installation commands, release versions and supported environments." The order: Introduction, Open source & developer tools, Selected software, AI research & engineering, Research & practice, Writing & talks. "I would also put GitHub and npm alongside your primary contact links near the top of the page." "I haven't verified the complete package inventory or current release versions." Then: "Agent experience!"
+**Success defined in advance as:** the page follows that order, uses his introduction, and lists tools with checked install commands, versions and links.
+**Authority granted to the agent:** edit dev-site on a branch and open a PR. Not merging.
+**Out of scope:** the Projects page, the project pages, other sites.
+
+## 2. Action: what actually happened
+1. Branched `claude/friendly-allen-7u5gyo` from `origin/main` at d06e33d.
+2. Checked the npm registry for packages maintained by `ronbronson`. There are four: closedtab 0.5.0, prosekeep 0.3.0, red-pen-editor 0.2.1 and plain-language-default 0.1.0. All need Node.js 20 or later where an engine is declared. Install commands come from each package's README. PBBG Content Schema is not on npm; its version (0.6.0) comes from its project page.
+3. Rewrote the front page:
+   - **Introduction:** Ron's four paragraphs. Zeroback links to zeroback.app (its title is "Zeroback: Activate your members"). A row under it links GitHub, npm (the `~ronbronson` profile), Email, LinkedIn and Bluesky.
+   - **Open source and developer tools:** five entries, each with a description, install command where there is one, version, runtime, and GitHub, npm and Docs links. Docs points at the project page on this site where one exists.
+   - **Selected software:** Viperball, Play To Clinch, Oregon HS Tennis Power Rankings, Occupant Indices, Cap Buffet and Mallo, using the one-line descriptions from the Projects page, then links to All projects and Arcade.
+   - **Agent experience:** context engineering, multi-agent orchestration, delegated authority and human oversight, in the order of his introduction, each tied to a post or a tool.
+   - **Research and practice:** the four existing entries. The decision-models link moved to Agent experience.
+   - **Writing and talks:** the old Writing and Talks sections in one. The two agent posts moved to Agent experience.
+   - The nav, title and descriptions now match.
+4. Updated `EDITORIAL.md`: the home row of the page table and the positioning line now record this order.
+5. Checked with Playwright at 1440 and on iPhone 14 emulation (no errors, no horizontal scroll, no install command overflowing), and ran `npx prosekeep@0.3.0 check index.html` (0 mechanical findings).
+
+## 3. Judgment: decisions the agent made alone
+- **"Agent experience!"** was read as the name for the section Ron called "AI research & engineering".
+- **Plain Language Default added** as a fifth tool. It is his on npm and is a skill, CLI and MCP server. Remove it if he wants only the four.
+- **Descriptions.** ClosedTab and PBBG Content Schema keep his lines. Prosekeep ("Writing and editorial workflow tooling") and Red Pen Editor ("Software for editorial workflows and revision") got concrete lines from their own package descriptions, since the instruction was to cut fluff.
+- **AP style** on his introduction: "Assistant Professor of Practice" lowercased after the name, "$50M+" written "$50 million-plus", and "&" in the headings written as "and".
+- **Agent experience copy** states only what the sources show: the post titles and dates, what ClosedTab records, Vloora requiring it, and Coalition built with coding agents. Two paraphrases of post arguments were cut because the policy holds interpretations until Ron confirms them.
+- **The nav** lost its Projects link; All projects now sits under Selected software.
+- **The old introduction's line** about starting the Expeditionary Digital Service and a delivery school is gone, because Ron's new introduction replaces it.
+
+## 4. Deviation
+- PBBG Content Schema has no install command shown. Its page says an agent installs it with one command but does not give the command.
+- The GitHub repository links could not be opened from this session (the network proxy answered 403). They are taken from each package's npm metadata.
+
+## 5. Consequence and risk
+- Versions will go stale when packages are released. `EDITORIAL.md` now says to update them.
+- If the red-pen-editor or plain-as-day repositories are private, those GitHub links 404 for visitors.
+
+## 6. Change: what should happen next
+- Ron confirms the fifth tool, the two rewritten descriptions, the AP edits to his introduction, and the PBBG install command.
+- A later pass could add a small script that reads versions from the registry so the page cannot drift.
+
+**Trace:** none reconciled; this record is from the session transcript.
