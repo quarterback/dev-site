@@ -56,3 +56,9 @@
 **Change.** The nav no longer jumps to sections on the page. It links to Projects (`projects.html`, keeping the dissolve into the cobalt room), Blog (`blog.ronbronson.dev`), GitHub (`github.com/quarterback`) and Design (`ronbronson.design`). The labels match the Projects page's own nav. Contact left the nav; Email stays in the links under the introduction and in the footer. Checked at 1440 and on iPhone 14 emulation, with no errors and no horizontal scroll.
 
 **Follow up.** Ron: "Github as an icon and a contact in the nav too". The nav is now Projects, Blog, Design, Contact and a GitHub icon (the footer's GitHub mark at 20px, labeled "GitHub" for screen readers). Contact uses the site's `data-contact` handler, which opens a new email, the same as the footer's email icon. Checked at 1440 and on iPhone 14 emulation.
+
+## Addendum: Selected software removed
+
+**Instruction.** Ron: "Get rid of selected software on this page its distracting".
+
+**Change.** The Selected software section is gone from the front page, along with its All projects and Arcade links. The projects stay one click away through Projects in the nav. The order is now introduction, open source and developer tools, agent experience, research and practice, writing and talks, and `EDITORIAL.md` says the same. Checked at 1440 and on iPhone 14 emulation, with no errors and no horizontal scroll.
