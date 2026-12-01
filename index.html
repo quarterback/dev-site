@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon.png" type="image/png" sizes="any" />
-<title>Ron Bronson | Critical urbanism, public mechanics and mission engineering</title>
-<meta name="description" content="Ron Bronson is a startup founder and assistant professor of practice at the University of Michigan. His work covers critical urbanism, consequence design, public mechanics, mission engineering and speculative computation." />
+<title>Ron Bronson | Product designer, software developer and founder of Zeroback</title>
+<meta name="description" content="Ron Bronson is a product designer, software developer and founder of Zeroback. He publishes open-source npm packages, MCP servers, command-line tools and skills for AI coding agents, and teaches urban technology at the University of Michigan." />
 <link rel="canonical" href="https://ronbronson.dev/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Ron Bronson" />
-<meta property="og:title" content="Ron Bronson | Critical urbanism, public mechanics and mission engineering" />
-<meta property="og:description" content="Ron Bronson is a startup founder and assistant professor of practice at the University of Michigan. His work covers critical urbanism, consequence design, public mechanics, mission engineering and speculative computation." />
+<meta property="og:title" content="Ron Bronson | Product designer, software developer and founder of Zeroback" />
+<meta property="og:description" content="Ron Bronson is a product designer, software developer and founder of Zeroback. He publishes open-source npm packages, MCP servers, command-line tools and skills for AI coding agents, and teaches urban technology at the University of Michigan." />
 <meta property="og:url" content="https://ronbronson.dev/" />
 <meta property="og:image" content="https://ronbronson.dev/assets/dev-ron-mic.jpg" />
 <meta property="og:image:width" content="1400" />
 <meta property="og:image:height" content="933" />
 <meta property="og:image:alt" content="Ron Bronson speaking into a microphone." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Ron Bronson | Critical urbanism, public mechanics and mission engineering" />
-<meta name="twitter:description" content="Ron Bronson is a startup founder and assistant professor of practice at the University of Michigan. His work covers critical urbanism, consequence design, public mechanics, mission engineering and speculative computation." />
+<meta name="twitter:title" content="Ron Bronson | Product designer, software developer and founder of Zeroback" />
+<meta name="twitter:description" content="Ron Bronson is a product designer, software developer and founder of Zeroback. He publishes open-source npm packages, MCP servers, command-line tools and skills for AI coding agents, and teaches urban technology at the University of Michigan." />
 <meta name="twitter:image" content="https://ronbronson.dev/assets/dev-ron-mic.jpg" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/gallery/PPNeueMontreal-Extrabold.woff2" crossorigin />
 <link rel="stylesheet" href="assets/workshop.css" />
@@ -37,6 +37,14 @@
     .research-index article { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .research-talks li { grid-template-columns: minmax(0, 1fr); }
   }
+  .top nav .top__icon { display: inline-flex; }
+  .top nav .top__icon svg { width: 20px; height: 20px; }
+  .hero__links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 0 0; font-family: var(--mono); font-size: 15px; }
+  .oss .oss__cmd { margin: 14px 0 0; padding: 10px 14px; background: var(--shot); overflow-x: auto; font-family: var(--mono); font-size: 15px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .oss__links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px !important; font-size: 17px !important; }
+  .oss p.research-fields { max-width: none; }
+  .research-index h3 a { text-decoration: none; }
+  .research-index h3 a:hover { text-decoration: underline; }
 </style>
 <link rel="stylesheet" href="assets/research.css" />
 <meta name="theme-color" content="#1f2bff" />
@@ -46,11 +54,12 @@
 <body>
 <div class="w-wrap">
 
-  <!-- Personal research and writing; project URLs remain available independently. -->
+  <!-- Front page order, set by Ron on 1 December 2026: introduction, open source and developer tools,
+       selected software, agent experience, research and practice, writing and talks. -->
   <header class="top">
     <div class="top__in g">
       <a class="top__name" href="#top">Ron Bronson</a>
-      <nav aria-label="Main navigation"><a href="#research">Research</a><a href="#writing">Writing</a><a href="#talks">Talks</a><a href="projects.html" data-dissolve="room">Projects</a><a href="#contact" data-contact>Contact</a></nav>
+      <nav aria-label="Main navigation"><a href="projects.html" data-dissolve="room">Projects</a><a href="https://blog.ronbronson.dev">Blog</a><a href="https://ronbronson.design">Design</a><a href="#contact" data-contact>Contact</a><a class="top__icon" href="https://github.com/quarterback" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"></path></svg></a></nav>
     </div>
   </header>
 
@@ -58,10 +67,106 @@
   <section class="g hero hero--split" id="top" aria-labelledby="h">
     <div class="hero__text">
       <h1 id="h" class="hero__stand">Technology and everyday life.</h1>
-      <p class="hero__now">I'm a <a href="https://taubmancollege.umich.edu/faculty/directory/ron-bronson/">assistant professor of practice in urban technology</a> at the University of Michigan and a startup founder building products from zero to one. I'm also starting the Expeditionary Digital Service and a delivery school.</p>
-      <p class="hero__now research-affiliation">My research covers cities, economic sociology and the ways technology and platforms have disrupted civic life.</p>
+      <p class="hero__now">I&rsquo;m a product designer, software developer and founder of <a href="https://zeroback.app">Zeroback</a>, a membership management platform for nonprofits and associations.</p>
+      <p class="hero__now research-affiliation">I develop and publish open-source software, including npm packages, MCP servers, command-line tools and skills for AI coding agents. My work on agent experience covers context engineering, multi-agent orchestration, delegated authority and human oversight. I also build simulation engines, statistical models and applications across sports, economics and public administration.</p>
+      <p class="hero__now research-affiliation">I&rsquo;m an <a href="https://taubmancollege.umich.edu/faculty/directory/ron-bronson/">assistant professor of practice in urban technology</a> at the University of Michigan, where I teach interaction design and public mechanics. My research interests include critical urbanism, economic sociology and the consequences of technology in everyday life.</p>
+      <p class="hero__now research-affiliation">Previously, I ran the federal government&rsquo;s largest in-house design practice at 18F, with executive responsibilities spanning operations, digital delivery, technical staffing and strategic communications across a $50 million-plus organization. My background includes front-end engineering, information architecture, design systems and product development.</p>
+      <p class="hero__links"><a href="https://github.com/quarterback">GitHub</a><a href="https://www.npmjs.com/~ronbronson">npm</a><a href="#contact" data-contact>Email</a><a href="https://www.linkedin.com/in/ronbronson/">LinkedIn</a><a href="https://bsky.app/profile/ronbronson.com">Bluesky</a></p>
     </div>
     <figure class="hero__ph"><img src="assets/dev-ron-mic.jpg" alt="Ron speaking into a handheld microphone, wearing a yellow shirt" width="1400" height="933" /></figure>
+  </section>
+
+  <section class="g sec" id="open-source" aria-labelledby="h-os">
+    <h2 id="h-os">Open source and developer tools</h2>
+    <div class="research-index oss">
+      <article>
+        <h3><a href="projects/closedtab.html">ClosedTab</a></h3>
+        <div><p>CLI, MCP server and agent skill for shared context, delegated authority and decision accountability.</p>
+          <pre class="oss__cmd"><code>npm install -g closedtab</code></pre>
+          <p class="research-fields">Version 0.5.0 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/closedtab">GitHub</a><a href="https://www.npmjs.com/package/closedtab">npm</a><a href="projects/closedtab.html">Docs</a></p></div>
+      </article>
+      <article>
+        <h3><a href="projects/prosekeep.html">Prosekeep</a></h3>
+        <div><p>Editorial standards and checks for writing with AI agents: house style, plain language and comparisons between drafts.</p>
+          <pre class="oss__cmd"><code>npx prosekeep@0.3.0 init</code></pre>
+          <p class="research-fields">Version 0.3.0 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/prosekeep">GitHub</a><a href="https://www.npmjs.com/package/prosekeep">npm</a><a href="projects/prosekeep.html">Docs</a></p></div>
+      </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/red-pen-editor">Red Pen Editor</a></h3>
+        <div><p>Removes unearned words from a draft and keeps its meaning. It runs locally, with no hosted service or API key.</p>
+          <pre class="oss__cmd"><code>npm install -g red-pen-editor</code></pre>
+          <p class="research-fields">Version 0.2.1 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/red-pen-editor">GitHub</a><a href="https://www.npmjs.com/package/red-pen-editor">npm</a></p></div>
+      </article>
+      <article>
+        <h3><a href="projects/pbbg-content-schema.html">PBBG Content Schema</a></h3>
+        <div><p>Structured content for persistent browser-based games. JSON Schemas, writing policies and a linter keep the story, the rules and the interface text apart.</p>
+          <p class="research-fields">Version 0.6.0 &middot; Node.js 20 &middot; CLI, MCP server, Agent Skill &middot; GitHub only</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/pbbg-content-schema">GitHub</a><a href="projects/pbbg-content-schema.html">Docs</a></p></div>
+      </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/plain-as-day">Plain Language Default</a></h3>
+        <div><p>Federal plain-language rules for AI coding agents, installed into a project for Codex, Claude Code and Cursor.</p>
+          <pre class="oss__cmd"><code>npx --yes plain-language-default@latest install --target all</code></pre>
+          <p class="research-fields">Version 0.1.0 &middot; CLI, MCP server, Agent Skill</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/plain-as-day">GitHub</a><a href="https://www.npmjs.com/package/plain-language-default">npm</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="g sec" id="software" aria-labelledby="h-sw">
+    <h2 id="h-sw">Selected software</h2>
+    <div class="research-index">
+      <article>
+        <h3><a href="projects/viperball.html">Viperball</a></h3>
+        <div><p>An invented gridiron sport with a probability engine and a 333-team universe.</p><p class="research-fields">Simulation</p></div>
+      </article>
+      <article>
+        <h3><a href="projects/play-to-clinch.html">Play To Clinch</a></h3>
+        <div><p>Team tennis on one rating scale, played point by point.</p><p class="research-fields">Simulation</p></div>
+      </article>
+      <article>
+        <h3><a href="projects/oregon-tennis.html">Oregon HS Tennis Power Rankings</a></h3>
+        <div><p>Independent ratings for every Oregon high school team from four years of results, like the computer rankings in college football and basketball.</p><p class="research-fields">Analytics</p></div>
+      </article>
+      <article>
+        <h3><a href="projects/occupant.html">Occupant Indices</a></h3>
+        <div><p>Daily price and activity indices for the AI economy, built from public data.</p><p class="research-fields">Economics</p></div>
+      </article>
+      <article>
+        <h3><a href="projects/draft-lab.html">Cap Buffet</a></h3>
+        <div><p>Lets a league try a salary cap system before adopting it, with 18 mechanics as swappable modules.</p><p class="research-fields">Mechanism design</p></div>
+      </article>
+      <article>
+        <h3><a href="projects/mallo.html">Mallo</a></h3>
+        <div><p>The first advanced stats for pes&auml;pallo.</p><p class="research-fields">Analytics</p></div>
+      </article>
+    </div>
+    <p class="research-note"><a href="projects.html" data-dissolve="room">All projects</a> &middot; <a href="arcade.html">Arcade</a></p>
+  </section>
+
+  <section class="g sec" id="agent-experience" aria-labelledby="h-ax">
+    <h2 id="h-ax">Agent experience</h2>
+    <div class="research-index">
+      <article>
+        <h3>Context engineering</h3>
+        <div><p>I wrote <a href="https://blog.ronbronson.com/context-engineering-for-llms-starts-with-systems-not-prompts">Context Engineering for LLMs Starts With Systems, Not Prompts</a> in June 2025.</p></div>
+      </article>
+      <article>
+        <h3>Multi-agent orchestration</h3>
+        <div><p>I built <a href="projects/coalition.html">Coalition</a> with coding agents. <a href="projects/pbbg-content-schema.html">PBBG Content Schema</a> came out of that work. It gives the story, the rules and the interface text each one owner, so agents editing scenes can check their own changes.</p></div>
+      </article>
+      <article>
+        <h3>Delegated authority</h3>
+        <div><p>I wrote <a href="https://blog.ronbronson.com/who-holds-the-pen-why-ai-agents-need-a-manager-not-just-a-manual">Who Holds the Pen? Why AI Agents Need a Manager, Not Just a Manual</a> in January 2026. I&rsquo;ve also written about <a href="https://vloora.com/writing/decision-models-and-judgment/">decision models for AI agents</a>.</p></div>
+      </article>
+      <article>
+        <h3>Human oversight</h3>
+        <div><p><a href="projects/closedtab.html">ClosedTab</a> records each piece of agent work in six parts: intent, action, judgment, deviation, consequence and change. It then checks the record against a trace of what the agent did. Vloora requires one as the handoff for every agent run.</p></div>
+      </article>
+    </div>
   </section>
 
   <section class="g sec" id="research" aria-labelledby="h-research">
@@ -81,26 +186,20 @@
       </article>
       <article>
         <h3>Speculative computation</h3>
-        <div><p>In 2019, I spoke at Donut.js about <a href="https://www.youtube.com/watch?v=_HAVowmb3JU">what Finnish baseball taught me about game design</a>. More recently, I've used simulation to investigate errors in public benefits decisions and <a href="https://vloora.com/writing/decision-models-and-judgment/">written about decision models for AI agents</a>.</p><p class="research-fields">Systems thinking, cybernetics, computational modeling</p></div>
+        <div><p>In 2019, I spoke at Donut.js about <a href="https://www.youtube.com/watch?v=_HAVowmb3JU">what Finnish baseball taught me about game design</a>. More recently, I've used simulation to investigate errors in public benefits decisions.</p><p class="research-fields">Systems thinking, cybernetics, computational modeling</p></div>
       </article>
     </div>
   </section>
 
   <section class="g sec" id="writing" aria-labelledby="h-wr">
-    <h2 id="h-wr">Selected writing</h2>
+    <h2 id="h-wr">Writing and talks</h2>
     <ul class="wlist">
       <li><span class="wlist__d">November 2026</span><a href="https://blog.ronbronson.com/forward-deployed-design-as-plumbing/">Forward-Deployed Design as Plumbing</a></li>
       <li><span class="wlist__d">October 2026</span><a href="https://vloora.com/writing/permit-review-delays/">Permit review statistics can hide long delays</a></li>
-      <li><span class="wlist__d">January 2026</span><a href="https://blog.ronbronson.com/who-holds-the-pen-why-ai-agents-need-a-manager-not-just-a-manual">Who Holds the Pen? Why AI Agents Need a Manager, Not Just a Manual</a></li>
-      <li><span class="wlist__d">June 2025</span><a href="https://blog.ronbronson.com/context-engineering-for-llms-starts-with-systems-not-prompts">Context Engineering for LLMs Starts With Systems, Not Prompts</a></li>
       <li><span class="wlist__d">May 2021</span><a href="https://blog.ronbronson.com/what-is-it">What Is Consequence Design, Anyway?</a></li>
     </ul>
     <p class="research-note"><a href="https://blog.ronbronson.com">All essays</a> &middot; <a href="https://blog.ronbronson.dev">Sideline Engineering</a></p>
-  </section>
-
-  <section class="g sec" id="talks" aria-labelledby="h-talks">
-    <h2 id="h-talks">Talks and conversations</h2>
-    <div class="media research-media">
+    <div class="media research-media" id="talks">
       <figure><div class="vidwrap"><iframe src="https://www.youtube-nocookie.com/embed/hnAScuK-oMo" title="Beyond Civic Tech: Public Mechanics Starts at Home, Ron Bronson at CUGOS" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>Beyond Civic Tech: Public Mechanics Starts at Home<span>CUGOS Fall Fling keynote, November 2025</span></figcaption></figure>
       <div>
         <ul class="wlist research-talks">
