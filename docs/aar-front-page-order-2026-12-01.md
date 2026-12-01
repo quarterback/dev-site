@@ -56,3 +56,29 @@
 **Change.** The nav no longer jumps to sections on the page. It links to Projects (`projects.html`, keeping the dissolve into the cobalt room), Blog (`blog.ronbronson.dev`), GitHub (`github.com/quarterback`) and Design (`ronbronson.design`). The labels match the Projects page's own nav. Contact left the nav; Email stays in the links under the introduction and in the footer. Checked at 1440 and on iPhone 14 emulation, with no errors and no horizontal scroll.
 
 **Follow up.** Ron: "Github as an icon and a contact in the nav too". The nav is now Projects, Blog, Design, Contact and a GitHub icon (the footer's GitHub mark at 20px, labeled "GitHub" for screen readers). Contact uses the site's `data-contact` handler, which opens a new email, the same as the footer's email icon. Checked at 1440 and on iPhone 14 emulation.
+
+## Addendum: Selected software removed
+
+**Instruction.** Ron: "Get rid of selected software on this page its distracting".
+
+**Change.** The Selected software section is gone from the front page, along with its All projects and Arcade links. The projects stay one click away through Projects in the nav. The order is now introduction, open source and developer tools, agent experience, research and practice, writing and talks, and `EDITORIAL.md` says the same. Checked at 1440 and on iPhone 14 emulation, with no errors and no horizontal scroll.
+
+## Addendum: introduction trimmed
+
+**Instruction.** Ron:
+- Cut "where I teach interaction design and public mechanics". The title should read assistant professor of practice in urban technology at the University of Michigan Taubman College of Architecture and Urban Planning.
+- Drop "My work on agent experience covers context engineering, multi-agent orchestration, delegated authority and human oversight. I also build simulation engines, statistical models and applications across sports, economics and public administration."
+- Drop "My background includes front-end engineering, information architecture, design systems and product development."
+- The opening line becomes: "I'm a service-first product designer, software developer and founder of Zeroback, a totally free membership management platform for nonprofits and associations."
+
+**Change.** All four, in his words. I corrected the typos in his message and kept AP style. The Agent experience section below the introduction still uses the four topic headings (context engineering, multi-agent orchestration, delegated authority, human oversight); he cut them from the introduction only. Checked at 1440 and on iPhone 14 emulation.
+
+## Addendum: Agent experience section removed
+
+**Instruction.** Ron: "Get rid of the jargon and you can just lead with AX posts if needed but i'm not sure how useful it is".
+
+**Change.** The Agent experience section and its four headings are gone. Its two blog posts now open the Writing and talks list: Who Holds the Pen? (January 2026) and Context Engineering for LLMs Starts With Systems, Not Prompts (June 2025). The Vloora post on decision models left the page, because its publication date was unclear in the Vloora source and the list needs one. The order is now introduction, open source and developer tools, research and practice, writing and talks. `EDITORIAL.md` matches. Checked at 1440 and on iPhone 14 emulation.
+
+**Follow up.** Ron: "Get rid of the second graf re building open source tools because its already there. Get rid of technology and everyday life. Its not adding anything". Both are gone. The introduction now opens on the Zeroback line. The page keeps an `<h1>` reading "Ron Bronson" for screen readers and search, hidden from view, so the heading order still starts at level one. Checked at 1440 and on iPhone 14 emulation.
+
+**Follow up.** Ron: "The first ax post was in february 2025 and should be listed it has service design in the title". Added Service Design for AI: The Disintermediation Problem, dated 2 February 2025 on the blog index, after the two later agent posts. Another candidate, Service Design for AI: Why Human Experience (HX) Matters, is linked from the 2026-site year in review but returns 404 on the blog today.

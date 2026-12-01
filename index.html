@@ -37,6 +37,7 @@
     .research-index article { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .research-talks li { grid-template-columns: minmax(0, 1fr); }
   }
+  .vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .top nav .top__icon { display: inline-flex; }
   .top nav .top__icon svg { width: 20px; height: 20px; }
   .hero__links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 0 0; font-family: var(--mono); font-size: 15px; }
@@ -66,11 +67,10 @@
   <main>
   <section class="g hero hero--split" id="top" aria-labelledby="h">
     <div class="hero__text">
-      <h1 id="h" class="hero__stand">Technology and everyday life.</h1>
-      <p class="hero__now">I&rsquo;m a product designer, software developer and founder of <a href="https://zeroback.app">Zeroback</a>, a membership management platform for nonprofits and associations.</p>
-      <p class="hero__now research-affiliation">I develop and publish open-source software, including npm packages, MCP servers, command-line tools and skills for AI coding agents. My work on agent experience covers context engineering, multi-agent orchestration, delegated authority and human oversight. I also build simulation engines, statistical models and applications across sports, economics and public administration.</p>
-      <p class="hero__now research-affiliation">I&rsquo;m an <a href="https://taubmancollege.umich.edu/faculty/directory/ron-bronson/">assistant professor of practice in urban technology</a> at the University of Michigan, where I teach interaction design and public mechanics. My research interests include critical urbanism, economic sociology and the consequences of technology in everyday life.</p>
-      <p class="hero__now research-affiliation">Previously, I ran the federal government&rsquo;s largest in-house design practice at 18F, with executive responsibilities spanning operations, digital delivery, technical staffing and strategic communications across a $50 million-plus organization. My background includes front-end engineering, information architecture, design systems and product development.</p>
+      <h1 id="h" class="vh">Ron Bronson</h1>
+      <p class="hero__now">I&rsquo;m a service-first product designer, software developer and founder of <a href="https://zeroback.app">Zeroback</a>, a totally free membership management platform for nonprofits and associations.</p>
+      <p class="hero__now research-affiliation">I&rsquo;m an <a href="https://taubmancollege.umich.edu/faculty/directory/ron-bronson/">assistant professor of practice in urban technology</a> at the University of Michigan Taubman College of Architecture and Urban Planning. My research interests include critical urbanism, economic sociology and the consequences of technology in everyday life.</p>
+      <p class="hero__now research-affiliation">Previously, I ran the federal government&rsquo;s largest in-house design practice at 18F, with executive responsibilities spanning operations, digital delivery, technical staffing and strategic communications across a $50 million-plus organization.</p>
       <p class="hero__links"><a href="https://github.com/quarterback">GitHub</a><a href="https://www.npmjs.com/~ronbronson">npm</a><a href="#contact" data-contact>Email</a><a href="https://www.linkedin.com/in/ronbronson/">LinkedIn</a><a href="https://bsky.app/profile/ronbronson.com">Bluesky</a></p>
     </div>
     <figure class="hero__ph"><img src="assets/dev-ron-mic.jpg" alt="Ron speaking into a handheld microphone, wearing a yellow shirt" width="1400" height="933" /></figure>
@@ -116,59 +116,6 @@
     </div>
   </section>
 
-  <section class="g sec" id="software" aria-labelledby="h-sw">
-    <h2 id="h-sw">Selected software</h2>
-    <div class="research-index">
-      <article>
-        <h3><a href="projects/viperball.html">Viperball</a></h3>
-        <div><p>An invented gridiron sport with a probability engine and a 333-team universe.</p><p class="research-fields">Simulation</p></div>
-      </article>
-      <article>
-        <h3><a href="projects/play-to-clinch.html">Play To Clinch</a></h3>
-        <div><p>Team tennis on one rating scale, played point by point.</p><p class="research-fields">Simulation</p></div>
-      </article>
-      <article>
-        <h3><a href="projects/oregon-tennis.html">Oregon HS Tennis Power Rankings</a></h3>
-        <div><p>Independent ratings for every Oregon high school team from four years of results, like the computer rankings in college football and basketball.</p><p class="research-fields">Analytics</p></div>
-      </article>
-      <article>
-        <h3><a href="projects/occupant.html">Occupant Indices</a></h3>
-        <div><p>Daily price and activity indices for the AI economy, built from public data.</p><p class="research-fields">Economics</p></div>
-      </article>
-      <article>
-        <h3><a href="projects/draft-lab.html">Cap Buffet</a></h3>
-        <div><p>Lets a league try a salary cap system before adopting it, with 18 mechanics as swappable modules.</p><p class="research-fields">Mechanism design</p></div>
-      </article>
-      <article>
-        <h3><a href="projects/mallo.html">Mallo</a></h3>
-        <div><p>The first advanced stats for pes&auml;pallo.</p><p class="research-fields">Analytics</p></div>
-      </article>
-    </div>
-    <p class="research-note"><a href="projects.html" data-dissolve="room">All projects</a> &middot; <a href="arcade.html">Arcade</a></p>
-  </section>
-
-  <section class="g sec" id="agent-experience" aria-labelledby="h-ax">
-    <h2 id="h-ax">Agent experience</h2>
-    <div class="research-index">
-      <article>
-        <h3>Context engineering</h3>
-        <div><p>I wrote <a href="https://blog.ronbronson.com/context-engineering-for-llms-starts-with-systems-not-prompts">Context Engineering for LLMs Starts With Systems, Not Prompts</a> in June 2025.</p></div>
-      </article>
-      <article>
-        <h3>Multi-agent orchestration</h3>
-        <div><p>I built <a href="projects/coalition.html">Coalition</a> with coding agents. <a href="projects/pbbg-content-schema.html">PBBG Content Schema</a> came out of that work. It gives the story, the rules and the interface text each one owner, so agents editing scenes can check their own changes.</p></div>
-      </article>
-      <article>
-        <h3>Delegated authority</h3>
-        <div><p>I wrote <a href="https://blog.ronbronson.com/who-holds-the-pen-why-ai-agents-need-a-manager-not-just-a-manual">Who Holds the Pen? Why AI Agents Need a Manager, Not Just a Manual</a> in January 2026. I&rsquo;ve also written about <a href="https://vloora.com/writing/decision-models-and-judgment/">decision models for AI agents</a>.</p></div>
-      </article>
-      <article>
-        <h3>Human oversight</h3>
-        <div><p><a href="projects/closedtab.html">ClosedTab</a> records each piece of agent work in six parts: intent, action, judgment, deviation, consequence and change. It then checks the record against a trace of what the agent did. Vloora requires one as the handoff for every agent run.</p></div>
-      </article>
-    </div>
-  </section>
-
   <section class="g sec" id="research" aria-labelledby="h-research">
     <h2 id="h-research">Research and practice</h2>
     <div class="research-index">
@@ -194,6 +141,9 @@
   <section class="g sec" id="writing" aria-labelledby="h-wr">
     <h2 id="h-wr">Writing and talks</h2>
     <ul class="wlist">
+      <li><span class="wlist__d">January 2026</span><a href="https://blog.ronbronson.com/who-holds-the-pen-why-ai-agents-need-a-manager-not-just-a-manual">Who Holds the Pen? Why AI Agents Need a Manager, Not Just a Manual</a></li>
+      <li><span class="wlist__d">June 2025</span><a href="https://blog.ronbronson.com/context-engineering-for-llms-starts-with-systems-not-prompts">Context Engineering for LLMs Starts With Systems, Not Prompts</a></li>
+      <li><span class="wlist__d">February 2025</span><a href="https://blog.ronbronson.com/service-design-for-ai-the-disintermediation-problem">Service Design for AI: The Disintermediation Problem</a></li>
       <li><span class="wlist__d">November 2026</span><a href="https://blog.ronbronson.com/forward-deployed-design-as-plumbing/">Forward-Deployed Design as Plumbing</a></li>
       <li><span class="wlist__d">October 2026</span><a href="https://vloora.com/writing/permit-review-delays/">Permit review statistics can hide long delays</a></li>
       <li><span class="wlist__d">May 2021</span><a href="https://blog.ronbronson.com/what-is-it">What Is Consequence Design, Anyway?</a></li>

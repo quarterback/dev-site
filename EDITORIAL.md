@@ -28,7 +28,7 @@ Short sentences, no staging, and a fact at the end that only he could supply. Th
 
 | Type | Reader question and job | Required sections | Primary source |
 | --- | --- | --- | --- |
-| Home | "Who is he, and what has he built and published?" | introduction, open source and developer tools, selected software, agent experience, research and practice, writing and talks | Ron’s own introduction, the npm registry, the project pages, existing writing and talks |
+| Home | "Who is he, and what has he built and published?" | introduction, open source and developer tools, research and practice, writing and talks | Ron’s own introduction, the npm registry, the project pages, existing writing and talks |
 | Project | "How does this work and what did he decide?" | problem, model, what shipped, what changed after release | the project itself |
 
 ## The specs rows, and the one that is missing
@@ -81,7 +81,7 @@ Conventions taken from Ron's existing corpus, not imposed on it.
 
 **Decisions an agent may not revise on its own:**
 
-- Positioning. Masthead is the personal introduction; .design is the professional practice and record; .dev is the independent research and writing platform. The 29 November 2026 direction supersedes the earlier shipped-software campaign. On 1 December 2026 Ron set the home page order: introduction (his professional identity and Zeroback), open source and developer tools, selected software, agent experience, research and practice, writing and talks, with GitHub and npm beside the main contact links. Each tool entry carries its install command, published version and what it needs to run, checked against the npm registry; update them when a package is released.
+- Positioning. Masthead is the personal introduction; .design is the professional practice and record; .dev is the independent research and writing platform. The 29 November 2026 direction supersedes the earlier shipped-software campaign. On 1 December 2026 Ron set the home page order: introduction (his professional identity and Zeroback), open source and developer tools, research and practice, writing and talks, with GitHub and npm beside the main contact links. Each tool entry carries its install command, published version and what it needs to run, checked against the npm registry; update them when a package is released.
 - Any claim of authority held: headcount set, hiring approved, who he advised, what he was accountable for.
 - Any project's status. "Live" is a claim about the world, not a style choice.
 - Any number. A figure may be carried from existing copy or from the career register. It may not be rounded, upgraded, or invented.
