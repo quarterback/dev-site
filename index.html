@@ -46,6 +46,19 @@
   .oss p.research-fields { max-width: none; }
   .research-index h3 a { text-decoration: none; }
   .research-index h3 a:hover { text-decoration: underline; }
+
+  .tallmere-intro { max-width: 46em; font-size: var(--body); margin: 16px 0 28px; }
+  .tallmere-intro p { margin: 0 0 14px; }
+  .tallmere-date { font: 14px/1.5 var(--mono); color: var(--soft); margin: 0 0 12px; }
+  .tallmere-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 960px; margin: 0; align-items: start; }
+  .tallmere-screens figure { margin: 0; min-width: 0; }
+  .tallmere-screens img { width: 100%; height: auto; border-radius: 16px; }
+  .tallmere-screens figcaption { margin-top: 12px; font-size: 16px; line-height: 1.45; }
+  .tallmere-screens a { display: block; }
+  @media (max-width: 650px) {
+    .tallmere-screens { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .tallmere-screens figure { max-width: 360px; }
+  }
 </style>
 <link rel="stylesheet" href="assets/research.css" />
 <meta name="theme-color" content="#1f2bff" />
@@ -55,7 +68,7 @@
 <body>
 <div class="w-wrap">
 
-  <!-- Front page order, set by Ron on 1 December 2026: introduction, open source and developer tools,
+  <!-- Front page order, set by Ron on 1 December 2026: introduction, featured project, open source and developer tools,
        selected software, agent experience, research and practice, writing and talks. -->
   <header class="top">
     <div class="top__in g">
@@ -74,6 +87,30 @@
       <p class="hero__links"><a href="https://github.com/quarterback">GitHub</a><a href="https://www.npmjs.com/~ronbronson">npm</a><a href="#contact" data-contact>Email</a><a href="https://www.linkedin.com/in/ronbronson/">LinkedIn</a><a href="https://bsky.app/profile/ronbronson.com">Bluesky</a></p>
     </div>
     <figure class="hero__ph"><img src="assets/dev-ron-mic.jpg" alt="Ron speaking into a handheld microphone, wearing a yellow shirt" width="1400" height="933" /></figure>
+  </section>
+
+  <section class="g sec" id="tallmere" aria-labelledby="h-tallmere">
+    <p class="tallmere-date">Featured project &middot; October 2026</p>
+    <h2 id="h-tallmere">Tallmere 311: An agent reports a broken streetlight</h2>
+    <div class="tallmere-intro">
+      <p>I built a simulated municipal 311 service to see how an AI assistant could file requests on a resident&rsquo;s behalf. The service follows Open311 GeoReport v2. An assistant checks for nearby reports and drafts a request, but the resident approves it before the city receives it. Each submission carries a receipt recording the approval and the checks it passed.</p>
+      <p>The city assigns and closes requests in a staff queue. Residents can confirm a repair or dispute it. The transaction history preserves both the city&rsquo;s response and the resident&rsquo;s account. I used coding agents to build the application and test scenarios involving duplicate reports, expired approvals, unclear addresses and disputed closures.</p>
+      <p class="research-fields">Model Context Protocol (MCP) integration &middot; Open311 GeoReport v2 &middot; Cloudflare Workers &middot; Playwright</p>
+    </div>
+    <div class="tallmere-screens">
+      <figure>
+        <a href="assets/tallmere/review-streetlight.webp"><img src="assets/tallmere/review-streetlight.webp" alt="Approval screen showing the proposed streetlight report, destination, expiration and duplicate check." width="780" height="1688" loading="lazy" /></a>
+        <figcaption><strong>Approve.</strong> The resident reviews the address, report, destination and checks before filing.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/tallmere/streetlight-confirmed.webp"><img src="assets/tallmere/streetlight-confirmed.webp" alt="Transaction history showing resident authorization, city acceptance, repair and resident confirmation." width="780" height="1834" loading="lazy" /></a>
+        <figcaption><strong>Confirm.</strong> The city closes the streetlight request. The resident independently confirms the repair.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/tallmere/branch-disputed.webp"><img src="assets/tallmere/branch-disputed.webp" alt="Disputed fallen branch report showing the city's closure and the resident's subsequent dispute." width="780" height="1688" loading="lazy" /></a>
+        <figcaption><strong>Dispute.</strong> In a separate scenario, the city closes a fallen branch report, but the resident says the branch remains.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="g sec" id="open-source" aria-labelledby="h-os">
