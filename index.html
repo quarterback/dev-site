@@ -64,7 +64,8 @@
   .lead__img img { display: block; width: 100%; height: auto; background: var(--shot); }
   .run { display: flex; flex-direction: column; gap: 2px; margin: 14px 0 0 !important; font-size: 17px !important; line-height: 1.45; }
   .run:empty, .run:not(:has(span:not([hidden]))) { display: none; }
-  .oss--plain { margin-top: 56px; border-top: 0; }
+  .oss__intro { margin: 72px 0 0; max-width: 40em; font-size: var(--body); }
+  .oss--plain { margin-top: 16px; border-top: 0; }
   .oss--plain article { border-bottom: 0; }
   @media (max-width: 860px) { .lead { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 650px) {
@@ -183,6 +184,7 @@
 
   <section class="g" id="open-source" aria-labelledby="h-os">
     <h2 id="h-os" class="vh">Open source and developer tools</h2>
+    <p class="oss__intro">These are all agent skills I was using in my own workflows and decided to share them in case they&rsquo;re useful to other people.</p>
     <div class="research-index oss oss--plain">
       <article>
         <h3><a href="projects/prosekeep.html">Prosekeep</a></h3>

@@ -59,3 +59,7 @@
 ## Follow-up: Ron's download totals
 **Instruction:** Ron supplied totals from npm-stat: Prosekeep 1,516; ClosedTab 1,876; Plain Language Default 661; Red Pen Editor 654.
 **Changes:** each count now shows his total in the HTML, so it appears even when the npm API can't be reached. The script replaces it only when npm returns a higher number. Checked with the API blocked (his totals show) and mocked (higher numbers replace them, lower ones don't).
+
+## Follow-up: introduction to the tools list
+**Instruction:** Ron: introduce the tools by saying "These are all agent skills I was using my own workflows and decided to share them in case they're useful to other people."
+**Changes:** his sentence sits above Prosekeep, Red Pen Editor and Plain Language Default. One word added: "in" before "my own workflows," which the sentence was missing.
