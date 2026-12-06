@@ -24,12 +24,10 @@ body { transition: none; }
 .hero__now { font-size: clamp(23px, 2.1vw, 32px); line-height: 1.3; color: var(--ink); }
 .hero__now.research-affiliation { margin-top: 18px; font-size: clamp(18px, 1.6vw, 24px); color: var(--soft); }
 .sec > h2 { font-weight: 700; }
-.research-index { border-color: rgba(201,204,255,.45); }
-.research-index article { border-color: rgba(201,204,255,.45); padding-block: 26px; }
+.research-index article { padding-block: 26px; }
 .research-index h3 { font-weight: 700; }
 .research-index p.research-fields, .wlist__d { font-family: var(--mono); font-size: 13px; color: var(--accent); }
 .wlist a, .media figcaption { font-weight: 700; }
-.foot { border-top: 1px solid rgba(201,204,255,.45); }
 .foot p { font-family: var(--mono); font-size: 13px; }
 @media (max-width: 860px) {
   .top__in { flex-wrap: wrap; }
