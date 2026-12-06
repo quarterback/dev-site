@@ -79,3 +79,13 @@
 **Instruction:** Ron: "that's too fucking long and why do you insist on always adding a second sentence to prove my claims? i hate that it's unnecessary."
 **Changes:** the new hero paragraph is one sentence: "I've worked in open source my whole career, from Drupal to developer communities, as the bridge between design and development." The description is one sentence: "Ron Bronson is an open source builder, technology executive and founder of Zeroback." The DrupalCon detail is gone from the page.
 **Change for next run:** state Ron's claim once and stop. No follow-up sentence that supports or proves it.
+
+## Follow-up: PR #135's hero and metadata
+**Instruction:** Ron: "pr 135 does this a bit better."
+**Changes:** merged the PR #135 branch (`editorial/fractional-technology-innovation`) into this one. Where the two conflicted, PR #135's title, descriptions, hero and fractional leadership section were kept, and this PR's sections (ClosedTab with Tallmere 311, Zeroback, Oregon Tennis, the tools list) follow the leadership section. This PR's open source builder title, description and hero sentence are gone.
+**Judgment:**
+- Removed the divider line above each leadership area (`border-top` on `.leadership__areas > div`), since dividers are banned on Ron's sites. Spacing is unchanged.
+- The structured data kept PR #135's topics and dropped this PR's duplicate "Open source software" entry and "Open source builder" description.
+- EDITORIAL.md now records PR #135's hero line and the leadership section in the front page order.
+**Left for Ron:** PR #135's hero says Ron publishes "open-source tools for managing agent permissions and recording engineering decisions," and the ClosedTab entry says it manages "delegated authority" and records "engineering decisions."
+**Checked:** Prosekeep, 0 mechanical findings; JSON-LD parses; no horizontal scroll at 1440 px or 390 px.

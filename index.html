@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon.png" type="image/png" sizes="any" />
-<title>Ron Bronson | Open source builder and technology executive</title>
-<meta name="description" content="Ron Bronson is an open source builder, technology executive and founder of Zeroback." />
+<title>Ron Bronson | Open-source software and technology leadership</title>
+<meta name="description" content="Ron Bronson is a software developer, technology leader and founder of Portland Digital Corps and Zeroback. He builds open-source tools, leads technical teams and offers fractional technology and innovation leadership." />
 <link rel="canonical" href="https://ronbronson.dev/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Ron Bronson" />
-<meta property="og:title" content="Ron Bronson | Open source builder and technology executive" />
-<meta property="og:description" content="Ron Bronson is an open source builder, technology executive and founder of Zeroback." />
+<meta property="og:title" content="Ron Bronson | Open-source software and technology leadership" />
+<meta property="og:description" content="Ron Bronson is a software developer, technology leader and founder of Portland Digital Corps and Zeroback. He builds open-source tools, leads technical teams and offers fractional technology and innovation leadership." />
 <meta property="og:url" content="https://ronbronson.dev/" />
 <meta property="og:image" content="https://ronbronson.dev/assets/dev-ron-mic.jpg" />
 <meta property="og:image:width" content="1400" />
 <meta property="og:image:height" content="933" />
 <meta property="og:image:alt" content="Ron Bronson speaking into a microphone." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Ron Bronson | Open source builder and technology executive" />
-<meta name="twitter:description" content="Ron Bronson is an open source builder, technology executive and founder of Zeroback." />
+<meta name="twitter:title" content="Ron Bronson | Open-source software and technology leadership" />
+<meta name="twitter:description" content="Ron Bronson is a software developer, technology leader and founder of Portland Digital Corps and Zeroback. He builds open-source tools, leads technical teams and offers fractional technology and innovation leadership." />
 <meta name="twitter:image" content="https://ronbronson.dev/assets/dev-ron-mic.jpg" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/gallery/PPNeueMontreal-Extrabold.woff2" crossorigin />
 <link rel="stylesheet" href="assets/workshop.css" />
@@ -72,6 +72,18 @@
     .tallmere-screens { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .tallmere-screens figure { max-width: 360px; }
   }
+  .leadership { padding-top: 40px; }
+  .leadership > h2 { max-width: 23em; }
+  .leadership__lede { margin: 16px 0 28px; max-width: 46em; font-size: clamp(20px, 2vw, 27px); line-height: 1.35; }
+  .leadership__areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 5vw, 72px); margin: 0; }
+  .leadership__areas > div { padding: 15px 0 18px; }
+  .leadership__areas dt { font-family: var(--display); font-weight: 700; font-size: var(--h3); line-height: 1.15; }
+  .leadership__areas dd { margin: 6px 0 0; font-size: var(--body); line-height: 1.4; }
+  .leadership__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 18px; }
+  .leadership__contact { min-height: 48px; border: 0; padding: 12px 20px; color: #0a1a8f; background: var(--accent); font: 700 19px/1.2 var(--text); cursor: pointer; text-align: left; }
+  .leadership__contact:hover { background: var(--ink); }
+  .leadership__contact:focus-visible { outline-offset: 4px; }
+  @media (max-width: 650px) { .leadership__areas { grid-template-columns: 1fr; } .leadership { padding-top: 28px; } }
 </style>
 <link rel="stylesheet" href="assets/research.css" />
 <meta name="theme-color" content="#1f2bff" />
@@ -84,7 +96,7 @@
   "@id": "https://ronbronson.com/#person",
   "name": "Ron Bronson",
   "url": "https://ronbronson.com/",
-  "description": "Open source builder, technology and design executive, entrepreneur, software developer and assistant professor of practice in urban technology.",
+  "description": "Technology and design executive, entrepreneur, software developer and assistant professor of practice in urban technology.",
   "sameAs": [
     "https://ronbronson.design/",
     "https://ronbronson.dev/",
@@ -99,11 +111,16 @@
     "Technology modernization",
     "Technology acquisition",
     "Software development",
-    "Open source software",
     "Drupal",
     "Content management systems",
     "AI adoption",
     "Agent governance",
+    "Open-source software",
+    "Community organizing",
+    "Volunteer technology leadership",
+    "Engineering management",
+    "Technology strategy",
+    "DevSecOps",
     "Service design"
   ]
 }
@@ -112,8 +129,8 @@
 <body>
 <div class="w-wrap">
 
-  <!-- Front page order, set by Ron on 6 December 2026: introduction; ClosedTab with the Tallmere 311 demo;
-       Zeroback; Oregon Tennis; the other open source tools; research and practice; writing and talks. -->
+  <!-- Front page order, set by Ron on 6 December 2026: introduction; fractional leadership; ClosedTab with the
+       Tallmere 311 demo; Zeroback; Oregon Tennis; the other open source tools; research and practice; writing and talks. -->
   <header class="top">
     <div class="top__in g">
       <a class="top__name" href="#top">Ron Bronson</a>
@@ -125,13 +142,30 @@
   <section class="g hero hero--split" id="top" aria-labelledby="h">
     <div class="hero__text">
       <h1 id="h" class="vh">Ron Bronson</h1>
-      <p class="hero__now">I&rsquo;m an open source builder, software developer and founder of <a href="https://zeroback.app">Zeroback</a>, a free membership management platform for nonprofits and associations. I build and deploy software with AI coding agents.</p>
-      <p class="hero__now research-affiliation">I&rsquo;ve worked in open source my whole career, from Drupal to developer communities, as the bridge between design and development.</p>
+      <p class="hero__now">I lead technology teams, develop open-source software and organize communities. In 2025, I founded and led <a href="https://digitalcorpspdx.org/">Portland Digital Corps</a>, an all-volunteer development team that brought together 50 people to rapidly rebuild six websites for Oregon nonprofits.</p>
+      <p class="hero__now research-affiliation">I&rsquo;m the founder of <a href="https://zeroback.app">Zeroback</a>, a free membership management platform for nonprofits and associations. I build and deploy software with AI coding agents and publish open-source tools for managing agent permissions and recording engineering decisions.</p>
       <p class="hero__now research-affiliation">I&rsquo;m an <a href="https://taubmancollege.umich.edu/faculty/directory/ron-bronson/">assistant professor of practice in urban technology</a> at the University of Michigan&rsquo;s Taubman College of Architecture and Urban Planning. My research interests include critical urbanism, economic sociology and the consequences of technology in everyday life.</p>
-      <p class="hero__now research-affiliation">I approach AI adoption as an engineering management problem: how teams introduce coding agents into existing codebases, set development standards, control access and test changes before deployment. <a href="https://ronbronson.design/">Technology leadership and consulting</a>.</p>
+      <p class="hero__now research-affiliation">I&rsquo;ve managed technology teams and departments in government, higher education and the private sector. I&rsquo;m available for <a href="#leadership">fractional and interim executive roles</a>.</p>
       <p class="hero__links"><a href="https://github.com/quarterback">GitHub</a><a href="https://www.npmjs.com/~ronbronson">npm</a><a href="#contact" data-contact>Email</a><a href="https://www.linkedin.com/in/ronbronson/">LinkedIn</a><a href="https://bsky.app/profile/ronbronson.com">Bluesky</a></p>
     </div>
     <figure class="hero__ph"><img src="assets/dev-ron-mic.jpg" alt="Ron speaking into a handheld microphone, wearing a yellow shirt" width="1400" height="933" /></figure>
+  </section>
+
+  <section class="g sec leadership" id="leadership" aria-labelledby="h-leadership">
+    <h2 id="h-leadership">Fractional technology and innovation leadership</h2>
+    <p class="leadership__lede">If your organization needs technology leadership, I can work with your team on a part-time or interim basis as a chief information officer (CIO), chief technology officer (CTO) or innovation leader.</p>
+    <dl class="leadership__areas">
+      <div><dt>Technology strategy</dt><dd>Set IT priorities, plan enterprise architecture and decide which software to build, buy or replace.</dd></div>
+      <div><dt>Engineering management</dt><dd>Set engineering standards and automate builds, tests and releases (CI/CD). Build security checks into software development (DevSecOps).</dd></div>
+      <div><dt>Technology governance</dt><dd>Assess technology risks, oversee software security authorization and manage procurement, contracts and vendors.</dd></div>
+      <div><dt>IT investment and operations</dt><dd>Manage IT budgets and technology investments, account for the long-term cost of software and plan for service outages.</dd></div>
+      <div><dt>People and teams</dt><dd>Plan staffing, hire and develop technical staff, and coach managers.</dd></div>
+      <div><dt>AI and product innovation</dt><dd>Help developers use AI coding agents in existing software, set rules for agent access and test their work. Develop and launch new products.</dd></div>
+    </dl>
+    <div class="leadership__actions">
+      <button type="button" class="leadership__contact" data-contact data-subject="Fractional technology and innovation leadership">Email me about working together</button>
+      <a href="https://ronbronson.design/">My management experience</a>
+    </div>
   </section>
 
   <section class="g sec" id="closedtab" aria-labelledby="h-closedtab">
@@ -242,7 +276,7 @@
       </article>
       <article>
         <h3>Public mechanics and mission engineering</h3>
-        <div><p>In 2025, I founded the Portland Digital Corps, which brought together 50 volunteers to rebuild six nonprofit websites. That November, I gave a <a href="https://www.youtube.com/watch?v=hnAScuK-oMo">keynote on public mechanics</a> at the CUGOS Fall Fling in Seattle. At Michigan, I teach <a href="https://masthead.ronbronson.com/public-mechanics.html">Public Mechanics</a>, a course on how public services are funded, organized and run.</p><p class="research-fields">State capacity, civilian mission engineering, logistics, digital statecraft</p></div>
+        <div><p>In November 2025, I gave a <a href="https://www.youtube.com/watch?v=hnAScuK-oMo">keynote on public mechanics</a> at the CUGOS Fall Fling in Seattle. At Michigan, I teach <a href="https://masthead.ronbronson.com/public-mechanics.html">Public Mechanics</a>, a course on how public services are funded, organized and run.</p><p class="research-fields">State capacity, civilian mission engineering, logistics, digital statecraft</p></div>
       </article>
       <article>
         <h3>Speculative computation</h3>

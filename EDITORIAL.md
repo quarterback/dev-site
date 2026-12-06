@@ -31,7 +31,7 @@ Short sentences, no staging, and a fact at the end that only he could supply. Th
 | Home | "Who is he, and what has he built and published?" | introduction, ClosedTab with the Tallmere 311 demo, Zeroback, Oregon Tennis, the other open source tools, research and practice, writing and talks | Ron’s own introduction, the npm registry, the project repos, existing writing and talks |
 | Project | "How does this work and what did he decide?" | problem, model, what shipped, what changed after release | the project itself |
 
-**Front page, set by Ron on Dec. 6, 2026.** The front page leads with what people use, in this order: ClosedTab with the Tallmere 311 demo, Zeroback, Oregon Tennis, then the other open source tools. No section headings above these groups; each product name is its heading. Under each entry, short plain lines state facts from the repo or from Ron (usage, tests, approvals, update schedule). Write them for a nontechnical reader and set them in body type. Zeroback's usage figure ("hundreds of organizations") comes from Ron. npm download counts show total downloads since Jan. 1, 2026. Each starts from the total Ron recorded on Dec. 6, 2026 (ClosedTab 1,876; Prosekeep 1,516; Plain Language Default 661; Red Pen Editor 654) and updates from the npm API when it returns a higher number. Say each thing once on the page: the hero does not repeat what an entry below already says.
+**Front page, set by Ron on Dec. 6, 2026.** The front page opens with the hero and the fractional technology and innovation leadership section (PR #135), then leads with what people use, in this order: ClosedTab with the Tallmere 311 demo, Zeroback, Oregon Tennis, then the other open source tools. No section headings above these groups; each product name is its heading. Under each entry, short plain lines state facts from the repo or from Ron (usage, tests, approvals, update schedule). Write them for a nontechnical reader and set them in body type. Zeroback's usage figure ("hundreds of organizations") comes from Ron. npm download counts show total downloads since Jan. 1, 2026. Each starts from the total Ron recorded on Dec. 6, 2026 (ClosedTab 1,876; Prosekeep 1,516; Plain Language Default 661; Red Pen Editor 654) and updates from the npm API when it returns a higher number. Say each thing once on the page: the hero does not repeat what an entry below already says.
 
 ## The specs rows, and the one that is missing
 
@@ -46,7 +46,7 @@ Each project card carries `Status`, `Audience`, and `My contribution`. There is 
 Set by Ron, 7 November 2026. Every edit to any of the three sites keeps this:
 
 - Ron is a designer, a technology executive, and a hands-on AI practitioner, all in the present tense.
-- On .dev, Ron is an open source builder first (set by Ron, Dec. 6, 2026): a career in open source and content management systems such as Drupal (he spoke at DrupalCon Nashville in 2018), organizing developer communities, and working between design and development.
+- On .dev, Ron leads technology teams, develops open source software and organizes communities (the hero from PR #135, which Ron preferred on Dec. 6, 2026). State each claim once; no follow-up sentence to prove it.
 - Name technical methods when relevant to an inquiry. Do not turn the .dev homepage into a technical capability catalogue.
 - On .dev, emphasize research questions and published work. Mention institutional affiliations when relevant and current.
 - Support technical claims with specific workflows and artifacts, and keep the broader range of his work visible.
