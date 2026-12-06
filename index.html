@@ -5,28 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon.png" type="image/png" sizes="any" />
-<title>Ron Bronson | AI software development, technology leadership and Zeroback</title>
-<meta name="description" content="Ron Bronson is a software developer, technology executive and founder of Zeroback. His work covers AI-assisted engineering, agent authorization, data integrity and engineering management." />
+<title>Ron Bronson | Forward-deployed design, agent experience and technology leadership</title>
+<meta name="description" content="Ron Bronson is a technology executive and open-source developer who has led the expansion of forward-deployed design teams and writes about agent experience and AI governance." />
 <link rel="canonical" href="https://ronbronson.dev/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Ron Bronson" />
-<meta property="og:title" content="Ron Bronson | AI software development, technology leadership and Zeroback" />
-<meta property="og:description" content="Ron Bronson is a software developer, technology executive and founder of Zeroback. His work covers AI-assisted engineering, agent authorization, data integrity and engineering management." />
+<meta property="og:title" content="Ron Bronson | Forward-deployed design, agent experience and technology leadership" />
+<meta property="og:description" content="Ron Bronson is a technology executive and open-source developer who has led the expansion of forward-deployed design teams and writes about agent experience and AI governance." />
 <meta property="og:url" content="https://ronbronson.dev/" />
 <meta property="og:image" content="https://ronbronson.dev/assets/dev-ron-mic.jpg" />
 <meta property="og:image:width" content="1400" />
 <meta property="og:image:height" content="933" />
 <meta property="og:image:alt" content="Ron Bronson speaking into a microphone." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Ron Bronson | AI software development, technology leadership and Zeroback" />
-<meta name="twitter:description" content="Ron Bronson is a software developer, technology executive and founder of Zeroback. His work covers AI-assisted engineering, agent authorization, data integrity and engineering management." />
+<meta name="twitter:title" content="Ron Bronson | Forward-deployed design, agent experience and technology leadership" />
+<meta name="twitter:description" content="Ron Bronson is a technology executive and open-source developer who has led the expansion of forward-deployed design teams and writes about agent experience and AI governance." />
 <meta name="twitter:image" content="https://ronbronson.dev/assets/dev-ron-mic.jpg" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/gallery/PPNeueMontreal-Extrabold.woff2" crossorigin />
 <link rel="stylesheet" href="assets/workshop.css" />
 <style>
   .research-affiliation { margin-top: 16px; font-size: 17px; }
-  .research-index { margin-top: 24px; border-top: 1px solid var(--soft); }
-  .research-index article { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 48px; padding: 22px 0; border-bottom: 1px solid var(--soft); align-items: baseline; }
+  .research-index { margin-top: 24px; }
+  .research-index article { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 48px; padding: 22px 0; align-items: baseline; }
   .research-index h3 { font-size: var(--h3); font-weight: 600; line-height: 1.16; }
   .research-index p { margin: 0; max-width: 36em; font-size: var(--body); }
   .research-index p.research-fields { margin-top: 10px; color: var(--soft); font-size: 15px; }
@@ -47,17 +47,18 @@
   .research-index h3 a { text-decoration: none; }
   .research-index h3 a:hover { text-decoration: underline; }
 
-  .tallmere-intro { max-width: 46em; font-size: var(--body); margin: 16px 0 28px; }
-  .tallmere-intro p { margin: 0 0 14px; }
-  .tallmere-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 960px; margin: 0; align-items: start; }
-  .tallmere-screens figure { margin: 0; min-width: 0; }
-  .tallmere-screens img { width: 100%; height: auto; border-radius: 16px; }
-  .tallmere-screens figcaption { margin-top: 12px; font-size: 16px; line-height: 1.45; }
-  .tallmere-screens a { display: block; }
-  @media (max-width: 650px) {
-    .tallmere-screens { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    .tallmere-screens figure { max-width: 360px; }
-  }
+  .leadership { padding-top: 40px; }
+  .leadership > h2 { max-width: 23em; }
+  .leadership__lede { margin: 16px 0 28px; max-width: 46em; font-size: clamp(20px, 2vw, 27px); line-height: 1.35; }
+  .leadership__areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 5vw, 72px); margin: 0; }
+  .leadership__areas > div { padding: 15px 0 18px; }
+  .leadership__areas dt { font-family: var(--display); font-weight: 700; font-size: var(--h3); line-height: 1.15; }
+  .leadership__areas dd { margin: 6px 0 0; font-size: var(--body); line-height: 1.4; }
+  .leadership__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 18px; }
+  .leadership__contact { min-height: 48px; border: 0; padding: 12px 20px; color: #0a1a8f; background: var(--accent); font: 700 19px/1.2 var(--text); cursor: pointer; text-align: left; }
+  .leadership__contact:hover { background: var(--ink); }
+  .leadership__contact:focus-visible { outline-offset: 4px; }
+  @media (max-width: 650px) { .leadership__areas { grid-template-columns: 1fr; } .leadership { padding-top: 28px; } }
 </style>
 <link rel="stylesheet" href="assets/research.css" />
 <meta name="theme-color" content="#1f2bff" />
@@ -70,7 +71,7 @@
   "@id": "https://ronbronson.com/#person",
   "name": "Ron Bronson",
   "url": "https://ronbronson.com/",
-  "description": "Technology and design executive, entrepreneur, software developer and assistant professor of practice in urban technology.",
+  "description": "Technology and design executive, open-source developer and assistant professor of practice in urban technology. Led the expansion of forward-deployed design teams; writes about agent experience and AI governance.",
   "sameAs": [
     "https://ronbronson.design/",
     "https://ronbronson.dev/",
@@ -87,7 +88,15 @@
     "Software development",
     "AI adoption",
     "Agent governance",
-    "Service design"
+    "Open-source software",
+    "Community organizing",
+    "Volunteer technology leadership",
+    "Engineering management",
+    "Technology strategy",
+    "DevSecOps",
+    "Service design",
+    "Forward-deployed design",
+    "Agent experience (AX)"
   ]
 }
 </script>
@@ -95,8 +104,7 @@
 <body>
 <div class="w-wrap">
 
-  <!-- Front page order, set by Ron on 1 December 2026: introduction, featured project, open source and developer tools,
-       selected software, agent experience, research and practice, writing and talks. -->
+  <!-- Front page: introduction, fractional leadership, selected work, writing and talks, open source, research. -->
   <header class="top">
     <div class="top__in g">
       <a class="top__name" href="#top">Ron Bronson</a>
@@ -108,34 +116,68 @@
   <section class="g hero hero--split" id="top" aria-labelledby="h">
     <div class="hero__text">
       <h1 id="h" class="vh">Ron Bronson</h1>
-      <p class="hero__now">I&rsquo;m a product designer, software developer and founder of <a href="https://zeroback.app">Zeroback</a>, a free membership management platform for nonprofits and associations. I build and deploy software with AI coding agents and publish tools to manage agent permissions and record engineering decisions.</p>
-      <p class="hero__now research-affiliation">I&rsquo;m an <a href="https://taubmancollege.umich.edu/faculty/directory/ron-bronson/">assistant professor of practice in urban technology</a> at the University of Michigan&rsquo;s Taubman College of Architecture and Urban Planning. My research interests include critical urbanism, economic sociology and the consequences of technology in everyday life.</p>
-      <p class="hero__now research-affiliation">I approach AI adoption as an engineering management problem: how teams introduce coding agents into existing codebases, set development standards, control access and test changes before deployment. My open-source tools explore how to govern agent actions and preserve an audit trail. <a href="https://ronbronson.design/">Technology leadership and consulting</a>.</p>
+      <p class="hero__now">What if we could just improve technology right now? I lead product and engineering organizations to fix legacy bottlenecks, modernize technical delivery and put working guardrails around AI in high-stakes environments.</p>
+      <p class="hero__now research-affiliation">Currently: <a href="https://taubmancollege.umich.edu/faculty/directory/ron-bronson/">Assistant Professor of Practice in Urban Technology</a>, University of Michigan&rsquo;s Taubman College of Architecture and Urban Planning. Previously: entrepreneur in residence at <strong>State Capacity AI</strong>, chief of staff for delivery in the Federal Acquisition Service, and executive leadership at <strong>18F</strong>, where my work impacted tens of millions of Americans.</p>
       <p class="hero__links"><a href="https://github.com/quarterback">GitHub</a><a href="https://www.npmjs.com/~ronbronson">npm</a><a href="#contact" data-contact>Email</a><a href="https://www.linkedin.com/in/ronbronson/">LinkedIn</a><a href="https://bsky.app/profile/ronbronson.com">Bluesky</a></p>
     </div>
     <figure class="hero__ph"><img src="assets/dev-ron-mic.jpg" alt="Ron speaking into a handheld microphone, wearing a yellow shirt" width="1400" height="933" /></figure>
   </section>
 
-  <section class="g sec" id="tallmere" aria-labelledby="h-tallmere">
-    <h2 id="h-tallmere">Tallmere 311: An agent reports a broken streetlight</h2>
-    <div class="tallmere-intro">
-      <p>I built a simulated municipal 311 service using Open311 GeoReport v2. An AI assistant checks for duplicate reports and drafts a request. The resident must approve it before submission. Authorization expires, and each submission carries a receipt of the approval and checks performed.</p>
-      <p>City staff assign and close requests. Residents can confirm repairs or dispute closures, and the audit trail preserves both accounts. I built the application with coding agents and tested duplicates, expired approvals, unclear addresses and disputed closures.</p>
-      <p class="research-fields">Model Context Protocol (MCP) integration &middot; Open311 GeoReport v2 &middot; Cloudflare Workers &middot; Playwright</p>
+  <section class="g sec leadership" id="leadership" aria-labelledby="h-leadership">
+    <h2 id="h-leadership">Fractional technology and delivery leadership</h2>
+    <p class="leadership__lede">I work with executives, boards and public-sector leaders in fractional and interim roles to stabilize operations, manage complex procurements and modernize technology organizations.</p>
+    <dl class="leadership__areas">
+      <div><dt>Organizational delivery and modernization</dt><dd>Scale engineering, product and design teams, modernize legacy systems and establish engineering standards, including CI/CD and DevSecOps.</dd></div>
+      <div><dt>Governance, risk and procurement</dt><dd>Manage security authorization, vendor relationships, IT budgets and long-term technology investments.</dd></div>
+      <div><dt>AI strategy and operational safeguards</dt><dd>Introduce AI coding agents and automation with clear rules for human approval, access, audit trails and risk management.</dd></div>
+      <div><dt>Executive leadership and coaching</dt><dd>Structure technology organizations, develop future leaders and coach managers through major organizational changes.</dd></div>
+    </dl>
+    <div class="leadership__actions">
+      <button type="button" class="leadership__contact" data-contact data-subject="Fractional technology and delivery leadership">Email me about working together</button>
+      <a href="https://ronbronson.design/">My management experience</a>
     </div>
-    <div class="tallmere-screens">
-      <figure>
-        <a href="assets/tallmere/review-streetlight.webp"><img src="assets/tallmere/review-streetlight.webp" alt="Approval screen showing the proposed streetlight report, destination, expiration and duplicate check." width="780" height="1688" loading="lazy" /></a>
-        <figcaption><strong>Approve.</strong> The resident reviews the address, report, destination and checks before filing.</figcaption>
-      </figure>
-      <figure>
-        <a href="assets/tallmere/streetlight-confirmed.webp"><img src="assets/tallmere/streetlight-confirmed.webp" alt="Transaction history showing resident authorization, city acceptance, repair and resident confirmation." width="780" height="1834" loading="lazy" /></a>
-        <figcaption><strong>Confirm.</strong> The city closes the streetlight request. The resident independently confirms the repair.</figcaption>
-      </figure>
-      <figure>
-        <a href="assets/tallmere/branch-disputed.webp"><img src="assets/tallmere/branch-disputed.webp" alt="Disputed fallen branch report showing the city's closure and the resident's subsequent dispute." width="780" height="1688" loading="lazy" /></a>
-        <figcaption><strong>Dispute.</strong> In a separate scenario, the city closes a fallen branch report, but the resident says the branch remains.</figcaption>
-      </figure>
+  </section>
+
+  <section class="g sec" id="selected-work" aria-labelledby="h-selected-work">
+    <h2 id="h-selected-work">Selected software and research</h2>
+    <div class="research-index">
+      <article>
+        <h3><a href="https://github.com/quarterback/judgment-routing">Judgment Routing</a></h3>
+        <div><p>My proposed policy framework for deciding when an AI agent can act on its own, when an action needs verification or human approval, and when to consult a specialist. Each decision produces a receipt in the proposed model.</p><p class="research-fields">Agent security, delegated authority, auditability</p></div>
+      </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/project-six">Project Six / Snaprates</a></h3>
+        <div><p>A working audit engine that independently checks synthetic SNAP benefit decisions, keeps verification separate from human decision-making and preserves source records. A <a href="https://github.com/quarterback/project-six/tree/main/contracts">versioned data contract</a> limits what information the checker receives. <a href="https://snaprates.app/">Public simulation</a>.</p><p class="research-fields">Python, data integrity, reproducible evaluation</p></div>
+      </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/vloora/pull/117">Tallmere 311</a></h3>
+        <div><p>A working model of a city&rsquo;s 311 service. AI drafts and routes service requests with explicit resident approval, expiring permissions and a record of disputed closures.</p><p class="research-fields">Open311, Model Context Protocol, authorization</p></div>
+      </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/prep-network">VarsityApex</a></h3>
+        <div><p>A data pipeline that standardizes legacy PDF and CSV records, validates totals and tracks source provenance. I <a href="https://github.com/quarterback/prep-network/blob/main/docs/AAR-build-scaling.md">cut build time from 252 seconds to 64 seconds</a> without changing the output.</p><p class="research-fields">Python, data engineering, performance engineering</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="g sec" id="writing" aria-labelledby="h-wr">
+    <h2 id="h-wr">Writing and talks</h2>
+    <ul class="wlist">
+      <li><span class="wlist__d">May 2026</span><a href="https://masthead.ronbronson.com/blog/what-forward-deployed-design-actually-looks-like/">What Forward Deployed Design Actually Looks Like</a></li>
+      <li><span class="wlist__d">August 2026</span><a href="https://masthead.ronbronson.com/blog/agent-experience-needs-failure-affordances/">Agent Experience Needs Failure Affordances</a></li>
+      <li><span class="wlist__d">June 2025</span><a href="https://blog.ronbronson.com/context-engineering-for-llms-starts-with-systems-not-prompts">Context Engineering for LLMs Starts With Systems, Not Prompts</a></li>
+      <li><span class="wlist__d">January 2026</span><a href="https://blog.ronbronson.com/who-holds-the-pen-why-ai-agents-need-a-manager-not-just-a-manual">Who Holds the Pen? Why AI Agents Need a Manager, Not Just a Manual</a></li>
+    </ul>
+    <p class="research-note"><a href="https://blog.ronbronson.com">All essays</a> &middot; <a href="https://blog.ronbronson.dev">Sideline Engineering</a></p>
+    <div class="media research-media" id="talks">
+      <figure><div class="vidwrap"><iframe src="https://www.youtube-nocookie.com/embed/hnAScuK-oMo" title="Beyond Civic Tech: Public Mechanics Starts at Home, Ron Bronson at CUGOS" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>Beyond Civic Tech: Public Mechanics Starts at Home<span>CUGOS Fall Fling keynote, November 2025</span></figcaption></figure>
+      <div>
+        <ul class="wlist research-talks">
+          <li><span class="wlist__d">2025</span><a href="https://www.youtube.com/watch?v=4HKTGod1Xyo">Repairing Service Design for the Age of AI, Service Design Show</a></li>
+          <li><span class="wlist__d">2020</span><a href="https://podcasts.apple.com/us/podcast/consequence-design-with-ron-bronson/id1505591873?i=1000479159967">Consequence Design, Technically Speaking</a></li>
+        </ul>
+        <p><a href="talks.html">More talks and lectures</a> &middot; <a href="https://www.ronbronson.design/talks.html">Design talks</a></p>
+      </div>
     </div>
   </section>
 
@@ -183,18 +225,6 @@
     <h2 id="h-research">Research and practice</h2>
     <div class="research-index">
       <article>
-        <h3><a href="https://github.com/quarterback/project-six">Project Six / Snaprates</a></h3>
-        <div><p>An independent checker recalculates synthetic SNAP benefit decisions without changing the eligibility system. A <a href="https://github.com/quarterback/project-six/tree/main/contracts">versioned data contract</a> limits the data exchanged, preserves source evidence and separates verification from human decision authority. The checker runs in isolation. <a href="https://snaprates.app/">Public simulation</a>.</p><p class="research-fields">Python, data integrity, reproducible evaluation</p></div>
-      </article>
-      <article>
-        <h3><a href="https://github.com/quarterback/prep-network">VarsityApex</a></h3>
-        <div><p>A sports data platform that normalizes legacy PDF and CSV records, validates totals and tracks data provenance. I <a href="https://github.com/quarterback/prep-network/blob/main/docs/AAR-build-scaling.md">cut build time from 252 seconds to 64 seconds</a> without changing the output.</p><p class="research-fields">Python, structured data, deterministic validation, performance engineering</p></div>
-      </article>
-      <article>
-        <h3><a href="https://github.com/quarterback/judgment-routing">Judgment routing</a></h3>
-        <div><p>My proposed policy layer checks an AI agent&rsquo;s action against uncertainty, stakes, delegated authority and novelty. The <a href="https://github.com/quarterback/judgment-routing">specification</a> describes four routes: proceed, verify, escalate to a human or refer to a specialist. Each decision produces a receipt in the proposed model.</p><p class="research-fields">Agent security, authorization, auditability</p></div>
-      </article>
-      <article>
         <h3>Consequence Design and Design as Repair</h3>
         <div><p>I spoke about <a href="https://consequencedesign.com/">Consequence Design</a> at a <a href="https://digital.gov/resources/deceptive-design-how-to-identify-and-combat-consequence-design">U.S. Web Design System event</a> in 2020. In 2021, I gave <a href="https://blog.ronbronson.com/the-designers-share-of-the-problem">The Designer’s Share of the Problem</a> at IxDA Oslo. I returned to Oslo in 2025 to introduce <a href="https://blog.ronbronson.com/design-as-repair/">Design as Repair</a> and gave a keynote on the subject at <a href="https://www.throughlineconf.com/speakers/ron-bronson">Throughline</a> in January 2026.</p><p class="research-fields">Sociotechnical systems, resilience engineering, maintenance</p></div>
       </article>
@@ -204,7 +234,7 @@
       </article>
       <article>
         <h3>Public mechanics and mission engineering</h3>
-        <div><p>In 2025, I founded the Portland Digital Corps, which brought together 50 volunteers to rebuild six nonprofit websites. That November, I gave a <a href="https://www.youtube.com/watch?v=hnAScuK-oMo">keynote on public mechanics</a> at the CUGOS Fall Fling in Seattle. At Michigan, I teach <a href="https://masthead.ronbronson.com/public-mechanics.html">Public Mechanics</a>, a course on how public services are funded, organized and run.</p><p class="research-fields">State capacity, civilian mission engineering, logistics, digital statecraft</p></div>
+        <div><p>In November 2025, I gave a <a href="https://www.youtube.com/watch?v=hnAScuK-oMo">keynote on public mechanics</a> at the CUGOS Fall Fling in Seattle. At Michigan, I teach <a href="https://masthead.ronbronson.com/public-mechanics.html">Public Mechanics</a>, a course on how public services are funded, organized and run.</p><p class="research-fields">State capacity, civilian mission engineering, logistics, digital statecraft</p></div>
       </article>
       <article>
         <h3>Speculative computation</h3>
@@ -213,28 +243,6 @@
     </div>
   </section>
 
-  <section class="g sec" id="writing" aria-labelledby="h-wr">
-    <h2 id="h-wr">Writing and talks</h2>
-    <ul class="wlist">
-      <li><span class="wlist__d">January 2026</span><a href="https://blog.ronbronson.com/who-holds-the-pen-why-ai-agents-need-a-manager-not-just-a-manual">Who Holds the Pen? Why AI Agents Need a Manager, Not Just a Manual</a></li>
-      <li><span class="wlist__d">June 2025</span><a href="https://blog.ronbronson.com/context-engineering-for-llms-starts-with-systems-not-prompts">Context Engineering for LLMs Starts With Systems, Not Prompts</a></li>
-      <li><span class="wlist__d">February 2025</span><a href="https://blog.ronbronson.com/service-design-for-ai-the-disintermediation-problem">Service Design for AI: The Disintermediation Problem</a></li>
-      <li><span class="wlist__d">November 2026</span><a href="https://blog.ronbronson.com/forward-deployed-design-as-plumbing/">Forward-Deployed Design as Plumbing</a></li>
-      <li><span class="wlist__d">October 2026</span><a href="https://vloora.com/writing/permit-review-delays/">Permit review statistics can hide long delays</a></li>
-      <li><span class="wlist__d">May 2021</span><a href="https://blog.ronbronson.com/what-is-it">What Is Consequence Design, Anyway?</a></li>
-    </ul>
-    <p class="research-note"><a href="https://blog.ronbronson.com">All essays</a> &middot; <a href="https://blog.ronbronson.dev">Sideline Engineering</a></p>
-    <div class="media research-media" id="talks">
-      <figure><div class="vidwrap"><iframe src="https://www.youtube-nocookie.com/embed/hnAScuK-oMo" title="Beyond Civic Tech: Public Mechanics Starts at Home, Ron Bronson at CUGOS" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>Beyond Civic Tech: Public Mechanics Starts at Home<span>CUGOS Fall Fling keynote, November 2025</span></figcaption></figure>
-      <div>
-        <ul class="wlist research-talks">
-          <li><span class="wlist__d">2025</span><a href="https://www.youtube.com/watch?v=4HKTGod1Xyo">Repairing Service Design for the Age of AI, Service Design Show</a></li>
-          <li><span class="wlist__d">2020</span><a href="https://podcasts.apple.com/us/podcast/consequence-design-with-ron-bronson/id1505591873?i=1000479159967">Consequence Design, Technically Speaking</a></li>
-        </ul>
-        <p><a href="talks.html">More talks and lectures</a> &middot; <a href="https://www.ronbronson.design/talks.html">Design talks</a></p>
-      </div>
-    </div>
-  </section>
 </main>
 
   <footer class="g foot" id="contact">
