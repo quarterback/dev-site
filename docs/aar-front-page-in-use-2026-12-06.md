@@ -45,3 +45,13 @@
 - Rewrite the older EDITORIAL.md lines about the research focused homepage if this order stays.
 
 **Trace:** none reconciled; this record is from the session transcript.
+
+## Follow-up, same day: duplications and total downloads
+**Instruction:** "remove the duplications then. and as far as total downloads i found a site that will aggregate them for me so far," with npm-stat links for ClosedTab, Plain Language Default and Red Pen Editor (Jan. 5 to Dec. 5, 2026) and the Prosekeep npm page.
+**Changes:**
+- Removed Zeroback's description from its entry, since the hero already says it.
+- Removed two hero lines that restated what the ClosedTab entry says: "and publish tools to manage agent permissions and record engineering decisions" from the first paragraph, and "My open-source tools explore how to govern agent actions and preserve an audit trail." from the third.
+- Download counts now show total downloads since Jan. 1, 2026, from the same npm data npm-stat uses, instead of the past year. The npm API answers ranges of up to 18 months, so the start date needs moving after mid 2027.
+- EDITORIAL.md records the totals and a rule to say each thing once.
+**Judgment:** which copy of each duplicate to keep. The entry's Zeroback line went and the hero's stayed; the hero's tool lines went and the ClosedTab entry's stayed. The CUGOS keynote still appears in Research and practice and as the talk video; that part of the page was out of scope.
+**Not checked:** the real totals. npm-stat and npm render their numbers in the browser, and neither could be read from this session.

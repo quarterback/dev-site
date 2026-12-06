@@ -121,9 +121,9 @@
   <section class="g hero hero--split" id="top" aria-labelledby="h">
     <div class="hero__text">
       <h1 id="h" class="vh">Ron Bronson</h1>
-      <p class="hero__now">I&rsquo;m a product designer, software developer and founder of <a href="https://zeroback.app">Zeroback</a>, a free membership management platform for nonprofits and associations. I build and deploy software with AI coding agents and publish tools to manage agent permissions and record engineering decisions.</p>
+      <p class="hero__now">I&rsquo;m a product designer, software developer and founder of <a href="https://zeroback.app">Zeroback</a>, a free membership management platform for nonprofits and associations. I build and deploy software with AI coding agents.</p>
       <p class="hero__now research-affiliation">I&rsquo;m an <a href="https://taubmancollege.umich.edu/faculty/directory/ron-bronson/">assistant professor of practice in urban technology</a> at the University of Michigan&rsquo;s Taubman College of Architecture and Urban Planning. My research interests include critical urbanism, economic sociology and the consequences of technology in everyday life.</p>
-      <p class="hero__now research-affiliation">I approach AI adoption as an engineering management problem: how teams introduce coding agents into existing codebases, set development standards, control access and test changes before deployment. My open-source tools explore how to govern agent actions and preserve an audit trail. <a href="https://ronbronson.design/">Technology leadership and consulting</a>.</p>
+      <p class="hero__now research-affiliation">I approach AI adoption as an engineering management problem: how teams introduce coding agents into existing codebases, set development standards, control access and test changes before deployment. <a href="https://ronbronson.design/">Technology leadership and consulting</a>.</p>
       <p class="hero__links"><a href="https://github.com/quarterback">GitHub</a><a href="https://www.npmjs.com/~ronbronson">npm</a><a href="#contact" data-contact>Email</a><a href="https://www.linkedin.com/in/ronbronson/">LinkedIn</a><a href="https://bsky.app/profile/ronbronson.com">Bluesky</a></p>
     </div>
     <figure class="hero__ph"><img src="assets/dev-ron-mic.jpg" alt="Ron speaking into a handheld microphone, wearing a yellow shirt" width="1400" height="933" /></figure>
@@ -162,7 +162,6 @@
     <h2 id="h-zeroback">Zeroback</h2>
     <div class="lead">
       <div>
-        <p>A free membership management platform for nonprofits and associations.</p>
         <p class="run"><span>Used by hundreds of organizations</span><span>Each new organization is approved before it can email anyone</span></p>
         <p class="oss__links"><a href="https://zeroback.app">Zeroback</a></p>
       </div>
@@ -316,15 +315,18 @@
   </script>
 
   <script>
-    /* npm download counts for the past year, filled in from the public npm API.
-       A line stays hidden if the request fails, so the page never shows an empty count. */
+    /* Total npm downloads since Jan. 1, 2026 (before any of these packages shipped),
+       from the public npm API. The API answers ranges of up to 18 months, so move FROM
+       forward after mid 2027. A line stays hidden if the request fails. */
     (function () {
+      var FROM = "2026-01-01";
+      var to = new Date().toISOString().slice(0, 10);
       document.querySelectorAll("[data-npm]").forEach(function (el) {
-        fetch("https://api.npmjs.org/downloads/point/last-year/" + el.getAttribute("data-npm"))
+        fetch("https://api.npmjs.org/downloads/point/" + FROM + ":" + to + "/" + el.getAttribute("data-npm"))
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (d) {
             if (!d || typeof d.downloads !== "number" || d.downloads < 1) return;
-            el.textContent = d.downloads.toLocaleString("en-US") + " downloads in the past year";
+            el.textContent = d.downloads.toLocaleString("en-US") + " downloads";
             el.hidden = false;
           })
           .catch(function () {});
