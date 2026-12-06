@@ -46,6 +46,7 @@ Each project card carries `Status`, `Audience`, and `My contribution`. There is 
 Set by Ron, 7 November 2026. Every edit to any of the three sites keeps this:
 
 - Ron is a designer, a technology executive, and a hands-on AI practitioner, all in the present tense.
+- On .dev, Ron is an open source builder first (set by Ron, Dec. 6, 2026): a career in open source and content management systems such as Drupal (he spoke at DrupalCon Nashville in 2018), organizing developer communities, and working between design and development.
 - Name technical methods when relevant to an inquiry. Do not turn the .dev homepage into a technical capability catalogue.
 - On .dev, emphasize research questions and published work. Mention institutional affiliations when relevant and current.
 - Support technical claims with specific workflows and artifacts, and keep the broader range of his work visible.

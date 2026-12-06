@@ -63,3 +63,14 @@
 ## Follow-up: introduction to the tools list
 **Instruction:** Ron: introduce the tools by saying "These are all agent skills I was using my own workflows and decided to share them in case they're useful to other people."
 **Changes:** his sentence sits above Prosekeep, Red Pen Editor and Plain Language Default. One word added: "in" before "my own workflows," which the sentence was missing.
+
+## Follow-up: open source builder in the title, descriptions and hero
+**Instruction:** Ron: update the meta description and page title for the executive stance and his npm and open source work; the header should present him as an open source builder, with his career in open source and content management tools like Drupal, his DrupalCon talk, organizing developer communities, and bridging design and development.
+**Changes:**
+- Title (page, Open Graph, Twitter): "Ron Bronson | Open source builder and technology executive".
+- Description (all three, third person): "Ron Bronson is an open source builder and technology executive. He publishes AI agent tools on npm, founded Zeroback and has worked in open source since his Drupal years."
+- Hero: "product designer" became "open source builder" in the first sentence. A new paragraph after it covers the open source career, the 2018 DrupalCon talk on moving a small city's website to Drupal, organizing developer communities and bridging designers and developers.
+- Structured data: description adds "Open source builder"; topics add open source software, Drupal and content management systems.
+- EDITORIAL.md: identity line for .dev records this.
+**Judgment:** the new hero paragraph is the agent's wording from Ron's message. The talk details (DrupalCon Nashville, April 2018, "Migrating a Small City to Drupal" with Charles Brandt) come from his talks list in an earlier chat. "Product designer" was replaced rather than kept beside "open source builder" so the first sentence doesn't grow.
+**Checked:** Prosekeep, 0 mechanical findings. Page renders at 1440 px and 390 px with no horizontal scroll.
