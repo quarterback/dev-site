@@ -74,3 +74,8 @@
 - EDITORIAL.md: identity line for .dev records this.
 **Judgment:** the new hero paragraph is the agent's wording from Ron's message. The talk details (DrupalCon Nashville, April 2018, "Migrating a Small City to Drupal" with Charles Brandt) come from his talks list in an earlier chat. "Product designer" was replaced rather than kept beside "open source builder" so the first sentence doesn't grow.
 **Checked:** Prosekeep, 0 mechanical findings. Page renders at 1440 px and 390 px with no horizontal scroll.
+
+## Follow-up: shorter
+**Instruction:** Ron: "that's too fucking long and why do you insist on always adding a second sentence to prove my claims? i hate that it's unnecessary."
+**Changes:** the new hero paragraph is one sentence: "I've worked in open source my whole career, from Drupal to developer communities, as the bridge between design and development." The description is one sentence: "Ron Bronson is an open source builder, technology executive and founder of Zeroback." The DrupalCon detail is gone from the page.
+**Change for next run:** state Ron's claim once and stop. No follow-up sentence that supports or proves it.
