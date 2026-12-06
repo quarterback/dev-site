@@ -135,7 +135,7 @@
       <div>
         <p>CLI, MCP server and agent skill to manage delegated authority, record engineering decisions and reconcile agent actions against execution traces.</p>
         <pre class="oss__cmd"><code>npm install -g closedtab</code></pre>
-        <p class="run"><span class="dl" data-npm="closedtab" hidden></span><span>Every change is tested before release</span></p>
+        <p class="run"><span class="dl" data-npm="closedtab" data-count="1876">1,876 downloads</span><span>Every change is tested before release</span></p>
         <p class="oss__links"><a href="https://github.com/quarterback/closedtab">GitHub</a><a href="https://www.npmjs.com/package/closedtab">npm</a><a href="projects/closedtab.html">Docs</a></p>
       </div>
       <div class="lead__demo">
@@ -189,7 +189,7 @@
         <div><p>Editorial standards and checks for writing with AI agents: house style, plain language and comparisons between drafts.</p>
           <pre class="oss__cmd"><code>npx prosekeep@0.3.0 init</code></pre>
           <p class="research-fields">Version 0.3.0 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
-          <p class="run"><span class="dl" data-npm="prosekeep" hidden></span></p>
+          <p class="run"><span class="dl" data-npm="prosekeep" data-count="1516">1,516 downloads</span></p>
           <p class="oss__links"><a href="https://github.com/quarterback/prosekeep">GitHub</a><a href="https://www.npmjs.com/package/prosekeep">npm</a><a href="projects/prosekeep.html">Docs</a></p></div>
       </article>
       <article>
@@ -197,7 +197,7 @@
         <div><p>Removes unearned words from a draft and keeps its meaning. It runs locally, with no hosted service or API key.</p>
           <pre class="oss__cmd"><code>npm install -g red-pen-editor</code></pre>
           <p class="research-fields">Version 0.2.1 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
-          <p class="run"><span class="dl" data-npm="red-pen-editor" hidden></span></p>
+          <p class="run"><span class="dl" data-npm="red-pen-editor" data-count="654">654 downloads</span></p>
           <p class="oss__links"><a href="https://github.com/quarterback/red-pen-editor">GitHub</a><a href="https://www.npmjs.com/package/red-pen-editor">npm</a></p></div>
       </article>
       <article>
@@ -205,7 +205,7 @@
         <div><p>Federal plain-language rules for AI coding agents, installed into a project for Codex, Claude Code and Cursor.</p>
           <pre class="oss__cmd"><code>npx --yes plain-language-default@latest install --target all</code></pre>
           <p class="research-fields">Version 0.1.0 &middot; CLI, MCP server, Agent Skill</p>
-          <p class="run"><span class="dl" data-npm="plain-language-default" hidden></span></p>
+          <p class="run"><span class="dl" data-npm="plain-language-default" data-count="661">661 downloads</span></p>
           <p class="oss__links"><a href="https://github.com/quarterback/plain-as-day">GitHub</a><a href="https://www.npmjs.com/package/plain-language-default">npm</a></p></div>
       </article>
     </div>
@@ -317,7 +317,8 @@
   <script>
     /* Total npm downloads since Jan. 1, 2026 (before any of these packages shipped),
        from the public npm API. The API answers ranges of up to 18 months, so move FROM
-       forward after mid 2027. A line stays hidden if the request fails. */
+       forward after mid 2027. Each line starts with the total Ron recorded on Dec. 6, 2026
+       (data-count) and only changes when npm returns a higher number. */
     (function () {
       var FROM = "2026-01-01";
       var to = new Date().toISOString().slice(0, 10);
@@ -325,9 +326,9 @@
         fetch("https://api.npmjs.org/downloads/point/" + FROM + ":" + to + "/" + el.getAttribute("data-npm"))
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (d) {
-            if (!d || typeof d.downloads !== "number" || d.downloads < 1) return;
+            if (!d || typeof d.downloads !== "number") return;
+            if (d.downloads <= Number(el.getAttribute("data-count") || 0)) return;
             el.textContent = d.downloads.toLocaleString("en-US") + " downloads";
-            el.hidden = false;
           })
           .catch(function () {});
       });

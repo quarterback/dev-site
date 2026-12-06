@@ -55,3 +55,7 @@
 - EDITORIAL.md records the totals and a rule to say each thing once.
 **Judgment:** which copy of each duplicate to keep. The entry's Zeroback line went and the hero's stayed; the hero's tool lines went and the ClosedTab entry's stayed. The CUGOS keynote still appears in Research and practice and as the talk video; that part of the page was out of scope.
 **Not checked:** the real totals. npm-stat and npm render their numbers in the browser, and neither could be read from this session.
+
+## Follow-up: Ron's download totals
+**Instruction:** Ron supplied totals from npm-stat: Prosekeep 1,516; ClosedTab 1,876; Plain Language Default 661; Red Pen Editor 654.
+**Changes:** each count now shows his total in the HTML, so it appears even when the npm API can't be reached. The script replaces it only when npm returns a higher number. Checked with the API blocked (his totals show) and mocked (higher numbers replace them, lower ones don't).
