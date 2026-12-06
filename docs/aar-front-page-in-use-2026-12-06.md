@@ -1,0 +1,47 @@
+# Agent Action Record: front page leads with what people use (6 December 2026)
+
+**Review date:** 2026-12-06
+**Reviewed by:** agent self-review
+**Agent / system:** Claude (cloud session)
+**Task or period under review:** Reordering `index.html` around ClosedTab, Zeroback and Oregon Tennis, from mockups Ron reviewed in chat
+**Accountable human (name or role):** Ron Bronson, site owner
+
+## 1. Intent: what was supposed to happen
+**Instruction given (actual wording, excerpts):** Ron wanted .dev to move "away from silly billy side projects on the front page" toward "showing the most useful stuff that people are using" and to "weave these bonafides into the page's design." He said the career story "stays on .design and .dev becomes action oriented." After reviewing mockups, he objected to new section headings ("I HAD HEADINGS BEFORE WHY DID YOU CHANGE THEM"), asked "do i need headings at all? not sure i do," and then said "open the pr." He gave Zeroback's usage as hundreds of organizations.
+**Success defined in advance as:** the page matches the last mockup he saw (mock-c): ClosedTab with the Tallmere 311 demo first, then Zeroback, then Oregon Tennis, then the other tools; no section headings above those groups; his own headings, captions and descriptions kept word for word; short plain detail lines under each entry.
+**Authority granted to the agent:** edit dev-site on a branch and open a PR. Not merging.
+**Out of scope:** the hero, research and practice, writing and talks, the Projects room, other sites.
+
+## 2. Action: what actually happened
+1. Branched `front-page-in-use-2026-12-06` from `main` at 2359953, which already included the Dec. 6 hero and description edits from PR #133. Those are kept as they are.
+2. `index.html`:
+   - **ClosedTab** is now its own section with the current description, install command, links and the Tallmere 311 heading and three screens with their captions as the demo. The two Tallmere text paragraphs are no longer on the front page.
+   - **Zeroback** gets its own section with the hero's description, two detail lines ("Used by hundreds of organizations"; "Each new organization is approved before it can email anyone") and the Reports screen from the Vloora repo's Zeroback page, copied to `assets/zeroback/reports.webp`.
+   - **Oregon Tennis** gets its own section with the line used for it on ronbronson.design, two detail lines from the or-tennis-data workflow (the data refreshes every four hours in season, and tests run before the refresh) and the existing `assets/oregon-tennis/home.png`.
+   - **Prosekeep, Red Pen Editor and Plain Language Default** keep their entries unchanged under a visually hidden heading, with no divider lines.
+   - **PBBG Content Schema** is off the front page. Its project page and the Projects room still link it.
+   - **npm download counts** load from `api.npmjs.org` (past year) and fill a line under each package. If the request fails, the line stays hidden.
+   - The front page order comment now records this order.
+3. `EDITORIAL.md`: the Home row and a dated paragraph record the new order and how the detail lines are written.
+4. Checked with Playwright at 1440 px and 390 px (no horizontal scroll). With the npm API mocked, counts appear. With it blocked, the lines stay hidden. `npx prosekeep check index.html` reports 0 mechanical findings.
+
+## 3. Judgment: decisions the agent made alone
+- **Detail lines.** Wording is the agent's, stated as plain facts. Ron saw them in the mockup and did not object, but they are his to rewrite.
+- **"In the past year"** for download counts. Ron did not choose between monthly and cumulative. The npm API gives the past year in one request.
+- **Zeroback image.** The Reports screen from the Vloora repo over the People screen from the voluntold repo, because it shows renewals and participation.
+- **Visually hidden heading** for the tools list, to keep the heading order for screen readers without a visible section heading.
+
+## 4. Deviation
+- `EDITORIAL.md` still says the home page emphasizes research interests and should not feature tools. Ron's Dec. 6 instruction supersedes those lines; the dated paragraph records that, but the older lines were not rewritten.
+- Zeroback's description repeats the hero's line about Zeroback.
+
+## 5. Consequence and risk
+- If the npm API stops allowing browser requests, the counts vanish quietly. Nothing else breaks.
+- "Hundreds of organizations" is Ron's figure. Update it when it changes.
+
+## 6. Change: what should happen next
+- Ron rewrites the detail lines and the Zeroback and Oregon Tennis descriptions as he wants.
+- Decide whether the hero or the Zeroback entry carries the Zeroback description.
+- Rewrite the older EDITORIAL.md lines about the research focused homepage if this order stays.
+
+**Trace:** none reconciled; this record is from the session transcript.

@@ -54,6 +54,19 @@
   .tallmere-screens img { width: 100%; height: auto; border-radius: 16px; }
   .tallmere-screens figcaption { margin-top: 12px; font-size: 16px; line-height: 1.45; }
   .tallmere-screens a { display: block; }
+
+  .lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 56px; align-items: start; margin-top: 8px; }
+  .lead p { margin: 0 0 14px; font-size: var(--body); max-width: 34em; }
+  .lead .oss__cmd { margin: 6px 0 0; padding: 10px 14px; background: var(--shot); overflow-x: auto; font-family: var(--mono); font-size: 15px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .lead__demo h3 { font-size: var(--h3); font-weight: 600; line-height: 1.16; margin: 0 0 16px; }
+  .lead .tallmere-screens { max-width: none; gap: 16px; }
+  .lead__img { margin: 0; }
+  .lead__img img { display: block; width: 100%; height: auto; background: var(--shot); }
+  .run { display: flex; flex-direction: column; gap: 2px; margin: 14px 0 0 !important; font-size: 17px !important; line-height: 1.45; }
+  .run:empty, .run:not(:has(span:not([hidden]))) { display: none; }
+  .oss--plain { margin-top: 56px; border-top: 0; }
+  .oss--plain article { border-bottom: 0; }
+  @media (max-width: 860px) { .lead { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 650px) {
     .tallmere-screens { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .tallmere-screens figure { max-width: 360px; }
@@ -95,8 +108,8 @@
 <body>
 <div class="w-wrap">
 
-  <!-- Front page order, set by Ron on 1 December 2026: introduction, featured project, open source and developer tools,
-       selected software, agent experience, research and practice, writing and talks. -->
+  <!-- Front page order, set by Ron on 6 December 2026: introduction; ClosedTab with the Tallmere 311 demo;
+       Zeroback; Oregon Tennis; the other open source tools; research and practice; writing and talks. -->
   <header class="top">
     <div class="top__in g">
       <a class="top__name" href="#top">Ron Bronson</a>
@@ -116,13 +129,17 @@
     <figure class="hero__ph"><img src="assets/dev-ron-mic.jpg" alt="Ron speaking into a handheld microphone, wearing a yellow shirt" width="1400" height="933" /></figure>
   </section>
 
-  <section class="g sec" id="tallmere" aria-labelledby="h-tallmere">
-    <h2 id="h-tallmere">Tallmere 311: An agent reports a broken streetlight</h2>
-    <div class="tallmere-intro">
-      <p>I built a simulated municipal 311 service using Open311 GeoReport v2. An AI assistant checks for duplicate reports and drafts a request. The resident must approve it before submission. Authorization expires, and each submission carries a receipt of the approval and checks performed.</p>
-      <p>City staff assign and close requests. Residents can confirm repairs or dispute closures, and the audit trail preserves both accounts. I built the application with coding agents and tested duplicates, expired approvals, unclear addresses and disputed closures.</p>
-      <p class="research-fields">Model Context Protocol (MCP) integration &middot; Open311 GeoReport v2 &middot; Cloudflare Workers &middot; Playwright</p>
-    </div>
+  <section class="g sec" id="closedtab" aria-labelledby="h-closedtab">
+    <h2 id="h-closedtab">ClosedTab</h2>
+    <div class="lead">
+      <div>
+        <p>CLI, MCP server and agent skill to manage delegated authority, record engineering decisions and reconcile agent actions against execution traces.</p>
+        <pre class="oss__cmd"><code>npm install -g closedtab</code></pre>
+        <p class="run"><span class="dl" data-npm="closedtab" hidden></span><span>Every change is tested before release</span></p>
+        <p class="oss__links"><a href="https://github.com/quarterback/closedtab">GitHub</a><a href="https://www.npmjs.com/package/closedtab">npm</a><a href="projects/closedtab.html">Docs</a></p>
+      </div>
+      <div class="lead__demo">
+        <h3>Tallmere 311: An agent reports a broken streetlight</h3>
     <div class="tallmere-screens">
       <figure>
         <a href="assets/tallmere/review-streetlight.webp"><img src="assets/tallmere/review-streetlight.webp" alt="Approval screen showing the proposed streetlight report, destination, expiration and duplicate check." width="780" height="1688" loading="lazy" /></a>
@@ -137,23 +154,43 @@
         <figcaption><strong>Dispute.</strong> In a separate scenario, the city closes a fallen branch report, but the resident says the branch remains.</figcaption>
       </figure>
     </div>
+      </div>
+    </div>
   </section>
 
-  <section class="g sec" id="open-source" aria-labelledby="h-os">
-    <h2 id="h-os">Open source and developer tools</h2>
-    <div class="research-index oss">
-      <article>
-        <h3><a href="projects/closedtab.html">ClosedTab</a></h3>
-        <div><p>CLI, MCP server and agent skill to manage delegated authority, record engineering decisions and reconcile agent actions against execution traces.</p>
-          <pre class="oss__cmd"><code>npm install -g closedtab</code></pre>
-          <p class="research-fields">Version 0.5.0 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
-          <p class="oss__links"><a href="https://github.com/quarterback/closedtab">GitHub</a><a href="https://www.npmjs.com/package/closedtab">npm</a><a href="projects/closedtab.html">Docs</a></p></div>
-      </article>
+  <section class="g sec" id="zeroback" aria-labelledby="h-zeroback">
+    <h2 id="h-zeroback">Zeroback</h2>
+    <div class="lead">
+      <div>
+        <p>A free membership management platform for nonprofits and associations.</p>
+        <p class="run"><span>Used by hundreds of organizations</span><span>Each new organization is approved before it can email anyone</span></p>
+        <p class="oss__links"><a href="https://zeroback.app">Zeroback</a></p>
+      </div>
+      <figure class="lead__img"><img src="assets/zeroback/reports.webp" alt="Zeroback reports screen for a sample design association, showing membership renewals due in the next 30 days and how many members were offered a task and took part." width="1400" height="860" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <section class="g sec" id="oregon-tennis" aria-labelledby="h-oregon-tennis">
+    <h2 id="h-oregon-tennis">Oregon Tennis</h2>
+    <div class="lead">
+      <div>
+        <p>A computer rating system for high school teams.</p>
+        <p class="run"><span>Updates every four hours during the season</span><span>New results are checked before they go live</span></p>
+        <p class="oss__links"><a href="https://oregontennis.org">Oregon Tennis</a><a href="https://github.com/quarterback/or-tennis-data">GitHub</a></p>
+      </div>
+      <figure class="lead__img"><img src="assets/oregon-tennis/home.png" alt="Oregon Tennis rankings table listing high school teams with their records, league standing and power index." width="2000" height="1433" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <section class="g" id="open-source" aria-labelledby="h-os">
+    <h2 id="h-os" class="vh">Open source and developer tools</h2>
+    <div class="research-index oss oss--plain">
       <article>
         <h3><a href="projects/prosekeep.html">Prosekeep</a></h3>
         <div><p>Editorial standards and checks for writing with AI agents: house style, plain language and comparisons between drafts.</p>
           <pre class="oss__cmd"><code>npx prosekeep@0.3.0 init</code></pre>
           <p class="research-fields">Version 0.3.0 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
+          <p class="run"><span class="dl" data-npm="prosekeep" hidden></span></p>
           <p class="oss__links"><a href="https://github.com/quarterback/prosekeep">GitHub</a><a href="https://www.npmjs.com/package/prosekeep">npm</a><a href="projects/prosekeep.html">Docs</a></p></div>
       </article>
       <article>
@@ -161,19 +198,15 @@
         <div><p>Removes unearned words from a draft and keeps its meaning. It runs locally, with no hosted service or API key.</p>
           <pre class="oss__cmd"><code>npm install -g red-pen-editor</code></pre>
           <p class="research-fields">Version 0.2.1 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
+          <p class="run"><span class="dl" data-npm="red-pen-editor" hidden></span></p>
           <p class="oss__links"><a href="https://github.com/quarterback/red-pen-editor">GitHub</a><a href="https://www.npmjs.com/package/red-pen-editor">npm</a></p></div>
-      </article>
-      <article>
-        <h3><a href="projects/pbbg-content-schema.html">PBBG Content Schema</a></h3>
-        <div><p>Structured content for persistent browser-based games. JSON Schemas, writing policies and a linter keep the story, the rules and the interface text apart.</p>
-          <p class="research-fields">Version 0.6.0 &middot; Node.js 20 &middot; CLI, MCP server, Agent Skill &middot; GitHub only</p>
-          <p class="oss__links"><a href="https://github.com/quarterback/pbbg-content-schema">GitHub</a><a href="projects/pbbg-content-schema.html">Docs</a></p></div>
       </article>
       <article>
         <h3><a href="https://github.com/quarterback/plain-as-day">Plain Language Default</a></h3>
         <div><p>Federal plain-language rules for AI coding agents, installed into a project for Codex, Claude Code and Cursor.</p>
           <pre class="oss__cmd"><code>npx --yes plain-language-default@latest install --target all</code></pre>
           <p class="research-fields">Version 0.1.0 &middot; CLI, MCP server, Agent Skill</p>
+          <p class="run"><span class="dl" data-npm="plain-language-default" hidden></span></p>
           <p class="oss__links"><a href="https://github.com/quarterback/plain-as-day">GitHub</a><a href="https://www.npmjs.com/package/plain-language-default">npm</a></p></div>
       </article>
     </div>
@@ -282,6 +315,22 @@
     })();
   </script>
 
+  <script>
+    /* npm download counts for the past year, filled in from the public npm API.
+       A line stays hidden if the request fails, so the page never shows an empty count. */
+    (function () {
+      document.querySelectorAll("[data-npm]").forEach(function (el) {
+        fetch("https://api.npmjs.org/downloads/point/last-year/" + el.getAttribute("data-npm"))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || typeof d.downloads !== "number" || d.downloads < 1) return;
+            el.textContent = d.downloads.toLocaleString("en-US") + " downloads in the past year";
+            el.hidden = false;
+          })
+          .catch(function () {});
+      });
+    })();
+  </script>
 </div>
 <script src="assets/contact.js" defer></script>
 </body>

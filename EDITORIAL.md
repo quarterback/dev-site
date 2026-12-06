@@ -28,8 +28,10 @@ Short sentences, no staging, and a fact at the end that only he could supply. Th
 
 | Type | Reader question and job | Required sections | Primary source |
 | --- | --- | --- | --- |
-| Home | "Who is he, and what has he built and published?" | introduction, open source and developer tools, research and practice, writing and talks | Ron’s own introduction, the npm registry, the project pages, existing writing and talks |
+| Home | "Who is he, and what has he built and published?" | introduction, ClosedTab with the Tallmere 311 demo, Zeroback, Oregon Tennis, the other open source tools, research and practice, writing and talks | Ron’s own introduction, the npm registry, the project repos, existing writing and talks |
 | Project | "How does this work and what did he decide?" | problem, model, what shipped, what changed after release | the project itself |
+
+**Front page, set by Ron on Dec. 6, 2026.** The front page leads with what people use, in this order: ClosedTab with the Tallmere 311 demo, Zeroback, Oregon Tennis, then the other open source tools. No section headings above these groups; each product name is its heading. Under each entry, short plain lines state facts from the repo or from Ron (usage, tests, approvals, update schedule). Write them for a nontechnical reader and set them in body type. Zeroback's usage figure ("hundreds of organizations") comes from Ron. npm download counts load live from the npm API and stay hidden if the request fails.
 
 ## The specs rows, and the one that is missing
 
