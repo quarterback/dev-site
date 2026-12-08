@@ -9,7 +9,7 @@ Ron published project-seven-transactions and varsityapex on PyPI and listed ever
 ## 2. Action
 - authorityy, Trafficlyte, Project Seven transactions and VarsityApex SDK: replaced the agent-written descriptions with Ron's wording from the README, and took links from the same table.
 - Install commands now use the published packages: `npm install trafficlyte` (npm 0.1.0, published by ronbronson), `pip install project-seven-transactions` and `pip install varsityapex` (PyPI 0.1.0, Python 3.10 or later).
-- Project Seven card renamed "Project Seven transactions" to match the package. Links: GitHub, PyPI, SDK docs.
+- Project Seven card renamed "Transaction Lifecycle SDK", the name its own docs use, with the title linking to those docs. Links: GitHub, PyPI, SDK docs.
 - Selected software and research: added Absaroka Business Exchange, using the README's description and linking the project-seven repository.
 - ClosedTab, Prosekeep, Red Pen Editor, Plain Language Default and PBBG Content Schema keep their existing site text.
 - Prosekeep 0.3.0: 0 mechanical findings.
