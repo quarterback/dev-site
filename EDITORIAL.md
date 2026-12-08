@@ -52,6 +52,9 @@ Set by Ron, 7 November 2026. Every edit to any of the three sites keeps this:
 - No placeholders on any page. If the content doesn't exist, delete the reference.
 - Voice: ronbronson.design is written in the third person; ronbronson.dev and masthead are written in the first person, with contractions. Meta descriptions and OG tags are third person on all three. Set by Ron, 7 November 2026.
 
+
+- Public tool listings are product documentation, not engineering handoffs. Link to stable repository, documentation, demo and package pages; do not show implementation PRs, development branches, CI results, pending publication notes or internal review status unless Ron explicitly requests them. Keep release verification and development history in the AAR or PR description. Prepare listings for the intended release and confirm versions and install commands before publishing.
+
 ## Writing mechanics
 
 For new public-facing copy, use AP style (Nov. 29, 2026). Use AP date abbreviations with specific dates, spell out month names when used alone with a year, omit the serial comma in simple series and retain it where necessary for clarity. Preserve official names and published titles. Use first person and contractions on .dev. Lead with present work and documented contributions. Avoid institution, institutions and institutional as generic stand-ins for governments, agencies, companies, public services, rules or systems. Name the actual actor or mechanism. Each research area should have evidence from teaching, published writing, speaking or completed work. Related fields can appear as secondary subject terms; do not present them as credentials. Remove generic claims, filler, forced contrasts, rhetorical triplets and promotional summaries. Apply the no-ai-slop/humanizer review before shipping. Preserve personal voice and do not invent evidence.

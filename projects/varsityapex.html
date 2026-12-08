@@ -127,7 +127,7 @@
   <article class="project">
 
     <h1 class="project__title">VarsityApex</h1>
-    <p><a href="https://github.com/quarterback/varsity-apex-sdk/tree/initial-sdk">VarsityApex SDK source and documentation</a> &middot; <a href="https://github.com/quarterback/varsity-apex-sdk/pull/1">Initial SDK implementation</a></p>
+    <p><a href="https://github.com/quarterback/varsity-apex-sdk">VarsityApex SDK source and documentation</a></p>
     <p class="project__lede">A proof of concept for data portability in legacy record systems, built on ATProto. High school sports is the test case.</p>
     <!-- At a glance (3 November 2026) -->
     <dl class="glance"><div><dt>Problem</dt><dd>Most results systems expect two teams and one score. Track, swimming, wrestling, golf and cross country end up as PDFs, or never get posted.</dd></div><div><dt>System</dt><dd>It imports the files schools already make and publishes results that a school, conference or state association can each run a site from.</dd></div><div><dt>Mechanics</dt><dd>Every contest is a GAME, a DUAL or a MEET, so one site carries all 45 activities. A resolver matches school names and holds unclear ones for a person. Each import keeps its file name, parser and SHA-256 hash.</dd></div><div><dt>Stack</dt><dd>AT Protocol and standard.site records; parsers for Hy-Tek reports, CSV box scores and match cards.</dd></div><div><dt>Result</dt><dd>A working prototype that publishes a sample state season, 7A to 1A, from the original files with nothing retyped.</dd></div></dl>
