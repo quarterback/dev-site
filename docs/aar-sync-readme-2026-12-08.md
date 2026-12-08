@@ -26,6 +26,8 @@ None.
 ## Follow-up (same day)
 The first pass left AAR and Beachwave off on the wrong assumption that they were older work. Ron made both in 2026. Both are now in Selected software and research after Absaroka Business Exchange, with the README's descriptions. Their research fields lines are agent-written.
 
+Renamed the selected work entry "Project Six / Snaprates" to "Snaprates", its name, with the title linking to snaprates.app. The description keeps its links to the repository's data contract and the public simulation.
+
 ## 6. Next
 Ron reviews the Absaroka fields line.
 
