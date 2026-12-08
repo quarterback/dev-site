@@ -59,3 +59,15 @@ plain-language-default and varsityapex. PBBG Content Schema is not in the README
 The open source tools now follow the order of the profile README's package table: closedtab, authorityy,
 trafficlyte, One Stop Business Portal SDK, varsityapex, prosekeep, red-pen-editor, plain-language-default.
 PBBG Content Schema is not in the README, so it sits last.
+
+## Front page lists reordered (Ron's order)
+
+- Open source and developer tools lists only things people can install, in Ron's order: One Stop Business Portal
+  SDK, closedtab, varsityapex, plain-language-default, prosekeep, then authorityy, trafficlyte and red-pen-editor.
+- PBBG Content Schema has no published package, so it moved to Selected software and research.
+- The separate VarsityApex research entry duplicated the varsityapex package, so it came out. Its build time
+  result is now a link on the package card.
+- Oregon HS Tennis Power Rankings leads Selected software and research, using the copy from its project page,
+  with links to the live rankings and the project page.
+- Beachwave, which mostly matters to ATProto developers, moved to the bottom.
+- Rebased onto main after PR #142 merged.
