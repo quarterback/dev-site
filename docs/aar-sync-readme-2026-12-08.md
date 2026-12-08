@@ -32,6 +32,8 @@ Renamed the Absaroka Business Exchange entry to "One Stop Business Portal (OSBP)
 
 Rewrote the OSBP description in Ron's requested shape: a simulated one stop business portal for a US state, with X-Road described by what it is (the open source data exchange Estonia and Finland use) instead of by name.
 
+Replaced the OSBP description with Ron's own text, as written.
+
 ## 6. Next
 Ron reviews the Absaroka fields line.
 
