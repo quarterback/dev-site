@@ -46,6 +46,11 @@
   .oss p.research-fields { max-width: none; }
   .research-index h3 a { text-decoration: none; }
   .research-index h3 a:hover { text-decoration: underline; }
+  .research-index article.is-featured { padding-bottom: 48px; }
+  .feature-shot { grid-column: 1 / -1; display: block; margin-top: 20px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--shot); box-shadow: 0 18px 40px rgba(0, 0, 0, .3); }
+  .feature-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .4s ease; }
+  .feature-shot:hover img, .feature-shot:focus-visible img { transform: scale(1.02); }
+  @media (prefers-reduced-motion: reduce) { .feature-shot img { transition: none; } }
 
   .leadership { padding-top: 40px; }
   .leadership > h2 { max-width: 23em; }
@@ -140,10 +145,11 @@
   <section class="g sec" id="selected-work" aria-labelledby="h-selected-work">
     <h2 id="h-selected-work">Selected software and research</h2>
     <div class="research-index">
-      <article>
+      <article class="is-featured">
         <h3><a href="projects/oregon-tennis.html">Oregon HS Tennis Power Rankings</a></h3>
         <div><p>The first power ranking for Oregon high school tennis teams. I designed the formula, built the entire site, and put it online on live statewide data. Teams across Oregon used it as a reference all through the 2026 season.</p><p class="research-fields">Rating models, Python, React</p>
           <p class="oss__links"><a href="https://oregontennis.org">Live rankings</a><a href="projects/oregon-tennis.html">How it works</a></p></div>
+        <a class="feature-shot" href="https://oregontennis.org" aria-label="Open the live Oregon HS Tennis Power Rankings"><img src="assets/oregon-tennis/home.png" alt="The Oregon HS Tennis Power Rankings home page" width="2000" height="1433" loading="lazy" /></a>
       </article>
       <article>
         <h3><a href="https://github.com/quarterback/judgment-routing">Judgment Routing</a></h3>

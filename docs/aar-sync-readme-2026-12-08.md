@@ -71,3 +71,6 @@ PBBG Content Schema is not in the README, so it sits last.
   with links to the live rankings and the project page.
 - Beachwave, which mostly matters to ATProto developers, moved to the bottom.
 - Rebased onto main after PR #142 merged.
+- Oregon HS Tennis Power Rankings is now a featured entry: a full width screenshot of the live site sits under its
+  description and opens oregontennis.org. No caption. The image crops to 16:9 from the top and scales slightly on
+  hover; reduced motion turns that off.
