@@ -146,6 +146,10 @@
         <div><p>My proposed policy framework for deciding when an AI agent can act on its own, when an action needs verification or human approval, and when to consult a specialist. Each decision produces a receipt in the proposed model.</p><p class="research-fields">Agent security, delegated authority, auditability</p></div>
       </article>
       <article>
+        <h3><a href="https://github.com/quarterback/project-seven">Absaroka Business Exchange</a></h3>
+        <div><p>Business registration and delegated filing across independent government systems using X-Road.</p><p class="research-fields">X-Road, delegated authority, interoperability</p></div>
+      </article>
+      <article>
         <h3><a href="https://github.com/quarterback/project-six">Project Six / Snaprates</a></h3>
         <div><p>A working audit engine that independently checks synthetic SNAP benefit decisions, keeps verification separate from human decision-making and preserves source records. A <a href="https://github.com/quarterback/project-six/tree/main/contracts">versioned data contract</a> limits what information the checker receives. <a href="https://snaprates.app/">Public simulation</a>.</p><p class="research-fields">Python, data integrity, reproducible evaluation</p></div>
       </article>
@@ -172,24 +176,24 @@
       </article>
       <article>
         <h3><a href="https://github.com/quarterback/authorityy">authorityy</a></h3>
-        <div><p>One AUTHORITIES.md file says what each AI agent in a project may do and who granted it. Every change to the file and every check against it goes into a record that shows if anyone rewrites it later.</p>
+        <div><p>Set which files an AI coding agent may edit and which commands it may run. Record who granted permission and when it changes.</p>
           <pre class="oss__cmd"><code>npx authorityy init</code></pre>
           <p class="research-fields">Version 0.1.0 &middot; Node.js 20 or later &middot; CLI, Agent Skill, Claude Code hook</p>
           <p class="oss__links"><a href="https://github.com/quarterback/authorityy">GitHub</a><a href="https://www.npmjs.com/package/authorityy">npm</a></p></div>
       </article>
       <article>
         <h3><a href="https://github.com/quarterback/trafficlyte">Trafficlyte</a></h3>
-        <div><p>A TypeScript SDK that checks whether an agent can act, needs more evidence or requires approval.</p>
-          <pre class="oss__cmd"><code>npm install github:quarterback/trafficlyte</code></pre>
+        <div><p>Use this TypeScript library to check an agent&rsquo;s proposed action before your application runs it. For example, check whether the agent can issue a refund or needs a manager&rsquo;s approval.</p>
+          <pre class="oss__cmd"><code>npm install trafficlyte</code></pre>
           <p class="research-fields">Version 0.1.0 &middot; Node.js 20 or later</p>
-          <p class="oss__links"><a href="https://github.com/quarterback/trafficlyte">Source and docs</a><a href="https://github.com/quarterback/judgment-routing">Judgment Routing research</a></p></div>
+          <p class="oss__links"><a href="https://github.com/quarterback/trafficlyte">GitHub</a><a href="https://www.npmjs.com/package/trafficlyte">npm</a><a href="https://github.com/quarterback/judgment-routing">Judgment Routing research</a></p></div>
       </article>
       <article>
-        <h3><a href="https://github.com/quarterback/project-seven">Project Seven</a></h3>
-        <div><p>A Python SDK for tracking transactions across organizations, handling retries and recording disputed outcomes. The local Open311 demo uses Trafficlyte to check permissions.</p>
-          <pre class="oss__cmd"><code>pip install git+https://github.com/quarterback/project-seven.git</code></pre>
-          <p class="research-fields">Version 0.1.0 &middot; Python 3.10 or later &middot; SQLite</p>
-          <p class="oss__links"><a href="https://github.com/quarterback/project-seven">Source and docs</a><a href="https://github.com/quarterback/project-seven/tree/main/integrations/trafficlyte">Trafficlyte integration</a></p></div>
+        <h3><a href="https://github.com/quarterback/project-seven">Project Seven transactions</a></h3>
+        <div><p>Use this Python library to track requests sent to other organizations. If a response gets lost, check whether the request arrived before sending it again. Keep separate records of completion and disputes.</p>
+          <pre class="oss__cmd"><code>pip install project-seven-transactions</code></pre>
+          <p class="research-fields">Version 0.1.0 &middot; Python 3.10 or later</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/project-seven">GitHub</a><a href="https://pypi.org/project/project-seven-transactions/">PyPI</a><a href="https://github.com/quarterback/project-seven/blob/main/docs/transaction-sdk.md">SDK docs</a></p></div>
       </article>
       <article>
         <h3><a href="projects/prosekeep.html">Prosekeep</a></h3>
@@ -220,10 +224,10 @@
       </article>
       <article>
         <h3><a href="https://github.com/quarterback/varsity-apex-sdk">VarsityApex SDK</a></h3>
-        <div><p>A Python SDK and CLI for extracting sports results from supported PDFs and text files, validating scores and generating tournament brackets.</p>
-          <pre class="oss__cmd"><code>pip install git+https://github.com/quarterback/varsity-apex-sdk.git</code></pre>
+        <div><p>Convert supported track and field PDFs, swimming reports, scorebook CSVs and match cards into JSON. Check scores and flag school names the software cannot match.</p>
+          <pre class="oss__cmd"><code>pip install varsityapex</code></pre>
           <p class="research-fields">Version 0.1.0 &middot; Python 3.10 or later</p>
-          <p class="oss__links"><a href="https://github.com/quarterback/varsity-apex-sdk">Source and docs</a><a href="https://varsityapex.com/">Reference application</a></p></div>
+          <p class="oss__links"><a href="https://github.com/quarterback/varsity-apex-sdk">GitHub</a><a href="https://pypi.org/project/varsityapex/">PyPI</a><a href="https://varsityapex.com/">Reference application</a></p></div>
       </article>
     </div>
   </section>
