@@ -160,27 +160,6 @@
     </div>
   </section>
 
-  <section class="g sec" id="writing" aria-labelledby="h-wr">
-    <h2 id="h-wr">Writing and talks</h2>
-    <ul class="wlist">
-      <li><span class="wlist__d">May 2026</span><a href="https://masthead.ronbronson.com/blog/what-forward-deployed-design-actually-looks-like/">What Forward Deployed Design Actually Looks Like</a></li>
-      <li><span class="wlist__d">August 2026</span><a href="https://masthead.ronbronson.com/blog/agent-experience-needs-failure-affordances/">Agent Experience Needs Failure Affordances</a></li>
-      <li><span class="wlist__d">June 2025</span><a href="https://blog.ronbronson.com/context-engineering-for-llms-starts-with-systems-not-prompts">Context Engineering for LLMs Starts With Systems, Not Prompts</a></li>
-      <li><span class="wlist__d">January 2026</span><a href="https://blog.ronbronson.com/who-holds-the-pen-why-ai-agents-need-a-manager-not-just-a-manual">Who Holds the Pen? Why AI Agents Need a Manager, Not Just a Manual</a></li>
-    </ul>
-    <p class="research-note"><a href="https://blog.ronbronson.com">All essays</a> &middot; <a href="https://blog.ronbronson.dev">Sideline Engineering</a></p>
-    <div class="media research-media" id="talks">
-      <figure><div class="vidwrap"><iframe src="https://www.youtube-nocookie.com/embed/hnAScuK-oMo" title="Beyond Civic Tech: Public Mechanics Starts at Home, Ron Bronson at CUGOS" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>Beyond Civic Tech: Public Mechanics Starts at Home<span>CUGOS Fall Fling keynote, November 2025</span></figcaption></figure>
-      <div>
-        <ul class="wlist research-talks">
-          <li><span class="wlist__d">2025</span><a href="https://www.youtube.com/watch?v=4HKTGod1Xyo">Repairing Service Design for the Age of AI, Service Design Show</a></li>
-          <li><span class="wlist__d">2020</span><a href="https://podcasts.apple.com/us/podcast/consequence-design-with-ron-bronson/id1505591873?i=1000479159967">Consequence Design, Technically Speaking</a></li>
-        </ul>
-        <p><a href="talks.html">More talks and lectures</a> &middot; <a href="https://www.ronbronson.design/talks.html">Design talks</a></p>
-      </div>
-    </div>
-  </section>
-
   <section class="g sec" id="open-source" aria-labelledby="h-os">
     <h2 id="h-os">Open source and developer tools</h2>
     <div class="research-index oss">
@@ -188,8 +167,29 @@
         <h3><a href="projects/closedtab.html">ClosedTab</a></h3>
         <div><p>CLI, MCP server and agent skill to manage delegated authority, record engineering decisions and reconcile agent actions against execution traces.</p>
           <pre class="oss__cmd"><code>npm install -g closedtab</code></pre>
-          <p class="research-fields">Version 0.5.0 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
-          <p class="oss__links"><a href="https://github.com/quarterback/closedtab">GitHub</a><a href="https://www.npmjs.com/package/closedtab">npm</a><a href="projects/closedtab.html">Docs</a></p></div>
+          <p class="research-fields">Version 0.7.0 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/closedtab">GitHub</a><a href="https://www.npmjs.com/package/closedtab">npm</a><a href="projects/closedtab.html">Docs</a><a href="https://rockshow.vercel.app/">Reconciliation demo</a></p></div>
+      </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/authorityy">authorityy</a></h3>
+        <div><p>One AUTHORITIES.md file says what each AI agent in a project may do and who granted it. Every change to the file and every check against it goes into a record that shows if anyone rewrites it later.</p>
+          <pre class="oss__cmd"><code>npx authorityy init</code></pre>
+          <p class="research-fields">Version 0.1.0 &middot; Node.js 20 or later &middot; CLI, Agent Skill, Claude Code hook</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/authorityy">GitHub</a><a href="https://www.npmjs.com/package/authorityy">npm</a></p></div>
+      </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/trafficlyte">Trafficlyte</a></h3>
+        <div><p>A TypeScript SDK that checks whether an agent can act, needs more evidence or requires approval.</p>
+          <pre class="oss__cmd"><code>npm install github:quarterback/trafficlyte</code></pre>
+          <p class="research-fields">Version 0.1.0 &middot; Node.js 20 or later</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/trafficlyte">Source and docs</a><a href="https://github.com/quarterback/judgment-routing">Judgment Routing research</a></p></div>
+      </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/project-seven">Project Seven</a></h3>
+        <div><p>A Python SDK for tracking transactions across organizations, handling retries and recording disputed outcomes. The local Open311 demo uses Trafficlyte to check permissions.</p>
+          <pre class="oss__cmd"><code>pip install git+https://github.com/quarterback/project-seven.git</code></pre>
+          <p class="research-fields">Version 0.1.0 &middot; Python 3.10 or later &middot; SQLite</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/project-seven">Source and docs</a><a href="https://github.com/quarterback/project-seven/tree/main/integrations/trafficlyte">Trafficlyte integration</a></p></div>
       </article>
       <article>
         <h3><a href="projects/prosekeep.html">Prosekeep</a></h3>
@@ -218,6 +218,34 @@
           <p class="research-fields">Version 0.1.0 &middot; CLI, MCP server, Agent Skill</p>
           <p class="oss__links"><a href="https://github.com/quarterback/plain-as-day">GitHub</a><a href="https://www.npmjs.com/package/plain-language-default">npm</a></p></div>
       </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/varsity-apex-sdk">VarsityApex SDK</a></h3>
+        <div><p>A Python SDK and CLI for extracting sports results from supported PDFs and text files, validating scores and generating tournament brackets.</p>
+          <pre class="oss__cmd"><code>pip install git+https://github.com/quarterback/varsity-apex-sdk.git</code></pre>
+          <p class="research-fields">Version 0.1.0 &middot; Python 3.10 or later</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/varsity-apex-sdk">Source and docs</a><a href="https://varsityapex.com/">Reference application</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="g sec" id="writing" aria-labelledby="h-wr">
+    <h2 id="h-wr">Writing and talks</h2>
+    <ul class="wlist">
+      <li><span class="wlist__d">May 2026</span><a href="https://masthead.ronbronson.com/blog/what-forward-deployed-design-actually-looks-like/">What Forward Deployed Design Actually Looks Like</a></li>
+      <li><span class="wlist__d">August 2026</span><a href="https://masthead.ronbronson.com/blog/agent-experience-needs-failure-affordances/">Agent Experience Needs Failure Affordances</a></li>
+      <li><span class="wlist__d">June 2025</span><a href="https://blog.ronbronson.com/context-engineering-for-llms-starts-with-systems-not-prompts">Context Engineering for LLMs Starts With Systems, Not Prompts</a></li>
+      <li><span class="wlist__d">January 2026</span><a href="https://blog.ronbronson.com/who-holds-the-pen-why-ai-agents-need-a-manager-not-just-a-manual">Who Holds the Pen? Why AI Agents Need a Manager, Not Just a Manual</a></li>
+    </ul>
+    <p class="research-note"><a href="https://blog.ronbronson.com">All essays</a> &middot; <a href="https://blog.ronbronson.dev">Sideline Engineering</a></p>
+    <div class="media research-media" id="talks">
+      <figure><div class="vidwrap"><iframe src="https://www.youtube-nocookie.com/embed/hnAScuK-oMo" title="Beyond Civic Tech: Public Mechanics Starts at Home, Ron Bronson at CUGOS" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>Beyond Civic Tech: Public Mechanics Starts at Home<span>CUGOS Fall Fling keynote, November 2025</span></figcaption></figure>
+      <div>
+        <ul class="wlist research-talks">
+          <li><span class="wlist__d">2025</span><a href="https://www.youtube.com/watch?v=4HKTGod1Xyo">Repairing Service Design for the Age of AI, Service Design Show</a></li>
+          <li><span class="wlist__d">2020</span><a href="https://podcasts.apple.com/us/podcast/consequence-design-with-ron-bronson/id1505591873?i=1000479159967">Consequence Design, Technically Speaking</a></li>
+        </ul>
+        <p><a href="talks.html">More talks and lectures</a> &middot; <a href="https://www.ronbronson.design/talks.html">Design talks</a></p>
+      </div>
     </div>
   </section>
 
