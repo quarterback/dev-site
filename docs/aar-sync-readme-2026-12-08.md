@@ -38,3 +38,10 @@ Replaced the OSBP description with Ron's own text, as written.
 Ron reviews the Absaroka fields line.
 
 **Trace:** none reconciled; this record is from the session transcript.
+
+## OSBP description made accurate
+
+Kept Ron's wording and fixed three things: named X-Road as the open source data exchange, added the missing "to"
+("allows ... to file"), and replaced "integrated platform without needing data integration" with what the demo does:
+one portal, while each agency keeps its own systems and records. Added city agencies, since the City of Kettle Butte
+licenses businesses in the demo.
