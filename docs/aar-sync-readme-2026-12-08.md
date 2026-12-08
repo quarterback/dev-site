@@ -28,6 +28,8 @@ The first pass left AAR and Beachwave off on the wrong assumption that they were
 
 Renamed the selected work entry "Project Six / Snaprates" to "Snaprates", its name, with the title linking to snaprates.app. The description keeps its links to the repository's data contract and the public simulation.
 
+Renamed the Absaroka Business Exchange entry to "One Stop Business Portal (OSBP)", the name Ron chose.
+
 ## 6. Next
 Ron reviews the Absaroka fields line.
 
