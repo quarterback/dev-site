@@ -53,3 +53,9 @@ SDK. Each SDK card links back to its project. Published package names are unchan
 Follow-up: tool names and descriptions now match Ron's profile README (quarterback/quarterback, updated
 2026-12-08): closedtab, authorityy, trafficlyte, project-seven-transactions, prosekeep, red-pen-editor,
 plain-language-default and varsityapex. PBBG Content Schema is not in the README and keeps its entry.
+
+## Tool order
+
+The open source tools now follow the order of the profile README's package table: closedtab, authorityy,
+trafficlyte, One Stop Business Portal SDK, varsityapex, prosekeep, red-pen-editor, plain-language-default.
+PBBG Content Schema is not in the README, so it sits last.
