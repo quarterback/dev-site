@@ -30,3 +30,6 @@ PR #137 and PR #138 overlap this branch. Merging either after this one will conf
 Merge this PR, then close #137. #138 is already closed.
 
 **Trace:** none reconciled; this record is from the session transcript.
+
+## Follow-up (same day)
+Ron asked to bring the "Open source" navigation link back and to make Contact an email icon. The front page menu is now Projects, Open source, Blog, Design, then an envelope icon and the GitHub icon. The envelope keeps `data-contact`, so it opens the same contact panel. At 390 pixels wide the whole menu now fits on one line. Other pages keep their own menus.
