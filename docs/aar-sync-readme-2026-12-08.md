@@ -16,13 +16,15 @@ Ron published project-seven-transactions and varsityapex on PyPI and listed ever
 
 ## 3. Judgment
 - The research fields line on the Absaroka entry ("X-Road, delegated authority, interoperability") is agent-written, because the README has none.
-- AAR and Beachwave are in the README's research list but were left off, since they are older and the .dev front page already chose its selected work.
 
 ## 4. Deviation
 None.
 
 ## 5. Risk
 None.
+
+## Follow-up (same day)
+The first pass left AAR and Beachwave off on the wrong assumption that they were older work. Ron made both in 2026. Both are now in Selected software and research after Absaroka Business Exchange, with the README's descriptions. Their research fields lines are agent-written.
 
 ## 6. Next
 Ron reviews the Absaroka fields line.
