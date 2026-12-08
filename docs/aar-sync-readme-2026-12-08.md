@@ -49,6 +49,7 @@ licenses businesses in the demo.
 ## SDKs linked to their projects
 
 The Judgment Routing entry now links to the Trafficlyte SDK, and the OSBP entry links to the Transaction Lifecycle
-SDK. Each SDK card links back to its project. The Trafficlyte card is titled "Trafficlyte SDK", matching its README.
-Published package names are unchanged: `trafficlyte` 0.1.0 on npm and `project-seven-transactions` 0.1.0 on PyPI.
-Open: Ron says the SDK names on the page are out of date; the new names are still to come from him.
+SDK. Each SDK card links back to its project. Published package names are unchanged: `trafficlyte` 0.1.0 on npm and `project-seven-transactions` 0.1.0 on PyPI.
+Follow-up: tool names and descriptions now match Ron's profile README (quarterback/quarterback, updated
+2026-12-08): closedtab, authorityy, trafficlyte, project-seven-transactions, prosekeep, red-pen-editor,
+plain-language-default and varsityapex. PBBG Content Schema is not in the README and keeps its entry.
