@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon.png" type="image/png" sizes="any" />
-<title>Ron Bronson | Developer tools, agent infrastructure and public systems</title>
-<meta name="description" content="Ron Bronson builds open-source developer tools for agent authorization, transaction integrity and independent verification, informed by his work in public systems." />
+<title>Ron Bronson | Developer tools and agent experience</title>
+<meta name="description" content="Ron Bronson builds open-source developer tools for the first and last mile of AI." />
 <link rel="canonical" href="https://ronbronson.dev/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Ron Bronson" />
-<meta property="og:title" content="Ron Bronson | Developer tools, agent infrastructure and public systems" />
-<meta property="og:description" content="Ron Bronson builds open-source developer tools for agent authorization, transaction integrity and independent verification, informed by his work in public systems." />
+<meta property="og:title" content="Ron Bronson | Developer tools and agent experience" />
+<meta property="og:description" content="Ron Bronson builds open-source developer tools for the first and last mile of AI." />
 <meta property="og:url" content="https://ronbronson.dev/" />
 <meta property="og:image" content="https://ronbronson.dev/assets/dev-ron-mic.jpg" />
 <meta property="og:image:width" content="1400" />
 <meta property="og:image:height" content="933" />
 <meta property="og:image:alt" content="Ron Bronson speaking into a microphone." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Ron Bronson | Developer tools, agent infrastructure and public systems" />
-<meta name="twitter:description" content="Ron Bronson builds open-source developer tools for agent authorization, transaction integrity and independent verification, informed by his work in public systems." />
+<meta name="twitter:title" content="Ron Bronson | Developer tools and agent experience" />
+<meta name="twitter:description" content="Ron Bronson builds open-source developer tools for the first and last mile of AI." />
 <meta name="twitter:image" content="https://ronbronson.dev/assets/dev-ron-mic.jpg" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/gallery/PPNeueMontreal-Extrabold.woff2" crossorigin />
 <link rel="stylesheet" href="assets/workshop.css" />
@@ -71,7 +71,7 @@
   "@id": "https://ronbronson.com/#person",
   "name": "Ron Bronson",
   "url": "https://ronbronson.com/",
-  "description": "Open-source developer, technology and design executive, and assistant professor of practice in urban technology. Builds developer tools for agent authorization, transaction integrity and independent verification.",
+  "description": "Open-source developer, technology executive and assistant professor of practice in urban technology. Builds tools for the first and last mile of AI.",
   "sameAs": [
     "https://ronbronson.design/",
     "https://ronbronson.dev/",
@@ -116,8 +116,7 @@
   <section class="g hero hero--split" id="top" aria-labelledby="h">
     <div class="hero__text">
       <h1 id="h" class="vh">Ron Bronson</h1>
-      <p class="hero__now">I build open-source developer tools for AI agents and the systems they act on. My work focuses on authorization, transaction integrity and independent verification: what software can do on someone’s behalf, what actually happened, and how people can challenge the result.</p>
-      <p class="hero__now research-affiliation">Currently: <a href="https://taubmancollege.umich.edu/faculty/directory/ron-bronson/">Assistant Professor of Practice in Urban Technology</a>, University of Michigan&rsquo;s Taubman College of Architecture and Urban Planning, and founder of <a href="https://vloora.com/">Vloora</a>. Previously: entrepreneur in residence at <strong>State Capacity AI</strong>, chief of staff for delivery in the Federal Acquisition Service, and executive leadership at <strong>18F</strong>, where my work impacted tens of millions of Americans.</p>
+      <p class="hero__now">I build open-source developer tools for the first and last mile of AI.</p>
       <p class="hero__links"><a href="https://github.com/quarterback">GitHub</a><a href="https://www.npmjs.com/~ronbronson">npm</a><a href="#contact" data-contact>Email</a><a href="https://www.linkedin.com/in/ronbronson/">LinkedIn</a><a href="https://bsky.app/profile/ronbronson.com">Bluesky</a></p>
     </div>
     <figure class="hero__ph"><img src="assets/dev-ron-mic.jpg" alt="Ron speaking into a handheld microphone, wearing a yellow shirt" width="1400" height="933" /></figure>
@@ -125,32 +124,31 @@
 
   <section class="g sec" id="open-source" aria-labelledby="h-os">
     <h2 id="h-os">Open source and developer tools</h2>
-    <p>I build these tools to make the work of agents and other software easier to check, recover and reuse. The packages are independent; some also work together in my public-service experiments.</p>
     <div class="research-index oss">
       <article>
         <h3><a href="https://github.com/quarterback/trafficlyte/pull/1">Trafficlyte</a></h3>
-        <div><p>A TypeScript SDK that evaluates proposed agent actions against delegated permissions, policy limits, evidence and human approvals. Returns a decision receipt: execute, verify, escalate, refer or deny.</p>
+        <div><p>A TypeScript SDK that checks whether an agent can act, needs more evidence or requires approval.</p>
           <pre class="oss__cmd"><code>npm install github:quarterback/trafficlyte#initial-sdk</code></pre>
           <p class="research-fields">0.1.0 release candidate &middot; Node.js 20 or later &middot; Open PR, not on npm</p>
           <p class="oss__links"><a href="https://github.com/quarterback/trafficlyte/tree/initial-sdk">Source and docs</a><a href="https://github.com/quarterback/trafficlyte/pull/1">Implementation PR</a><a href="https://github.com/quarterback/judgment-routing">Judgment Routing research</a></p></div>
       </article>
       <article>
         <h3><a href="https://github.com/quarterback/project-seven/pull/1">Project Seven</a></h3>
-        <div><p>A Python SDK for persistent transaction records, retry handling and reconciliation across organizations. Preserves the difference between a request sent, an institutional outcome and a disputed outcome. Its local Open311 demonstration calls Trafficlyte at the processor and receiving boundaries; transport and identity are simulated.</p>
+        <div><p>A Python SDK for tracking transactions across organizations, handling retries and recording disputed outcomes. The local Open311 demo uses Trafficlyte to check permissions.</p>
           <pre class="oss__cmd"><code>pip install git+https://github.com/quarterback/project-seven.git@transaction-lifecycle-sdk</code></pre>
           <p class="research-fields">0.1.0 experimental SDK &middot; Python 3.10 or later &middot; SQLite &middot; Open PR, not on PyPI</p>
           <p class="oss__links"><a href="https://github.com/quarterback/project-seven/tree/transaction-lifecycle-sdk">Source and docs</a><a href="https://github.com/quarterback/project-seven/tree/transaction-lifecycle-sdk/integrations/trafficlyte">Trafficlyte integration</a><a href="https://github.com/quarterback/project-seven/pull/1">Implementation PR</a></p></div>
       </article>
       <article>
         <h3><a href="https://github.com/quarterback/varsity-apex-sdk/pull/1">VarsityApex SDK</a></h3>
-        <div><p>A Python library and CLI for turning sports results documents into structured records. Includes format-specific PDF and text adapters, school resolution, score validation and tournament geometry.</p>
+        <div><p>A Python SDK and CLI for extracting sports results from supported PDFs and text files, validating scores and generating tournament brackets.</p>
           <pre class="oss__cmd"><code>pip install git+https://github.com/quarterback/varsity-apex-sdk.git@initial-sdk</code></pre>
           <p class="research-fields">0.1.0 release candidate &middot; Python 3.10 or later &middot; Open PR, not on PyPI</p>
           <p class="oss__links"><a href="https://github.com/quarterback/varsity-apex-sdk/tree/initial-sdk">Source and docs</a><a href="https://github.com/quarterback/varsity-apex-sdk/pull/1">Implementation PR</a><a href="https://varsityapex.com/">Reference application</a></p></div>
       </article>
       <article>
         <h3><a href="projects/closedtab.html">ClosedTab</a></h3>
-        <div><p>A CLI, MCP server and agent skill for recording engineering decisions and comparing agent reports with execution traces. The Git adapter extracts net committed changes; the CLI can flag discrepancies in CI.</p>
+        <div><p>A CLI and MCP server that compare an agent’s account of its work with execution records, including Git changes.</p>
           <pre class="oss__cmd"><code>git clone https://github.com/quarterback/closedtab.git<br>cd closedtab &amp;&amp; npm ci &amp;&amp; npm run build</code></pre>
           <p class="research-fields">Repository version 0.7.0 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
           <p class="oss__links"><a href="https://github.com/quarterback/closedtab">GitHub</a><a href="https://www.npmjs.com/package/closedtab">npm</a><a href="projects/closedtab.html">Docs</a><a href="https://rockshow.vercel.app/">Reconciliation demo</a></p></div>
@@ -187,6 +185,8 @@
 
   <section class="g sec leadership" id="leadership" aria-labelledby="h-leadership">
     <h2 id="h-leadership">Fractional technology and delivery leadership</h2>
+      <p class="leadership__lede">Currently: <a href="https://taubmancollege.umich.edu/faculty/directory/ron-bronson/">Assistant Professor of Practice in Urban Technology</a>, University of Michigan&rsquo;s Taubman College of Architecture and Urban Planning, and founder of <a href="https://vloora.com/">Vloora</a>. Previously: entrepreneur in residence at <strong>State Capacity AI</strong>, chief of staff for delivery in the Federal Acquisition Service, and executive leadership at <strong>18F</strong>, where my work impacted tens of millions of Americans.</p>
+
     <p class="leadership__lede">I work with executives, boards and public-sector leaders in fractional and interim roles to stabilize operations, manage complex procurements and modernize technology organizations.</p>
     <dl class="leadership__areas">
       <div><dt>Organizational delivery and modernization</dt><dd>Scale engineering, product and design teams, modernize legacy systems and establish engineering standards, including CI/CD and DevSecOps.</dd></div>
