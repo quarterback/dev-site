@@ -27,6 +27,6 @@ None.
 PR #137 and PR #138 overlap this branch. Merging either after this one will conflict.
 
 ## 6. Next
-Merge this PR, then close #137 and #138.
+Merge this PR, then close #137. #138 is already closed.
 
 **Trace:** none reconciled; this record is from the session transcript.
