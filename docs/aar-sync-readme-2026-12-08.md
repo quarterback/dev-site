@@ -74,3 +74,6 @@ PBBG Content Schema is not in the README, so it sits last.
 - Oregon HS Tennis Power Rankings is now a featured entry: a full width screenshot of the live site sits under its
   description and opens oregontennis.org. No caption. The image crops to 16:9 from the top and scales slightly on
   hover; reduced motion turns that off.
+- Download totals Ron recorded on Dec. 6 are back on the four npm package cards (closedtab 1,876, prosekeep 1,516,
+  plain-language-default 661, red-pen-editor 654), with the script from PR #134 that swaps in npm's current total
+  when it is higher. PR #134 closed without merging, so they had not reached main.
