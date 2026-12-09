@@ -79,3 +79,5 @@ PBBG Content Schema is not in the README, so it sits last.
   when it is higher. PR #134 closed without merging, so they had not reached main.
 - The Oregon tennis entry now uses Ron's title and description as written ("Oregon Tennis Rankings: Retroactive to
   2021, ..."). The description I had taken from the project page and the fields line are gone.
+- Added the stack under the Oregon Tennis Rankings description, from its project page: Python, React, TypeScript,
+  Vite, Netlify.
