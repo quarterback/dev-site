@@ -77,3 +77,5 @@ PBBG Content Schema is not in the README, so it sits last.
 - Download totals Ron recorded on Dec. 6 are back on the four npm package cards (closedtab 1,876, prosekeep 1,516,
   plain-language-default 661, red-pen-editor 654), with the script from PR #134 that swaps in npm's current total
   when it is higher. PR #134 closed without merging, so they had not reached main.
+- The Oregon tennis entry now uses Ron's title and description as written ("Oregon Tennis Rankings: Retroactive to
+  2021, ..."). The description I had taken from the project page and the fields line are gone.
