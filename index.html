@@ -46,6 +46,12 @@
   .oss p.research-fields { max-width: none; }
   .research-index h3 a { text-decoration: none; }
   .research-index h3 a:hover { text-decoration: underline; }
+  .run { margin: 10px 0 0 !important; font-size: 17px !important; }
+  .research-index article.is-featured { padding-bottom: 48px; }
+  .feature-shot { grid-column: 1 / -1; display: block; margin-top: 20px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--shot); box-shadow: 0 18px 40px rgba(0, 0, 0, .3); }
+  .feature-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .4s ease; }
+  .feature-shot:hover img, .feature-shot:focus-visible img { transform: scale(1.02); }
+  @media (prefers-reduced-motion: reduce) { .feature-shot img { transition: none; } }
 
   .leadership { padding-top: 40px; }
   .leadership > h2 { max-width: 23em; }
@@ -140,21 +146,25 @@
   <section class="g sec" id="selected-work" aria-labelledby="h-selected-work">
     <h2 id="h-selected-work">Selected software and research</h2>
     <div class="research-index">
-      <article>
-        <h3><a href="https://github.com/quarterback/judgment-routing">Judgment Routing</a></h3>
-        <div><p>My proposed policy framework for deciding when an AI agent can act on its own, when an action needs verification or human approval, and when to consult a specialist. Each decision produces a receipt in the proposed model.</p><p class="research-fields">Agent security, delegated authority, auditability</p></div>
+      <article class="is-featured">
+        <h3><a href="projects/oregon-tennis.html">Oregon Tennis Rankings</a></h3>
+        <div><p>Retroactive to 2021, the only ranking system high school varsity teams in Oregon built on a metric I handbuilt specifically for high school tennis. The system can also take results, project playoff fields &amp; track ladders and compliant lineups.</p><p class="research-fields">Python, React, TypeScript, Vite, Netlify</p>
+          <p class="oss__links"><a href="https://oregontennis.org">Live rankings</a><a href="projects/oregon-tennis.html">How it works</a></p></div>
+        <a class="feature-shot" href="https://oregontennis.org" aria-label="Open the live Oregon Tennis Rankings"><img src="assets/oregon-tennis/home.png" alt="The Oregon Tennis Rankings home page" width="2000" height="1433" loading="lazy" /></a>
       </article>
       <article>
+        <h3><a href="https://github.com/quarterback/judgment-routing">Judgment Routing</a></h3>
+        <div><p>My proposed policy framework for deciding when an AI agent can act on its own, when an action needs verification or human approval, and when to consult a specialist. Each decision produces a receipt in the proposed model.</p><p class="research-fields">Agent security, delegated authority, auditability</p>
+          <p class="oss__links"><a href="#trafficlyte">trafficlyte</a></p></div>
+      </article>
+      <article id="osbp">
         <h3><a href="https://github.com/quarterback/project-seven">One Stop Business Portal (OSBP)</a></h3>
-        <div><p>A simulated one stop business portal for a US state, built on the open source data exchange. The demo allows business owners, accountants, and AI agents file seamlessly with state and county officials through an integrated platform without needing data integration.</p><p class="research-fields">X-Road, delegated authority, interoperability</p></div>
+        <div><p>A simulated one stop business portal for a US state, built on the open source data exchange. The demo allows business owners, accountants, and AI agents to file seamlessly with state, county, and city agencies through one portal, while each agency keeps its own systems and records.</p><p class="research-fields">X-Road, delegated authority, interoperability</p>
+          <p class="oss__links"><a href="#transaction-sdk">One Stop Business Portal SDK</a></p></div>
       </article>
       <article>
         <h3><a href="https://github.com/quarterback/AAR">AAR</a></h3>
         <div><p>After-action records as a Claude skill.</p><p class="research-fields">Agent Skill, after-action records, agent accountability</p></div>
-      </article>
-      <article>
-        <h3><a href="https://github.com/quarterback/beachwave">Beachwave</a></h3>
-        <div><p>A deployable reference for live audio rooms on ATProto.</p><p class="research-fields">ATProto, live audio, OAuth</p></div>
       </article>
       <article>
         <h3><a href="https://snaprates.app/">Snaprates</a></h3>
@@ -165,8 +175,13 @@
         <div><p>A working model of a city&rsquo;s 311 service. AI drafts and routes service requests with explicit resident approval, expiring permissions and a record of disputed closures.</p><p class="research-fields">Open311, Model Context Protocol, authorization</p></div>
       </article>
       <article>
-        <h3><a href="https://github.com/quarterback/prep-network">VarsityApex</a></h3>
-        <div><p>A data pipeline that standardizes legacy PDF and CSV records, validates totals and tracks source provenance. I <a href="https://github.com/quarterback/prep-network/blob/main/docs/AAR-build-scaling.md">cut build time from 252 seconds to 64 seconds</a> without changing the output.</p><p class="research-fields">Python, data engineering, performance engineering</p></div>
+        <h3><a href="projects/pbbg-content-schema.html">PBBG Content Schema</a></h3>
+        <div><p>Structured content for persistent browser-based games. JSON Schemas, writing policies and a linter keep the story, the rules and the interface text apart.</p><p class="research-fields">JSON Schema, CLI, MCP server, Agent Skill</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/pbbg-content-schema">GitHub</a><a href="projects/pbbg-content-schema.html">Docs</a></p></div>
+      </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/beachwave">Beachwave</a></h3>
+        <div><p>A deployable reference for live audio rooms on ATProto.</p><p class="research-fields">ATProto, live audio, OAuth</p></div>
       </article>
     </div>
   </section>
@@ -174,12 +189,43 @@
   <section class="g sec" id="open-source" aria-labelledby="h-os">
     <h2 id="h-os">Open source and developer tools</h2>
     <div class="research-index oss">
+      <article id="transaction-sdk">
+        <h3><a href="https://github.com/quarterback/project-seven/blob/main/docs/transaction-sdk.md">One Stop Business Portal SDK</a></h3>
+        <div><p>Use this Python library to track requests sent to other organizations. If a response gets lost, check whether the request arrived before sending it again. Keep separate records of completion and disputes.</p>
+          <pre class="oss__cmd"><code>pip install project-seven-transactions</code></pre>
+          <p class="research-fields">Version 0.1.0 &middot; Python 3.10 or later</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/project-seven">GitHub</a><a href="https://pypi.org/project/project-seven-transactions/">PyPI</a><a href="https://github.com/quarterback/project-seven/blob/main/docs/transaction-sdk.md">SDK docs</a><a href="#osbp">One Stop Business Portal</a></p></div>
+      </article>
       <article>
-        <h3><a href="projects/closedtab.html">ClosedTab</a></h3>
-        <div><p>CLI, MCP server and agent skill to manage delegated authority, record engineering decisions and reconcile agent actions against execution traces.</p>
+        <h3><a href="projects/closedtab.html">closedtab</a></h3>
+        <div><p>Compare what an AI coding agent says it did with the recorded actions or changes between two Git commits. Find missing or unsupported claims.</p>
           <pre class="oss__cmd"><code>npm install -g closedtab</code></pre>
           <p class="research-fields">Version 0.7.0 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
+          <p class="run"><span class="dl" data-npm="closedtab" data-count="1876">1,876 downloads</span></p>
           <p class="oss__links"><a href="https://github.com/quarterback/closedtab">GitHub</a><a href="https://www.npmjs.com/package/closedtab">npm</a><a href="projects/closedtab.html">Docs</a><a href="https://rockshow.vercel.app/">Reconciliation demo</a></p></div>
+      </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/varsity-apex-sdk">varsityapex</a></h3>
+        <div><p>Convert supported track and field PDFs, swimming reports, scorebook CSVs and match cards into JSON. Check scores and flag school names the software cannot match.</p>
+          <pre class="oss__cmd"><code>pip install varsityapex</code></pre>
+          <p class="research-fields">Version 0.1.0 &middot; Python 3.10 or later</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/varsity-apex-sdk">GitHub</a><a href="https://pypi.org/project/varsityapex/">PyPI</a><a href="https://varsityapex.com/">Reference application</a><a href="https://github.com/quarterback/prep-network/blob/main/docs/AAR-build-scaling.md">Build time from 252 to 64 seconds</a></p></div>
+      </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/plain-as-day">plain-language-default</a></h3>
+        <div><p>Install federal plain-language writing rules in projects that use Codex, Claude Code or Cursor.</p>
+          <pre class="oss__cmd"><code>npx --yes plain-language-default@latest install --target all</code></pre>
+          <p class="research-fields">Version 0.1.0 &middot; CLI, MCP server, Agent Skill</p>
+          <p class="run"><span class="dl" data-npm="plain-language-default" data-count="661">661 downloads</span></p>
+          <p class="oss__links"><a href="https://github.com/quarterback/plain-as-day">GitHub</a><a href="https://www.npmjs.com/package/plain-language-default">npm</a></p></div>
+      </article>
+      <article>
+        <h3><a href="projects/prosekeep.html">prosekeep</a></h3>
+        <div><p>Give AI agents your writing rules, check drafts against those rules and compare revisions.</p>
+          <pre class="oss__cmd"><code>npx prosekeep@0.3.0 init</code></pre>
+          <p class="research-fields">Version 0.3.0 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
+          <p class="run"><span class="dl" data-npm="prosekeep" data-count="1516">1,516 downloads</span></p>
+          <p class="oss__links"><a href="https://github.com/quarterback/prosekeep">GitHub</a><a href="https://www.npmjs.com/package/prosekeep">npm</a><a href="projects/prosekeep.html">Docs</a></p></div>
       </article>
       <article>
         <h3><a href="https://github.com/quarterback/authorityy">authorityy</a></h3>
@@ -188,53 +234,20 @@
           <p class="research-fields">Version 0.1.0 &middot; Node.js 20 or later &middot; CLI, Agent Skill, Claude Code hook</p>
           <p class="oss__links"><a href="https://github.com/quarterback/authorityy">GitHub</a><a href="https://www.npmjs.com/package/authorityy">npm</a></p></div>
       </article>
-      <article>
-        <h3><a href="https://github.com/quarterback/trafficlyte">Trafficlyte</a></h3>
+      <article id="trafficlyte">
+        <h3><a href="https://github.com/quarterback/trafficlyte">trafficlyte</a></h3>
         <div><p>Use this TypeScript library to check an agent&rsquo;s proposed action before your application runs it. For example, check whether the agent can issue a refund or needs a manager&rsquo;s approval.</p>
           <pre class="oss__cmd"><code>npm install trafficlyte</code></pre>
           <p class="research-fields">Version 0.1.0 &middot; Node.js 20 or later</p>
-          <p class="oss__links"><a href="https://github.com/quarterback/trafficlyte">GitHub</a><a href="https://www.npmjs.com/package/trafficlyte">npm</a><a href="https://github.com/quarterback/judgment-routing">Judgment Routing research</a></p></div>
+          <p class="oss__links"><a href="https://github.com/quarterback/trafficlyte">GitHub</a><a href="https://www.npmjs.com/package/trafficlyte">npm</a><a href="https://github.com/quarterback/judgment-routing">Judgment Routing</a></p></div>
       </article>
       <article>
-        <h3><a href="https://github.com/quarterback/project-seven/blob/main/docs/transaction-sdk.md">Transaction Lifecycle SDK</a></h3>
-        <div><p>Use this Python library to track requests sent to other organizations. If a response gets lost, check whether the request arrived before sending it again. Keep separate records of completion and disputes.</p>
-          <pre class="oss__cmd"><code>pip install project-seven-transactions</code></pre>
-          <p class="research-fields">Version 0.1.0 &middot; Python 3.10 or later</p>
-          <p class="oss__links"><a href="https://github.com/quarterback/project-seven">GitHub</a><a href="https://pypi.org/project/project-seven-transactions/">PyPI</a><a href="https://github.com/quarterback/project-seven/blob/main/docs/transaction-sdk.md">SDK docs</a></p></div>
-      </article>
-      <article>
-        <h3><a href="projects/prosekeep.html">Prosekeep</a></h3>
-        <div><p>Editorial standards and checks for writing with AI agents: house style, plain language and comparisons between drafts.</p>
-          <pre class="oss__cmd"><code>npx prosekeep@0.3.0 init</code></pre>
-          <p class="research-fields">Version 0.3.0 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
-          <p class="oss__links"><a href="https://github.com/quarterback/prosekeep">GitHub</a><a href="https://www.npmjs.com/package/prosekeep">npm</a><a href="projects/prosekeep.html">Docs</a></p></div>
-      </article>
-      <article>
-        <h3><a href="https://github.com/quarterback/red-pen-editor">Red Pen Editor</a></h3>
-        <div><p>Removes unearned words from a draft and keeps its meaning. It runs locally, with no hosted service or API key.</p>
+        <h3><a href="https://github.com/quarterback/red-pen-editor">red-pen-editor</a></h3>
+        <div><p>Find words and passages you can cut from a draft without changing its meaning. Runs on your computer.</p>
           <pre class="oss__cmd"><code>npm install -g red-pen-editor</code></pre>
           <p class="research-fields">Version 0.2.1 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
+          <p class="run"><span class="dl" data-npm="red-pen-editor" data-count="654">654 downloads</span></p>
           <p class="oss__links"><a href="https://github.com/quarterback/red-pen-editor">GitHub</a><a href="https://www.npmjs.com/package/red-pen-editor">npm</a></p></div>
-      </article>
-      <article>
-        <h3><a href="projects/pbbg-content-schema.html">PBBG Content Schema</a></h3>
-        <div><p>Structured content for persistent browser-based games. JSON Schemas, writing policies and a linter keep the story, the rules and the interface text apart.</p>
-          <p class="research-fields">Version 0.6.0 &middot; Node.js 20 &middot; CLI, MCP server, Agent Skill &middot; GitHub only</p>
-          <p class="oss__links"><a href="https://github.com/quarterback/pbbg-content-schema">GitHub</a><a href="projects/pbbg-content-schema.html">Docs</a></p></div>
-      </article>
-      <article>
-        <h3><a href="https://github.com/quarterback/plain-as-day">Plain Language Default</a></h3>
-        <div><p>Federal plain-language rules for AI coding agents, installed into a project for Codex, Claude Code and Cursor.</p>
-          <pre class="oss__cmd"><code>npx --yes plain-language-default@latest install --target all</code></pre>
-          <p class="research-fields">Version 0.1.0 &middot; CLI, MCP server, Agent Skill</p>
-          <p class="oss__links"><a href="https://github.com/quarterback/plain-as-day">GitHub</a><a href="https://www.npmjs.com/package/plain-language-default">npm</a></p></div>
-      </article>
-      <article>
-        <h3><a href="https://github.com/quarterback/varsity-apex-sdk">VarsityApex SDK</a></h3>
-        <div><p>Convert supported track and field PDFs, swimming reports, scorebook CSVs and match cards into JSON. Check scores and flag school names the software cannot match.</p>
-          <pre class="oss__cmd"><code>pip install varsityapex</code></pre>
-          <p class="research-fields">Version 0.1.0 &middot; Python 3.10 or later</p>
-          <p class="oss__links"><a href="https://github.com/quarterback/varsity-apex-sdk">GitHub</a><a href="https://pypi.org/project/varsityapex/">PyPI</a><a href="https://varsityapex.com/">Reference application</a></p></div>
       </article>
     </div>
   </section>
@@ -330,6 +343,26 @@
   </script>
 
 </div>
+  <script>
+    /* Total npm downloads since Jan. 1, 2026 (before any of these packages shipped),
+       from the public npm API. The API answers ranges of up to 18 months, so move FROM
+       forward after mid 2027. Each line starts with the total Ron recorded on Dec. 6, 2026
+       (data-count) and only changes when npm returns a higher number. */
+    (function () {
+      var FROM = "2026-01-01";
+      var to = new Date().toISOString().slice(0, 10);
+      document.querySelectorAll("[data-npm]").forEach(function (el) {
+        fetch("https://api.npmjs.org/downloads/point/" + FROM + ":" + to + "/" + el.getAttribute("data-npm"))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || typeof d.downloads !== "number") return;
+            if (d.downloads <= Number(el.getAttribute("data-count") || 0)) return;
+            el.textContent = d.downloads.toLocaleString("en-US") + " downloads";
+          })
+          .catch(function () {});
+      });
+    })();
+  </script>
 <script src="assets/contact.js" defer></script>
 </body>
 </html>
