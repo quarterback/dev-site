@@ -70,42 +70,74 @@
 <meta name="theme-color" content="#1f2bff" />
 <script>try{if(sessionStorage.getItem("rb-dissolve")){document.documentElement.classList.add("dissolving");setTimeout(function(){document.documentElement.classList.remove("dissolving")},1000)}}catch(e){}</script>
 <script src="assets/dissolve.js" defer></script>
+<!-- Shared identity: the Person node is identical on ronbronson.com, ronbronson.design and ronbronson.dev. Change all three together. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://ronbronson.com/#person",
-  "name": "Ron Bronson",
-  "url": "https://ronbronson.com/",
-  "description": "Technology and design executive, open-source developer and assistant professor of practice in urban technology. Led the expansion of forward-deployed design teams; writes about agent experience and AI governance.",
-  "sameAs": [
-    "https://ronbronson.design/",
-    "https://ronbronson.dev/",
-    "https://github.com/quarterback",
-    "https://www.linkedin.com/in/ronbronson/",
-    "https://taubmancollege.umich.edu/faculty/directory/ron-bronson/"
-  ],
-  "knowsAbout": [
-    "IT management",
-    "Executive leadership",
-    "Organizational development",
-    "Technology modernization",
-    "Technology acquisition",
-    "Software development",
-    "AI adoption",
-    "Agent governance",
-    "Open-source software",
-    "Community organizing",
-    "Volunteer technology leadership",
-    "Engineering management",
-    "Technology strategy",
-    "DevSecOps",
-    "Service design",
-    "Forward-deployed design",
-    "Agent experience (AX)"
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ronbronson.com/#person",
+      "name": "Ron Bronson",
+      "url": "https://ronbronson.com/",
+      "description": "Technology and design executive, entrepreneur, software developer and assistant professor of practice in urban technology.",
+      "sameAs": [
+        "https://ronbronson.com/",
+        "https://masthead.ronbronson.com/",
+        "https://ronbronson.design/",
+        "https://ronbronson.dev/",
+        "https://github.com/quarterback",
+        "https://www.linkedin.com/in/ronbronson/",
+        "https://taubmancollege.umich.edu/faculty/directory/ron-bronson/",
+        "https://bsky.app/profile/ronbronson.com",
+        "https://mastodon.social/@ronbronson",
+        "https://twitter.com/ronbronson",
+        "https://www.instagram.com/ronbronson/"
+      ],
+      "worksFor": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Michigan",
+          "url": "https://umich.edu/"
+        }
+      ],
+      "knowsAbout": [
+        "IT management",
+        "Executive leadership",
+        "Organizational development",
+        "Technology modernization",
+        "Technology acquisition",
+        "Software development",
+        "AI adoption",
+        "Agent governance",
+        "Open-source software",
+        "Community organizing",
+        "Volunteer technology leadership",
+        "Engineering management",
+        "Technology strategy",
+        "DevSecOps",
+        "Service design",
+        "Forward-deployed design",
+        "Agent experience (AX)"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ronbronson.dev/#website",
+      "url": "https://ronbronson.dev/",
+      "name": "Ron Bronson (ronbronson.dev)",
+      "author": {
+        "@id": "https://ronbronson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://ronbronson.com/#person"
+      }
+    }
   ]
 }
 </script>
+<link rel="me" href="https://ronbronson.com/" />
+<link rel="me" href="https://ronbronson.design/" />
 </head>
 <body>
 <div class="w-wrap">
@@ -123,7 +155,7 @@
     <div class="hero__text">
       <h1 id="h" class="vh">Ron Bronson</h1>
       <p class="hero__now">What if we could just improve technology right now? I lead product and engineering organizations to fix legacy bottlenecks, modernize technical delivery and put working guardrails around AI in high-stakes environments.</p>
-      <p class="hero__now research-affiliation">Currently: <a href="https://taubmancollege.umich.edu/faculty/directory/ron-bronson/">Assistant Professor of Practice in Urban Technology</a>, University of Michigan&rsquo;s Taubman College of Architecture and Urban Planning, and founder of <a href="https://vloora.com/">Vloora</a>. Previously: entrepreneur in residence at <strong>State Capacity AI</strong>, chief of staff for delivery in the Federal Acquisition Service, and executive leadership at <strong>18F</strong>, where my work impacted tens of millions of Americans.</p>
+      <p class="hero__now research-affiliation">Currently: <a href="https://taubmancollege.umich.edu/faculty/directory/ron-bronson/">Assistant Professor of Practice in Urban Technology</a>, University of Michigan&rsquo;s Taubman College of Architecture and Urban Planning. Previously: entrepreneur in residence at <strong>State Capacity AI</strong>, chief of staff for delivery in the Federal Acquisition Service, and executive leadership at <strong>18F</strong>, where my work impacted tens of millions of Americans.</p>
       <p class="hero__links"><a href="https://github.com/quarterback">GitHub</a><a href="https://www.npmjs.com/~ronbronson">npm</a><a href="#contact" data-contact>Email</a><a href="https://www.linkedin.com/in/ronbronson/">LinkedIn</a><a href="https://bsky.app/profile/ronbronson.com">Bluesky</a></p>
     </div>
     <figure class="hero__ph"><img src="assets/dev-ron-mic.jpg" alt="Ron speaking into a handheld microphone, wearing a yellow shirt" width="1400" height="933" /></figure>
