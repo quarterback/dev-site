@@ -85,7 +85,7 @@ Conventions taken from Ron's existing corpus, not imposed on it.
 - Any claim of authority held: headcount set, hiring approved, who he advised, what he was accountable for.
 - Any project's status. "Live" is a claim about the world, not a style choice.
 - Any number. A figure may be carried from existing copy or from the career register. It may not be rounded, upgraded, or invented.
-- Whether Ron founded Vloora or works with it. The sites currently disagree and only he can settle it.
+- Settled, Dec. 17, 2026: Vloora stays off all three sites, including meta descriptions and structured data. Ron uses it on résumés and in interviews only.
 
 **Where a human decision is required:** any new claim about his record, any change to a status, and any copy that would make one site say what another site is supposed to say.
 
