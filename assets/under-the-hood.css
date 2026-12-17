@@ -1,7 +1,7 @@
 /* under-the-hood.css: styles for assets/under-the-hood.js. Every color and
    face is a --uth-* token. Defaults suit the Projects room (cobalt);
    .uth--home maps the tokens onto the home page's Snow and Coffee themes. */
-.uth { --uth-bg: #1f2bff; --uth-fg: #ffffff; --uth-dim: #c9ccff; --uth-accent: #d7ff3d; --uth-on-accent: #1f2bff; --uth-grid: rgba(201,204,255,.28); --uth-panel: #0a1180; --uth-down: #ffb4c8;
+.uth { --uth-bg: #1e96fc; --uth-fg: #0b0b14; --uth-dim: #16244a; --uth-accent: #ffffff; --uth-on-accent: #0b0b14; --uth-grid: rgba(11,11,20,.22); --uth-panel: #ffffff; --uth-down: #5c0b22;
   --uth-head: "Plex Cond", "Arial Narrow", sans-serif; --uth-mono: "Plex Mono", ui-monospace, Menlo, monospace; color: var(--uth-fg); }
 .uth--home { --uth-bg: var(--bg); --uth-fg: var(--ink); --uth-dim: var(--soft); --uth-accent: var(--accent); --uth-on-accent: var(--bg); --uth-grid: color-mix(in srgb, var(--ink) 18%, transparent); --uth-panel: var(--shot); --uth-down: var(--accent);
   --uth-head: var(--display); --uth-mono: var(--mono); }
@@ -34,7 +34,7 @@
 .uth .rank .r { font-family: var(--uth-mono); font-size: 14px; color: var(--uth-dim); }
 .uth .rank .pi { font-family: var(--uth-mono); font-size: 14px; text-align: right; }
 .uth .rank .d { font-family: var(--uth-mono); font-size: 13px; text-align: right; color: var(--uth-dim); }
-.uth .rank .d.up { color: var(--uth-accent); }
+.uth .rank .d.up { color: var(--uth-fg); font-weight: 600; }
 .uth .rank .d.dn { color: var(--uth-down); }
 .uth .bars { touch-action: none; user-select: none; }
 .uth .bars .bar { cursor: ns-resize; }

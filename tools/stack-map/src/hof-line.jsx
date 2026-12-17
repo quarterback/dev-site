@@ -242,7 +242,7 @@ function HallLine({ data }) {
         {g && <div className="hl__svg"><DraggableRenderer draggable={chart} state={{ s: size }} onDropState={(s) => setSize(s.s)} width={W} height={H} /></div>}
         {g && <Names lanes={lanes} g={g} />}
       </div>
-      <p className="cap">Drag the marker above the chart to make the Hall bigger or smaller. Each lime dot is a player above his position&rsquo;s line who isn&rsquo;t in the Hall, and each pink dot is a Hall of Famer below it. Negro Leagues inductees are drawn as rings and left out of the count, because their recorded stats cover only part of their careers.</p>
+      <p className="cap">Drag the marker above the chart to make the Hall bigger or smaller. Each white dot is a player above his position&rsquo;s line who isn&rsquo;t in the Hall, and each dark red dot is a Hall of Famer below it. Negro Leagues inductees are drawn as rings and left out of the count, because their recorded stats cover only part of their careers.</p>
       <List lanes={lanes} size={size} pick={pick} setPick={setPick} />
     </>
   );

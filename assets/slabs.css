@@ -206,8 +206,8 @@ a:hover { color: var(--blue); }
 .nav-mail:hover { color: var(--blue); }
 
 /* Project pages use the blue colorway from the Paper secondary-page mockup */
-body.pg-blue { --paper: #1f2bff; --ink: #ffffff; --blue: #ffffff; --muted: #c9ccff; --hair: rgba(255, 255, 255, .32); }
-body.pg-blue a:hover { color: #c9ccff; }
+body.pg-blue { --paper: #1e96fc; --ink: #0b0b14; --blue: #0b0b14; --muted: #16244a; --hair: rgba(11, 11, 20, .3); }
+body.pg-blue a:hover { color: #ffffff; }
 body.pg-blue .project__meta .sep { color: #7f86ff; }
 body.pg-blue .project > .figure, body.pg-blue .figpair img { background: #fff; }
 @media (max-width: 600px) { .project__title { font-size: 13vw; overflow-wrap: anywhere; } }

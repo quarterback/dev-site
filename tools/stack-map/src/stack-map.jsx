@@ -11,8 +11,9 @@ import "./hof-line.jsx";
 
 const W = 1240;
 const H = 640;
-const LIME = "#d7ff3d";
-const DIM = "#c9ccff";
+const LIME = "#ffffff";
+const INK = "#0b0b14";
+const DIM = "#16244a";
 const MONO = '"Plex Mono", ui-monospace, monospace';
 const COND = '"Plex Cond", "Arial Narrow", sans-serif';
 
@@ -108,7 +109,7 @@ const stack = ({ state, d, setState }) => {
       {/* Labels sit on top but let the pointer through */}
       {sockets.map((k, i) => (
         <g id={`sock-${TECH[i].id}`} transform={translate(k.x, SOCK_Y)} dragologyZIndex={2} pointerEvents="none">
-          <text fontFamily={MONO} fontSize={14} fontWeight={500} fill={i === lens ? "#1f2bff" : i === 0 ? DIM : LIME}>
+          <text fontFamily={MONO} fontSize={14} fontWeight={500} fill={i === lens ? INK : i === 0 ? DIM : INK}>
             {k.text}
           </text>
         </g>
@@ -158,7 +159,7 @@ const stack = ({ state, d, setState }) => {
             style={{ cursor: "pointer" }}
           >
             <path d="M 8 -8 H 34" stroke={DIM} strokeOpacity={0.6} strokeWidth={1.5} />
-            <text transform={translate(46, 0)} fontFamily={COND} fontWeight={700} fontSize={26} fill="#fff">
+            <text transform={translate(46, 0)} fontFamily={COND} fontWeight={700} fontSize={26} fill={INK}>
               {p.name}
             </text>
             <path
@@ -223,7 +224,7 @@ function Field({ host }) {
           const near = Math.max(0, 1 - Math.abs(x - lx) / 140) * Math.max(0, 1 - y / h);
           const lvl = Math.max(0, Math.min(RAMP.length - 1, Math.floor((v + 2) / 4 * 5 + near * 4)));
           if (lvl === 0) continue;
-          ctx.fillStyle = near > 0.15 ? `rgba(215,255,61,${0.12 + near * 0.35})` : `rgba(201,204,255,${0.06 + lvl * 0.02})`;
+          ctx.fillStyle = near > 0.15 ? `rgba(255,255,255,${0.18 + near * 0.45})` : `rgba(11,11,20,${0.04 + lvl * 0.02})`;
           ctx.fillText(RAMP[lvl], x, y);
         }
       }
@@ -305,7 +306,7 @@ function makePanel(width) {
           const [x, y] = at(i);
           return (
             <g id={`phit-${t.id}`} transform={translate(x, y)} onClick={() => setState({ lens: i })} style={{ cursor: "pointer" }}>
-              <rect width={cw - 6} height={P_CELL_H - 6} fill="rgba(255,255,255,0.06)" />
+              <rect width={cw - 6} height={P_CELL_H - 6} fill="rgba(11,11,20,0.06)" />
             </g>
           );
         })}
@@ -316,7 +317,7 @@ function makePanel(width) {
           const [x, y] = at(i);
           return (
             <g id={`plab-${t.id}`} transform={translate(x + 10, y + 22)} dragologyZIndex={2} pointerEvents="none">
-              <text fontFamily={MONO} fontSize={13} fontWeight={500} fill={i === state.lens ? "#1f2bff" : "#fff"}>
+              <text fontFamily={MONO} fontSize={13} fontWeight={500} fill={INK}>
                 {P_LABEL(t)}
               </text>
             </g>
