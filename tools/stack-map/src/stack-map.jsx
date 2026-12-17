@@ -12,7 +12,8 @@ import "./hof-line.jsx";
 const W = 1240;
 const H = 640;
 const LIME = "#d7ff3d";
-const DIM = "#c9ccff";
+const DIM = "#ffffff";
+const INK = "#0b0b14";
 const MONO = '"Plex Mono", ui-monospace, monospace';
 const COND = '"Plex Cond", "Arial Narrow", sans-serif';
 
@@ -108,7 +109,7 @@ const stack = ({ state, d, setState }) => {
       {/* Labels sit on top but let the pointer through */}
       {sockets.map((k, i) => (
         <g id={`sock-${TECH[i].id}`} transform={translate(k.x, SOCK_Y)} dragologyZIndex={2} pointerEvents="none">
-          <text fontFamily={MONO} fontSize={14} fontWeight={500} fill={i === lens ? "#1f2bff" : i === 0 ? DIM : LIME}>
+          <text fontFamily={MONO} fontSize={14} fontWeight={500} fill={i === lens ? INK : "#ffffff"}>
             {k.text}
           </text>
         </g>
@@ -175,7 +176,9 @@ const stack = ({ state, d, setState }) => {
                 transform={translate(tagX(p, u), 0)}
                 fontFamily={MONO}
                 fontSize={14}
-                fill={u === active ? LIME : DIM}
+                fontWeight={u === active ? 700 : 400}
+                textDecoration={u === active ? "underline" : "none"}
+                fill={DIM}
               >
                 {TECH.find((t) => t.id === u).tag}
               </text>
@@ -316,7 +319,7 @@ function makePanel(width) {
           const [x, y] = at(i);
           return (
             <g id={`plab-${t.id}`} transform={translate(x + 10, y + 22)} dragologyZIndex={2} pointerEvents="none">
-              <text fontFamily={MONO} fontSize={13} fontWeight={500} fill={i === state.lens ? "#1f2bff" : "#fff"}>
+              <text fontFamily={MONO} fontSize={13} fontWeight={500} fill={i === state.lens ? INK : "#fff"}>
                 {P_LABEL(t)}
               </text>
             </g>

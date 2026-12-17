@@ -4,9 +4,9 @@
 @font-face { font-family: "Plex Mono"; src: url("fonts/plex/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
 :root {
-  --bg: #1f2bff;
+  --bg: #0375d7;
   --ink: #fff;
-  --soft: #c9ccff;
+  --soft: #ffffff;
   --accent: #d7ff3d;
   --shot: #0a1a8f;
   --display: "Plex Cond", "Arial Narrow", sans-serif;
@@ -26,7 +26,7 @@ body { transition: none; }
 .sec > h2 { font-weight: 700; }
 .research-index article { padding-block: 26px; }
 .research-index h3 { font-weight: 700; }
-.research-index p.research-fields, .wlist__d { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+.research-index p.research-fields, .wlist__d { font-family: var(--mono); font-size: 13px; color: var(--ink); }
 .wlist a, .media figcaption { font-weight: 700; }
 .foot p { font-family: var(--mono); font-size: 13px; }
 @media (max-width: 860px) {
