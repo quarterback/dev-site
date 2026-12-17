@@ -1,0 +1,55 @@
+# Ron Bronson
+
+> [TK: identity sentence, the same on all three sites]
+
+This is ronbronson.dev. [TK: what ronbronson.dev is for, one line]
+
+## My sites
+
+- [ronbronson.com](https://ronbronson.com/): [TK: what ronbronson.com is for, one line]
+- [ronbronson.design](https://ronbronson.design/): [TK: what ronbronson.design is for, one line]
+- [ronbronson.dev](https://ronbronson.dev/): [TK: what ronbronson.dev is for, one line]
+
+## Pages on this site
+
+- [Home](https://ronbronson.dev/)
+- [Projects](https://ronbronson.dev/projects.html)
+- [More projects](https://ronbronson.dev/more.html)
+- [Arcade](https://ronbronson.dev/arcade.html)
+- [Talks](https://ronbronson.dev/talks.html)
+- [About](https://ronbronson.dev/about.html)
+- [Workshop archive](https://ronbronson.dev/workshop-archive.html)
+- [Protocol-Native Applications](https://ronbronson.dev/atproto/)
+- [Beachwave](https://ronbronson.dev/projects/beachwave.html)
+- [ClosedTab](https://ronbronson.dev/projects/closedtab.html)
+- [Coalition](https://ronbronson.dev/projects/coalition.html)
+- [Cap Buffet](https://ronbronson.dev/projects/draft-lab.html)
+- [What Finnish Baseball Taught Me About Game Design](https://ronbronson.dev/projects/finnish-baseball-game-design.html)
+- [Glowrm](https://ronbronson.dev/projects/glowrm.html)
+- [Leafroll](https://ronbronson.dev/projects/leafroll.html)
+- [Mallo](https://ronbronson.dev/projects/mallo.html)
+- [Nolla](https://ronbronson.dev/projects/nolla.html)
+- [Occupant Indices](https://ronbronson.dev/projects/occupant.html)
+- [Oregon HS Tennis Power Rankings](https://ronbronson.dev/projects/oregon-tennis.html)
+- [Paco’s Island](https://ronbronson.dev/projects/pacos-island.html)
+- [A Parliament of Neighbors](https://ronbronson.dev/projects/parliament-of-neighbors.html)
+- [PBBG Content Schema](https://ronbronson.dev/projects/pbbg-content-schema.html)
+- [PDX Spend](https://ronbronson.dev/projects/pdxspend.html)
+- [Play To Clinch](https://ronbronson.dev/projects/play-to-clinch.html)
+- [prosekeep](https://ronbronson.dev/projects/prosekeep.html)
+- [SuperInnings](https://ronbronson.dev/projects/super-innings.html)
+- [Tennis Polo (Toccer)](https://ronbronson.dev/projects/toccer.html)
+- [VarsityApex](https://ronbronson.dev/projects/varsityapex.html)
+- [Viperball](https://ronbronson.dev/projects/viperball.html)
+- [World Six](https://ronbronson.dev/projects/world-six.html)
+- [You Go First](https://ronbronson.dev/projects/ygf.html)
+
+## Profiles
+
+- https://github.com/quarterback
+- https://www.linkedin.com/in/ronbronson/
+- https://taubmancollege.umich.edu/faculty/directory/ron-bronson/
+- https://bsky.app/profile/ronbronson.com
+- https://mastodon.social/@ronbronson
+- https://twitter.com/ronbronson
+- https://www.instagram.com/ronbronson/

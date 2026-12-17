@@ -70,42 +70,79 @@
 <meta name="theme-color" content="#1f2bff" />
 <script>try{if(sessionStorage.getItem("rb-dissolve")){document.documentElement.classList.add("dissolving");setTimeout(function(){document.documentElement.classList.remove("dissolving")},1000)}}catch(e){}</script>
 <script src="assets/dissolve.js" defer></script>
+<!-- Shared identity: the Person node is identical on ronbronson.com, ronbronson.design and ronbronson.dev. Change all three together. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://ronbronson.com/#person",
-  "name": "Ron Bronson",
-  "url": "https://ronbronson.com/",
-  "description": "Technology and design executive, open-source developer and assistant professor of practice in urban technology. Led the expansion of forward-deployed design teams; writes about agent experience and AI governance.",
-  "sameAs": [
-    "https://ronbronson.design/",
-    "https://ronbronson.dev/",
-    "https://github.com/quarterback",
-    "https://www.linkedin.com/in/ronbronson/",
-    "https://taubmancollege.umich.edu/faculty/directory/ron-bronson/"
-  ],
-  "knowsAbout": [
-    "IT management",
-    "Executive leadership",
-    "Organizational development",
-    "Technology modernization",
-    "Technology acquisition",
-    "Software development",
-    "AI adoption",
-    "Agent governance",
-    "Open-source software",
-    "Community organizing",
-    "Volunteer technology leadership",
-    "Engineering management",
-    "Technology strategy",
-    "DevSecOps",
-    "Service design",
-    "Forward-deployed design",
-    "Agent experience (AX)"
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ronbronson.com/#person",
+      "name": "Ron Bronson",
+      "url": "https://ronbronson.com/",
+      "description": "Technology and design executive, entrepreneur, software developer and assistant professor of practice in urban technology.",
+      "sameAs": [
+        "https://ronbronson.com/",
+        "https://masthead.ronbronson.com/",
+        "https://ronbronson.design/",
+        "https://ronbronson.dev/",
+        "https://github.com/quarterback",
+        "https://www.linkedin.com/in/ronbronson/",
+        "https://taubmancollege.umich.edu/faculty/directory/ron-bronson/",
+        "https://bsky.app/profile/ronbronson.com",
+        "https://mastodon.social/@ronbronson",
+        "https://twitter.com/ronbronson",
+        "https://www.instagram.com/ronbronson/"
+      ],
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "name": "Vloora",
+          "url": "https://vloora.com/"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Michigan",
+          "url": "https://umich.edu/"
+        }
+      ],
+      "knowsAbout": [
+        "IT management",
+        "Executive leadership",
+        "Organizational development",
+        "Technology modernization",
+        "Technology acquisition",
+        "Software development",
+        "AI adoption",
+        "Agent governance",
+        "Open-source software",
+        "Community organizing",
+        "Volunteer technology leadership",
+        "Engineering management",
+        "Technology strategy",
+        "DevSecOps",
+        "Service design",
+        "Forward-deployed design",
+        "Agent experience (AX)"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ronbronson.dev/#website",
+      "url": "https://ronbronson.dev/",
+      "name": "Ron Bronson (ronbronson.dev)",
+      "author": {
+        "@id": "https://ronbronson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://ronbronson.com/#person"
+      }
+    }
   ]
 }
 </script>
+<link rel="me" href="https://ronbronson.com/" />
+<link rel="me" href="https://ronbronson.design/" />
 </head>
 <body>
 <div class="w-wrap">
@@ -305,6 +342,25 @@
       <article>
         <h3>Speculative computation</h3>
         <div><p>In 2019, I spoke at Donut.js about <a href="https://www.youtube.com/watch?v=_HAVowmb3JU">what Finnish baseball taught me about game design</a>.</p><p class="research-fields">Systems thinking, cybernetics, computational modeling</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="g sec rooms" id="sites" aria-labelledby="h-rooms">
+    <h2 id="h-rooms">My sites</h2>
+    <p class="rooms__id">[TK: identity sentence, the same on all three sites]</p>
+    <div class="research-index">
+      <article>
+        <h3><a rel="me" href="https://ronbronson.com/">ronbronson.com</a></h3>
+        <div><p>[TK: what ronbronson.com is for, one line]</p></div>
+      </article>
+      <article>
+        <h3><a rel="me" href="https://ronbronson.design/">ronbronson.design</a></h3>
+        <div><p>[TK: what ronbronson.design is for, one line]</p></div>
+      </article>
+      <article aria-current="page">
+        <h3>ronbronson.dev</h3>
+        <div><p>[TK: what ronbronson.dev is for, one line]</p></div>
       </article>
     </div>
   </section>
