@@ -30,6 +30,16 @@
       "source": "/work-with-me",
       "destination": "https://ronbronson.design",
       "permanent": true
+    },
+    {
+      "source": "/projects/oregon-tennis.html",
+      "destination": "https://oregontennis.org",
+      "permanent": true
+    },
+    {
+      "source": "/projects/oregon-tennis",
+      "destination": "https://oregontennis.org",
+      "permanent": true
     }
   ]
 }

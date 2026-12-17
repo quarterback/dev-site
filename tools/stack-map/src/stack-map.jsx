@@ -30,7 +30,6 @@ const TECH = [
 ];
 const PROJECTS = [
   { id: "cap", name: "Cap Buffet", href: "projects/draft-lab.html", uses: ["mech"] },
-  { id: "ortn", name: "Oregon HS Tennis Power Rankings", href: "projects/oregon-tennis.html", uses: ["rate", "sim"] },
   { id: "occ", name: "Occupant Indices", href: "projects/occupant.html", uses: ["meas"] },
   { id: "mallo", name: "Mallo", href: "projects/mallo.html", uses: ["rate"] },
   { id: "ptc", name: "Play To Clinch", href: "projects/play-to-clinch.html", uses: ["rate", "sim"] },

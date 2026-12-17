@@ -28,7 +28,6 @@ This is ronbronson.dev.
 - [Mallo](https://ronbronson.dev/projects/mallo.html)
 - [Nolla](https://ronbronson.dev/projects/nolla.html)
 - [Occupant Indices](https://ronbronson.dev/projects/occupant.html)
-- [Oregon HS Tennis Power Rankings](https://ronbronson.dev/projects/oregon-tennis.html)
 - [Paco’s Island](https://ronbronson.dev/projects/pacos-island.html)
 - [A Parliament of Neighbors](https://ronbronson.dev/projects/parliament-of-neighbors.html)
 - [PBBG Content Schema](https://ronbronson.dev/projects/pbbg-content-schema.html)
