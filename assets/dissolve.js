@@ -10,7 +10,7 @@
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function colourFor(target) {
-    return "#1e96fc";
+    return "#0375d7";
   }
 
   function run(colour, clearing, done) {

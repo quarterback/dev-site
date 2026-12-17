@@ -4,10 +4,10 @@
 @font-face { font-family: "Plex Mono"; src: url("fonts/plex/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 
 :root {
-  --bg: #1e96fc;
-  --ink: #0b0b14;
-  --soft: #16244a;
-  --accent: #ffffff;
+  --bg: #0375d7;
+  --ink: #fff;
+  --soft: #ffffff;
+  --accent: #d7ff3d;
   --shot: #0a1a8f;
   --display: "Plex Cond", "Arial Narrow", sans-serif;
   --text: "Plex Cond", "Arial Narrow", sans-serif;
@@ -15,7 +15,7 @@
   --body: 20px;
   --h2: clamp(36px, 4.6vw, 64px);
   --h3: clamp(24px, 2.4vw, 32px);
-  color-scheme: light;
+  color-scheme: dark;
 }
 body { transition: none; }
 .top__name, .top nav { font-family: "PP Neue Montreal", Arial, sans-serif; }

@@ -1,7 +1,7 @@
 /* under-the-hood.css: styles for assets/under-the-hood.js. Every color and
    face is a --uth-* token. Defaults suit the Projects room (cobalt);
    .uth--home maps the tokens onto the home page's Snow and Coffee themes. */
-.uth { --uth-bg: #1e96fc; --uth-fg: #0b0b14; --uth-dim: #16244a; --uth-accent: #ffffff; --uth-on-accent: #0b0b14; --uth-grid: rgba(11,11,20,.22); --uth-panel: #ffffff; --uth-down: #5c0b22;
+.uth { --uth-bg: #0375d7; --uth-fg: #ffffff; --uth-dim: #ffffff; --uth-accent: #d7ff3d; --uth-on-accent: #0b0b14; --uth-grid: rgba(255,255,255,.32); --uth-panel: #0a1180; --uth-down: #ffd1de;
   --uth-head: "Plex Cond", "Arial Narrow", sans-serif; --uth-mono: "Plex Mono", ui-monospace, Menlo, monospace; color: var(--uth-fg); }
 .uth--home { --uth-bg: var(--bg); --uth-fg: var(--ink); --uth-dim: var(--soft); --uth-accent: var(--accent); --uth-on-accent: var(--bg); --uth-grid: color-mix(in srgb, var(--ink) 18%, transparent); --uth-panel: var(--shot); --uth-down: var(--accent);
   --uth-head: var(--display); --uth-mono: var(--mono); }
@@ -21,7 +21,7 @@
 .uth .why { margin: 18px 0 0; max-width: 40em; }
 .uth .src { margin-top: 10px; font-family: var(--uth-mono); font-size: 12px; color: var(--uth-dim); }
 .uth svg text { font-family: var(--uth-mono); }
-.uth button, .uth select { font: 500 14px var(--uth-mono); color: var(--uth-bg); background: var(--uth-accent); border: 0; padding: 8px 12px; cursor: pointer; }
+.uth button, .uth select { font: 500 14px var(--uth-mono); color: var(--uth-on-accent); background: var(--uth-accent); border: 0; padding: 8px 12px; cursor: pointer; }
 .uth button.ghost { background: transparent; color: var(--uth-fg); border: 1px solid var(--uth-grid); }
 .uth button:focus-visible, .uth input:focus-visible, .uth select:focus-visible, .uth [tabindex]:focus-visible { outline: 3px solid var(--uth-fg); outline-offset: 2px; }
 .uth label.ctl { display: grid; gap: 4px; font-family: var(--uth-mono); font-size: 12px; color: var(--uth-dim); }
@@ -35,10 +35,10 @@
 .uth .rank .pi { font-family: var(--uth-mono); font-size: 14px; text-align: right; }
 .uth .rank .d { font-family: var(--uth-mono); font-size: 13px; text-align: right; color: var(--uth-dim); }
 .uth .rank .d.up { color: var(--uth-fg); font-weight: 600; }
-.uth .rank .d.dn { color: var(--uth-down); }
+.uth .rank .d.dn { color: var(--uth-fg); }
 .uth .bars { touch-action: none; user-select: none; }
 .uth .bars .bar { cursor: ns-resize; }
-.uth .tag { display: inline-block; font-family: var(--uth-mono); font-size: 13px; padding: 4px 8px; background: var(--uth-accent); color: var(--uth-bg); }
+.uth .tag { display: inline-block; font-family: var(--uth-mono); font-size: 13px; padding: 4px 8px; background: var(--uth-accent); color: var(--uth-on-accent); }
 .uth /* YGF chips */
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
 .uth .person h3 { margin: 0; font-size: 28px; }

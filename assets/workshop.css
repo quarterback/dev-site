@@ -268,7 +268,7 @@ html.dissolving body { visibility: hidden; }
 /* Pull tab: the Projects room waiting at the right edge (bottom on phones) */
 @font-face { font-family: "Plex Cond"; src: url("fonts/plex/ibm-plex-sans-condensed-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Plex Cond"; src: url("fonts/plex/ibm-plex-sans-condensed-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-.pull { position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; width: 12px; overflow: hidden; background: #1e96fc; color: #0b0b14; text-decoration: none; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: width .15s ease; }
+.pull { position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; width: 12px; overflow: hidden; background: #0375d7; color: #fff; text-decoration: none; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: width .15s ease; }
 .pull:hover, .pull:focus-visible { width: 30px; }
 .pull:focus-visible { outline: 3px solid #d7ff3d; outline-offset: -3px; }
 .pull.is-drag { cursor: grabbing; transition: none; }
@@ -278,7 +278,7 @@ html.dissolving body { visibility: hidden; }
 .pull.is-open .pull__room { opacity: 1; }
 .pull.is-open .pull__label { opacity: 0; }
 .pull__h { display: block; margin-top: 64px; font-family: "Plex Cond", sans-serif; font-weight: 700; font-size: clamp(56px, 8vw, 128px); line-height: .86; letter-spacing: -.02em; }
-.pull__p { display: block; margin-top: 28px; max-width: 30em; font-family: "Plex Cond", sans-serif; font-size: clamp(22px, 2.6vw, 36px); line-height: 1.25; color: #16244a; }
+.pull__p { display: block; margin-top: 28px; max-width: 30em; font-family: "Plex Cond", sans-serif; font-size: clamp(22px, 2.6vw, 36px); line-height: 1.25; color: #ffffff; }
 /* Desktop only: on phones and touch screens the strip is hidden and the nav
    link to Projects is the way in */
 @media (max-width: 860px), (hover: none) { .pull { display: none; } }
