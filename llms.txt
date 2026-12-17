@@ -1,14 +1,12 @@
 # Ron Bronson
 
-> [TK: identity sentence, the same on all three sites]
-
-This is ronbronson.dev. [TK: what ronbronson.dev is for, one line]
+This is ronbronson.dev.
 
 ## My sites
 
-- [ronbronson.com](https://ronbronson.com/): [TK: what ronbronson.com is for, one line]
-- [ronbronson.design](https://ronbronson.design/): [TK: what ronbronson.design is for, one line]
-- [ronbronson.dev](https://ronbronson.dev/): [TK: what ronbronson.dev is for, one line]
+- [ronbronson.com](https://ronbronson.com/)
+- [ronbronson.design](https://ronbronson.design/)
+- [ronbronson.dev](https://ronbronson.dev/)
 
 ## Pages on this site
 
