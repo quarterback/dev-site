@@ -21,3 +21,7 @@ Local server and Chrome: index.html and projects.html load with no script errors
 
 ## Trace
 None available beyond this session's shell history.
+
+## Follow-up: ux-writing package
+- Added ux-writing (version 0.1.0, an Agent Skill on npm) to the packages list on the front page, after prosekeep, with its GitHub and npm links and the install command from its README. No download count line, since the npm API was unreachable when this was built; the live counter can be added later like the others.
+- Added it to llms.txt.

@@ -33,6 +33,7 @@ This is ronbronson.dev.
 - [PBBG Content Schema](https://ronbronson.dev/projects/pbbg-content-schema.html)
 - [PDX Spend](https://ronbronson.dev/projects/pdxspend.html)
 - [Play To Clinch](https://ronbronson.dev/projects/play-to-clinch.html)
+- [ux-writing](https://github.com/quarterback/ux-writing): interface copy rules for AI agents, an Agent Skill on npm
 - [prosekeep](https://ronbronson.dev/projects/prosekeep.html)
 - [SuperInnings](https://ronbronson.dev/projects/super-innings.html)
 - [Tennis Polo (Toccer)](https://ronbronson.dev/projects/toccer.html)
