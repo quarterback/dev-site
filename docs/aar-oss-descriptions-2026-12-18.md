@@ -25,3 +25,8 @@ Bring the open source section on the front page in line with the package descrip
   - Independent verification: Snaprates, varsityapex
 - Corrections to the proposed pairings: authorityy moves to delegated authority, since it records who granted an agent permission; hei-web pairs with agent experience in place of Consequence Design; plain-language-default joins the editorial tools; the editorial row is named for plain language and editorial standards in place of content strategy and information architecture, since none of the four tools does information architecture.
 - Styled as .pairs in assets/research.css; one column on phones.
+
+## Follow-up: download counts
+- Fallback download counts in the open source section are refreshed to npm totals as of Dec. 18: closedtab 2,181, prosekeep 1,769, plain-language-default 738, red-pen-editor 717.
+- authorityy (623), trafficlyte (323), hei-web (311) and ux-writing (253) now show counts too, using the same live counter as the others. Eight of the nine npm packages show counts; kidpermissions has none yet.
+- The live counter still replaces each number with npm's figure when npm returns a higher one.
