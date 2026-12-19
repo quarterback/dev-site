@@ -36,3 +36,8 @@ body { transition: none; }
   .hero__ph { max-width: 100%; }
   html { scroll-padding-top: 132px; }
 }
+.pairs { grid-column: 1 / -1; margin: 0 0 28px; }
+.pairs div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; padding-block: 10px; align-items: baseline; }
+.pairs dt { font-weight: 700; }
+.pairs dd { margin: 0; font-family: var(--mono); font-size: 14px; }
+@media (max-width: 640px) { .pairs div { grid-template-columns: 1fr; gap: 2px; } }
