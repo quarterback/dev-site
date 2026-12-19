@@ -41,5 +41,6 @@
       "destination": "https://oregontennis.org",
       "permanent": true
     }
-  ]
+  ],
+  "buildCommand": "node scripts/sync-tools.mjs || echo \"sync-tools.mjs did not run; serving the committed page\""
 }

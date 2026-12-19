@@ -30,3 +30,8 @@ Bring the open source section on the front page in line with the package descrip
 - Fallback download counts in the open source section are refreshed to npm totals as of Dec. 18: closedtab 2,181, prosekeep 1,769, plain-language-default 738, red-pen-editor 717.
 - authorityy (623), trafficlyte (323), hei-web (311) and ux-writing (253) now show counts too, using the same live counter as the others. Eight of the nine npm packages show counts; kidpermissions has none yet.
 - The live counter still replaces each number with npm's figure when npm returns a higher one.
+
+## Follow-up: descriptions kept in step with the README
+- scripts/sync-tools.mjs runs on every Vercel build (vercel.json buildCommand). It fetches the GitHub profile README and rewrites the description paragraph of each matching open source entry in index.html, matching on the entry's npm link or its title. Nine entries match.
+- The README is cached in data/profile-readme.md and used when the fetch fails; if the script cannot run, the deploy serves the committed page.
+- Same source as the Tools lists on ronbronson.design and ronbronson.com.
