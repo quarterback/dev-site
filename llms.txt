@@ -42,6 +42,18 @@ This is ronbronson.dev.
 - [World Six](https://ronbronson.dev/projects/world-six.html)
 - [You Go First](https://ronbronson.dev/projects/ygf.html)
 
+## Tools
+
+- [closedtab](https://www.npmjs.com/package/closedtab): Compare what an AI coding agent says it did with its activity log or Git history. Identify actions it left out and claims the evidence contradicts.
+- [authorityy](https://www.npmjs.com/package/authorityy): Specify which files an AI coding agent can edit and which commands it can run. Record who granted permission, when it expires and how the agent used it.
+- [trafficlyte](https://www.npmjs.com/package/trafficlyte): Check whether an AI agent has permission and enough evidence to carry out an action. Identify requests that require human approval or specialist review.
+- [kidpermissions](https://www.npmjs.com/package/kidpermissions): Track who can share a child’s information, with whom and for what purpose. When a family withdraws consent, track which organizations have confirmed they deleted their copies.
+- [hei-web](https://www.npmjs.com/package/hei-web): Compare the instructions, options and safeguards a website offers people with those it offers AI agents. Identify advantages the website gives agents.
+- [prosekeep](https://www.npmjs.com/package/prosekeep): Apply your editorial standards across AI writing tools. Check drafts for style violations and flag changes to numbers, links and citations between revisions.
+- [red-pen-editor](https://www.npmjs.com/package/red-pen-editor): Identify redundant phrases, repeated arguments and unnecessary passages. Review suggested cuts that preserve the author’s meaning and voice.
+- [plain-language-default](https://www.npmjs.com/package/plain-language-default): Give Codex, Claude Code and Cursor reusable writing instructions based on the U.S. Federal Plain Language Guidelines.
+- [ux-writing](https://www.npmjs.com/package/ux-writing): Give AI agents rules for writing and reviewing interface text, including button labels, form instructions, error messages and help text.
+
 ## Profiles
 
 - https://github.com/quarterback

@@ -38,3 +38,6 @@ Bring the open source section on the front page in line with the package descrip
 
 ## Follow-up: kidpermissions on npm
 - kidpermissions is published on npm, and its README now installs it with `npm install kidpermissions`. The open source entry drops the GitHub install command for the npm one and adds an npm link beside GitHub and the format spec.
+
+## Follow-up, Dec. 18: tools in llms.txt
+- llms.txt now carries the same tools list as the page, as a "## Tools" section ahead of "## Profiles": each npm package linked to npm with its README description. The build regenerates it from the GitHub profile README on every deploy, so the page and llms.txt stay in step.
