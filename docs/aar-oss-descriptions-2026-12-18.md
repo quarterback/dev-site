@@ -44,3 +44,4 @@ Bring the open source section on the front page in line with the package descrip
 
 ## Follow-up, Dec. 19: Zeroback
 - The hero's Currently line now opens with founder of Zeroback, a free tool that hundreds of organizations use to activate their members. Unlinked; screenshots of the tool will follow once captured.
+- Zeroback now links to zeroback.app and opens in a new window.
