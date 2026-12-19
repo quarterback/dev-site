@@ -37,4 +37,9 @@ seg = seg.replace(/<article[\s\S]*?<\/article>/g, (a) => {
 });
 html = html.slice(0, start) + seg + html.slice(end);
 writeFileSync(PAGE, html);
+
+// The same tools list in llms.txt, as a "## Tools" section ahead of "## Profiles".
+const block = "## Tools\n\n" + [...desc].map(([k, d]) => `- [${k}](https://www.npmjs.com/package/${k}): ${d}\n`).join("") + "\n";
+let llms = readFileSync("llms.txt", "utf8").replace(/## Tools\n[\s\S]*?(?=## )/, "");
+writeFileSync("llms.txt", llms.replace("## Profiles", block + "## Profiles"));
 console.log(`sync-tools: ${n} descriptions`);
