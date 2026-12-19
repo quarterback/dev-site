@@ -35,3 +35,6 @@ Bring the open source section on the front page in line with the package descrip
 - scripts/sync-tools.mjs runs on every Vercel build (vercel.json buildCommand). It fetches the GitHub profile README and rewrites the description paragraph of each matching open source entry in index.html, matching on the entry's npm link or its title. Nine entries match.
 - The README is cached in data/profile-readme.md and used when the fetch fails; if the script cannot run, the deploy serves the committed page.
 - Same source as the Tools lists on ronbronson.design and ronbronson.com.
+
+## Follow-up: kidpermissions on npm
+- kidpermissions is published on npm, and its README now installs it with `npm install kidpermissions`. The open source entry drops the GitHub install command for the npm one and adds an npm link beside GitHub and the format spec.
