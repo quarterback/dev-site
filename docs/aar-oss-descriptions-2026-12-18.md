@@ -13,3 +13,15 @@ Bring the open source section on the front page in line with the package descrip
 
 ## Risks
 - Download counts load live from api.npmjs.org in the browser; the fallback numbers in the markup were not refreshed, since that host is unreachable from the build sandbox.
+
+## Follow-up: order and research pairings
+- The open source section moves up to sit right after fractional leadership. The front page now runs: introduction, fractional leadership, open source, selected software and research, writing and talks, research and practice. The introduction is unchanged.
+- The open source section opens with a list pairing each line of research with the software built from it:
+  - Judgment Routing: trafficlyte
+  - Agent accountability: closedtab
+  - Delegated authority: authorityy, kidpermissions, One Stop Business Portal SDK
+  - Agent experience: hei-web
+  - Plain language and editorial standards: prosekeep, red-pen-editor, plain-language-default, ux-writing
+  - Independent verification: Snaprates, varsityapex
+- Corrections to the proposed pairings: authorityy moves to delegated authority, since it records who granted an agent permission; hei-web pairs with agent experience in place of Consequence Design; plain-language-default joins the editorial tools; the editorial row is named for plain language and editorial standards in place of content strategy and information architecture, since none of the four tools does information architecture.
+- Styled as .pairs in assets/research.css; one column on phones.

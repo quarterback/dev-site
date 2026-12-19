@@ -142,7 +142,7 @@
 <body>
 <div class="w-wrap">
 
-  <!-- Front page: introduction, fractional leadership, selected work, writing and talks, open source, research. -->
+  <!-- Front page: introduction, fractional leadership, open source, selected work, writing and talks, research. -->
   <header class="top">
     <div class="top__in g">
       <a class="top__name" href="#top">Ron Bronson</a>
@@ -175,45 +175,9 @@
     </div>
   </section>
 
-  <section class="g sec" id="selected-work" aria-labelledby="h-selected-work">
-    <h2 id="h-selected-work">Selected software and research</h2>
-    <div class="research-index">
-      <article>
-        <h3><a href="https://github.com/quarterback/judgment-routing">Judgment Routing</a></h3>
-        <div><p>My proposed policy framework for deciding when an AI agent can act on its own, when an action needs verification or human approval, and when to consult a specialist. Each decision produces a receipt in the proposed model.</p><p class="research-fields">Agent security, delegated authority, auditability</p>
-          <p class="oss__links"><a href="#trafficlyte">trafficlyte</a></p></div>
-      </article>
-      <article id="osbp">
-        <h3><a href="https://github.com/quarterback/project-seven">One Stop Business Portal (OSBP)</a></h3>
-        <div><p>A simulated one stop business portal for a US state, built on the open source data exchange. The demo allows business owners, accountants, and AI agents to file seamlessly with state, county, and city agencies through one portal, while each agency keeps its own systems and records.</p><p class="research-fields">X-Road, delegated authority, interoperability</p>
-          <p class="oss__links"><a href="#transaction-sdk">One Stop Business Portal SDK</a></p></div>
-      </article>
-      <article>
-        <h3><a href="https://github.com/quarterback/AAR">AAR</a></h3>
-        <div><p>After-action records as a Claude skill.</p><p class="research-fields">Agent Skill, after-action records, agent accountability</p></div>
-      </article>
-      <article>
-        <h3><a href="https://snaprates.app/">Snaprates</a></h3>
-        <div><p>A working audit engine that independently checks synthetic SNAP benefit decisions, keeps verification separate from human decision-making and preserves source records. A <a href="https://github.com/quarterback/project-six/tree/main/contracts">versioned data contract</a> limits what information the checker receives. <a href="https://snaprates.app/">Public simulation</a>.</p><p class="research-fields">Python, data integrity, reproducible evaluation</p></div>
-      </article>
-      <article>
-        <h3><a href="https://vloora.com/writing/tallmere-311/">Tallmere 311</a></h3>
-        <div><p>A working model of a city&rsquo;s 311 service. AI drafts and routes service requests with explicit resident approval, expiring permissions and a record of disputed closures.</p><p class="research-fields">Open311, Model Context Protocol, authorization</p></div>
-      </article>
-      <article>
-        <h3><a href="projects/pbbg-content-schema.html">PBBG Content Schema</a></h3>
-        <div><p>Structured content for persistent browser-based games. JSON Schemas, writing policies and a linter keep the story, the rules and the interface text apart.</p><p class="research-fields">JSON Schema, CLI, MCP server, Agent Skill</p>
-          <p class="oss__links"><a href="https://github.com/quarterback/pbbg-content-schema">GitHub</a><a href="projects/pbbg-content-schema.html">Docs</a></p></div>
-      </article>
-      <article>
-        <h3><a href="https://github.com/quarterback/beachwave">Beachwave</a></h3>
-        <div><p>A deployable reference for live audio rooms on ATProto.</p><p class="research-fields">ATProto, live audio, OAuth</p></div>
-      </article>
-    </div>
-  </section>
-
   <section class="g sec" id="open-source" aria-labelledby="h-os">
     <h2 id="h-os">Open source and developer tools</h2>
+    <dl class="pairs" aria-label="Research and the software built from it"><div><dt><a href="https://github.com/quarterback/judgment-routing">Judgment Routing</a></dt><dd><a href="https://www.npmjs.com/package/trafficlyte">trafficlyte</a></dd></div><div><dt>Agent accountability</dt><dd><a href="https://www.npmjs.com/package/closedtab">closedtab</a></dd></div><div><dt>Delegated authority</dt><dd><a href="https://www.npmjs.com/package/authorityy">authorityy</a>, <a href="https://www.npmjs.com/package/kidpermissions">kidpermissions</a>, <a href="#transaction-sdk">One Stop Business Portal SDK</a></dd></div><div><dt>Agent experience</dt><dd><a href="#hei-web">hei-web</a></dd></div><div><dt>Plain language and editorial standards</dt><dd><a href="https://www.npmjs.com/package/prosekeep">prosekeep</a>, <a href="https://www.npmjs.com/package/red-pen-editor">red-pen-editor</a>, <a href="https://www.npmjs.com/package/plain-language-default">plain-language-default</a>, <a href="https://www.npmjs.com/package/ux-writing">ux-writing</a></dd></div><div><dt>Independent verification</dt><dd><a href="https://snaprates.app/">Snaprates</a>, <a href="https://pypi.org/project/varsityapex/">varsityapex</a></dd></div></dl>
     <div class="research-index oss">
       <article id="transaction-sdk">
         <h3><a href="https://github.com/quarterback/project-seven/blob/main/docs/transaction-sdk.md">One Stop Business Portal SDK</a></h3>
@@ -295,6 +259,43 @@
           <p class="research-fields">Version 0.2.1 &middot; Node.js 20 or later &middot; CLI, MCP server, Agent Skill</p>
           <p class="run"><span class="dl" data-npm="red-pen-editor" data-count="654">654 downloads</span></p>
           <p class="oss__links"><a href="https://github.com/quarterback/red-pen-editor">GitHub</a><a href="https://www.npmjs.com/package/red-pen-editor">npm</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="g sec" id="selected-work" aria-labelledby="h-selected-work">
+    <h2 id="h-selected-work">Selected software and research</h2>
+    <div class="research-index">
+      <article>
+        <h3><a href="https://github.com/quarterback/judgment-routing">Judgment Routing</a></h3>
+        <div><p>My proposed policy framework for deciding when an AI agent can act on its own, when an action needs verification or human approval, and when to consult a specialist. Each decision produces a receipt in the proposed model.</p><p class="research-fields">Agent security, delegated authority, auditability</p>
+          <p class="oss__links"><a href="#trafficlyte">trafficlyte</a></p></div>
+      </article>
+      <article id="osbp">
+        <h3><a href="https://github.com/quarterback/project-seven">One Stop Business Portal (OSBP)</a></h3>
+        <div><p>A simulated one stop business portal for a US state, built on the open source data exchange. The demo allows business owners, accountants, and AI agents to file seamlessly with state, county, and city agencies through one portal, while each agency keeps its own systems and records.</p><p class="research-fields">X-Road, delegated authority, interoperability</p>
+          <p class="oss__links"><a href="#transaction-sdk">One Stop Business Portal SDK</a></p></div>
+      </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/AAR">AAR</a></h3>
+        <div><p>After-action records as a Claude skill.</p><p class="research-fields">Agent Skill, after-action records, agent accountability</p></div>
+      </article>
+      <article>
+        <h3><a href="https://snaprates.app/">Snaprates</a></h3>
+        <div><p>A working audit engine that independently checks synthetic SNAP benefit decisions, keeps verification separate from human decision-making and preserves source records. A <a href="https://github.com/quarterback/project-six/tree/main/contracts">versioned data contract</a> limits what information the checker receives. <a href="https://snaprates.app/">Public simulation</a>.</p><p class="research-fields">Python, data integrity, reproducible evaluation</p></div>
+      </article>
+      <article>
+        <h3><a href="https://vloora.com/writing/tallmere-311/">Tallmere 311</a></h3>
+        <div><p>A working model of a city&rsquo;s 311 service. AI drafts and routes service requests with explicit resident approval, expiring permissions and a record of disputed closures.</p><p class="research-fields">Open311, Model Context Protocol, authorization</p></div>
+      </article>
+      <article>
+        <h3><a href="projects/pbbg-content-schema.html">PBBG Content Schema</a></h3>
+        <div><p>Structured content for persistent browser-based games. JSON Schemas, writing policies and a linter keep the story, the rules and the interface text apart.</p><p class="research-fields">JSON Schema, CLI, MCP server, Agent Skill</p>
+          <p class="oss__links"><a href="https://github.com/quarterback/pbbg-content-schema">GitHub</a><a href="projects/pbbg-content-schema.html">Docs</a></p></div>
+      </article>
+      <article>
+        <h3><a href="https://github.com/quarterback/beachwave">Beachwave</a></h3>
+        <div><p>A deployable reference for live audio rooms on ATProto.</p><p class="research-fields">ATProto, live audio, OAuth</p></div>
       </article>
     </div>
   </section>
