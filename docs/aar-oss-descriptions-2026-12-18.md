@@ -41,3 +41,6 @@ Bring the open source section on the front page in line with the package descrip
 
 ## Follow-up, Dec. 18: tools in llms.txt
 - llms.txt now carries the same tools list as the page, as a "## Tools" section ahead of "## Profiles": each npm package linked to npm with its README description. The build regenerates it from the GitHub profile README on every deploy, so the page and llms.txt stay in step.
+
+## Follow-up, Dec. 19: Zeroback
+- The hero's Currently line now opens with founder of Zeroback, a free tool that hundreds of organizations use to activate their members. Unlinked; screenshots of the tool will follow once captured.
