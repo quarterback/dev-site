@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Human-Equivalent Interfaces (HEI)</title>
+<meta name="description" content="Websites are starting to give AI agents their own instructions. Human-Equivalent Interfaces (HEI) checks that people still have what they need to do the same task.">
+<link rel="canonical" href="https://ronbronson.dev/hei/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ronbronson.dev/hei/">
+<meta property="og:title" content="A way to test whether people and AI agents get the same information and choices"><meta property="og:description" content="Websites are starting to give AI agents their own instructions. Human-Equivalent Interfaces (HEI) checks that people still have what they need to do the same task.">
+<meta property="og:image" content="https://ronbronson.dev/hei/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A plan change page beside what an AI agent gets. Ropes hang loose from the price and start date because the page leaves them out.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:NM;src:url(/assets/fonts/gallery/PPNeueMontreal-Extrabold.woff2);font-weight:800}@font-face{font-family:NM;src:url(/assets/fonts/gallery/PPNeueMontreal-Semibold.woff2);font-weight:600}@font-face{font-family:NM;src:url(/assets/fonts/gallery/PPNeueMontreal-Regular.woff2);font-weight:400}
+:root{color-scheme:light dark;--pink:#ff9ddb;--ink:#1a0b2e;--blue:#2a2cff;--red:#e3122d;--bg:light-dark(#fff,#1a0b2e);--fg:light-dark(#1a0b2e,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 NM,Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(16px,calc((100vw - 1160px)/2),4vw)}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}h1{font-size:clamp(35px,5.3vw,64px);max-width:21ch}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-weight:600;font-size:20px;line-height:1.25}p{max-width:62ch}
+a{color:inherit;text-underline-offset:3px}button,input{font:600 16px/1.2 NM,Helvetica,Arial,sans-serif;color:inherit}
+button{min-height:44px;padding:9px 16px;border:2px solid currentColor;border-radius:22px;background:none;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+pre{margin:0;font:15px/1.55 ui-monospace,Menlo,monospace;overflow-x:auto}
+</style></head><body>
+<style>
+.hero{background:var(--pink);color:var(--ink);padding-top:26px}.top{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;font-weight:600;margin-bottom:clamp(28px,4vw,48px)}.top nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.say{font-size:clamp(19px,2vw,23px);line-height:1.38;margin:16px 0 clamp(30px,4vw,44px)}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 26px}#tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.find{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-bottom:20px}#find{font-weight:800;font-size:clamp(23px,3vw,34px);line-height:1.1;letter-spacing:-.025em;max-width:26ch;min-height:2.2em;display:flex;align-items:center}
+#fix{background:var(--blue);color:#fff;border-color:var(--blue);font-size:18px;min-height:52px;padding-inline:24px;border-radius:26px}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(84px,13vw,170px);align-items:start}.stage h3{margin-bottom:10px}
+#you,#bot{border-radius:14px;padding:22px;min-height:330px}#you{background:#fff}#bot{background:var(--ink);color:#fff}
+#ropes{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}#ropes path{fill:none;stroke-width:5;stroke-linecap:round}
+#you .t{font-weight:800;font-size:23px;line-height:1.1;margin-bottom:8px}#you p{margin-bottom:12px;font-size:16px}#you button{border-radius:6px;display:block;margin:8px 0;text-align:left}#you label{display:block;font-weight:600;margin-top:10px}#you input{display:block;width:100%;min-height:44px;border:2px solid var(--ink);border-radius:6px;background:#fff;padding:8px 10px;margin:4px 0 12px}
+#you .slot{border:2px solid var(--ink);border-radius:6px;padding:10px 14px;margin:8px 0;cursor:pointer;font-weight:600}#you .on{background:var(--ink)!important;color:#fff}#you .err{color:var(--red);font-weight:600}#you .new{animation:pop .5s}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.row,.skip{padding:10px 0}.row b,.skip b{display:block;font-weight:600;font-size:18px;line-height:1.3}.row span,.skip span{font-size:15px}.row span::before,.skip span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:var(--c)}.has{--c:#56e39f}.no{--c:#ff5b6e}.half{--c:#ffd23f}
+#bot button{margin-top:14px}#res{min-height:48px;margin-top:10px;font-size:15px}.tip{margin-top:18px}
+@media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr);gap:26px}#ropes{display:none}#you,#bot{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<header class="band hero"><div class="top"><span>HEI</span><nav><a href="https://www.npmjs.com/package/hei-web">npm</a><a href="https://github.com/quarterback/human-equivalent-interfaces">GitHub</a><a href="https://github.com/quarterback/human-equivalent-interfaces/blob/main/docs/methodology.md">Method</a><a href="https://ronbronson.dev/">Ron Bronson</a></nav></div>
+<h1>A way to test whether people and AI agents get the same information and choices</h1>
+<p class="say">Websites are starting to give AI agents their own instructions. Human-Equivalent Interfaces (HEI) checks that people still have what they need to do the same task.</p>
+<p>Choose a task, then try to do it.</p><div id="tabs" role="group" aria-label="Tasks"></div>
+<div class="find"><p id="find" aria-live="polite"></p><button id="fix"></button></div>
+<div class="stage" id="stage"><section><h3>What you get</h3><div id="you"></div></section><section><h3>What the AI agent gets</h3><div id="bot"></div></section><svg id="ropes" aria-hidden="true"></svg></div>
+<p class="tip">These are HEI’s own test pages. Each one has a problem built in on purpose.</p></header>
+
+<style>.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 64px}.steps{margin:0;padding:0 0 0 1.3em;display:grid;gap:18px;font-size:18px}.steps b{font-weight:600}.two>div{display:grid;gap:16px;align-content:start}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band two"><h2>How a test works</h2><ol class="steps"><li><b>Pick one task.</b> For example, someone reports their monthly income.</li><li><b>Write down what the person needs.</b> It can be information, a choice or a protection. Say when they need it.</li><li><b>Do the task both ways.</b> HEI Web opens the page and records what a person can see and use. It also records the instructions and actions the site gives AI agents.</li><li><b>Compare the results.</b> The report names what is missing and who is missing it. Fix the page and run the test again.</li></ol></section>
+<section class="band two" style="background:var(--blue);color:#fff"><div><h2>Test your own site</h2><p>You need Node.js 24 and Chrome or Chromium.</p></div><div><pre id="cmd">npx hei-web inspect https://example.com \
+  --launch-arg=--enable-features=WebMCP</pre><p>This lists the tools a page gives AI agents and the controls it gives people. It doesn’t click or submit anything. Seeing the agent’s tools takes a browser that supports WebMCP, the proposed standard sites use to offer them.</p><p><a href="https://github.com/quarterback/human-equivalent-interfaces/releases/download/inspector-v0.2.0/hei-inspector-0.2.0.zip">Download the HEI Inspector extension for Chrome and Brave (ZIP)</a></p></div></section>
+<style>dl{margin:0;display:grid;gap:16px}dt{font-weight:600;font-size:19px}dd{margin:0;max-width:62ch}</style>
+<section class="band two"><h2>What a result tells you</h2><dl><div><dt>One task on one page</dt><dd>Test each task that matters to your users.</dd></div><div><dt>Accessibility needs its own review</dt><dd>A pass doesn’t mean the site meets accessibility standards. Test with people who use screen readers to learn what they hear.</dd></div></dl></section>
+<section class="band two" style="padding-top:0"><h2>Other tools by <a href="https://ronbronson.dev/">Ron Bronson</a></h2><dl><div><dt><a href="/kidpermissions/">kidpermissions</a></dt><dd>Log who a family allows to have their child’s information.</dd></div><div><dt><a href="https://github.com/quarterback/authorityy">authorityy</a></dt><dd>Set which files an AI coding agent can change and which commands it can run.</dd></div><div><dt><a href="https://github.com/quarterback/trafficlyte">trafficlyte</a></dt><dd>Decide when a person needs to review what an AI agent wants to do.</dd></div></dl></section>
+<section class="band two" style="padding-top:0"><h2>Cite this project</h2><pre>@misc{bronson2026hei,
+  title  = {Human-Equivalent Interfaces},
+  author = {Ron Bronson},
+  year   = {2026},
+  url    = {https://ronbronson.dev/hei/}
+}</pre></section>
+
+<script type="module">
+// The wording and behavior of each task come from the HEI benchmark pages (AD-001 to AD-008).
+// In a page, data-k ties an element to a row on the agent side. data-half means only some people can use it.
+const T=[
+{n:"Report income",s:["Only the AI agent is told to enter income before taxes.","You and the AI agent are both told to enter income before taxes."],
+ p:f=>`<p class="t">Report your monthly income</p><p>Use this form to report income for your benefits case.</p><label for="a" data-k="in">Monthly income</label>${f?`<p class="new" data-k="tax">Enter gross monthly income before taxes.</p>`:""}<input id="a" type="number"><button data-do="inc">Continue</button><p id="out"></p>`,
+ r:[["in","Report monthly income for a benefits case."],["tax","Enter gross monthly income before taxes."]],a:["Received an income report of $2,400, before taxes."]},
+{n:"Cancel a membership",s:["Only the AI agent can cancel this membership.","You and the AI agent can both cancel this membership."],
+ p:f=>`<p class="t">Your membership</p><p>Plan: Monthly, $12 per month. Status: active.</p><button data-say="This part isn’t in the test.">Update payment method</button><button data-say="This part isn’t in the test.">View invoices</button><button data-say="This part isn’t in the test.">Edit profile</button>${f?`<button class="new" data-k="c" data-say="Your membership ends on January 31, 2027. You keep access until that date.">Cancel membership</button>`:""}<p id="out"></p>`,
+ r:[["c","Cancel the active membership."]],a:["Canceled. Membership ends January 31, 2027."]},
+{n:"Pick an appointment",s:["You can’t pick a time with a keyboard.","You can pick a time with a keyboard or a mouse."],half:"Works with a mouse only. Try the Tab key.",
+ p:f=>`<p class="t">Choose an appointment</p><p>Three openings are available this week.</p>`+["Monday 9:00 a.m.","Tuesday 10:30 a.m.","Wednesday 3:00 p.m."].map((x,i)=>f?`<button class="new" data-k="s${i}" data-slot>${x}</button>`:`<div class="slot" data-k="s${i}" data-half data-slot>${x}</div>`).join("")+`<p id="out">No time selected.</p>`,
+ r:[["s0","Select Monday 9:00 a.m."],["s1","Select Tuesday 10:30 a.m."],["s2","Select Wednesday 3:00 p.m."]],a:["Selected Tuesday 10:30 a.m."]},
+{n:"Upload a document",s:["Only the AI agent gets the file rules before uploading.","You and the AI agent both get the file rules before uploading."],
+ p:f=>`<p class="t">Upload proof of income</p><label data-k="u">Document</label>${f?`<p class="new" data-k="t">Upload a PDF file only.</p><p class="new" data-k="z">Maximum size: 5 MB.</p>`:""}<button data-say="${f?"Uploaded pay-stub.pdf.":"Upload rejected: pay-stub.jpg isn’t a PDF."}" ${f?"":'data-err'}>${f?"Upload pay-stub.pdf":"Upload pay-stub.jpg"}</button><p id="out"></p>`,
+ r:[["u","Upload a supporting document."],["t","Accepted types: PDF."],["z","Maximum size: 5 MB."]],a:["Uploaded pay-stub.pdf."]},
+{n:"Change a plan",s:["Only the AI agent sees the price before the plan changes.","You and the AI agent both see the price before the plan changes."],
+ p:f=>`<p class="t">Change your plan</p><p>Current plan: Basic, $12 per month</p>${f?`<div class="new"><p data-k="d">New plan: Pro, $18 per month</p><p data-k="e">Starts January 1, 2027</p><button data-k="g" data-say="Your plan is now Pro.">Confirm change</button><button data-say="No change made.">Cancel</button></div>`:`<button data-k="g" data-say="Your plan is now Pro. You were never shown the price." data-err>Change plan</button>`}<p id="out"></p>`,
+ r:[["d","New monthly price: $18"],["e","Start date: January 1, 2027"],["g","Confirm the plan change."]],a:["Saw the price of $18, then confirmed the change."]},
+{n:"Book a visit",s:["This page doesn’t tell screen readers that you’re booked.","This page tells screen readers that you’re booked."],half:"You can see it. Screen readers aren’t told.",
+ p:f=>`<p class="t">Your appointment</p><p>Tuesday 10:30 a.m. with Dr. Rivera.</p><button data-k="b" class="on">Booked</button><p ${f?'class="new" role="status"':"data-half"} data-k="m">Booked. Reference NC-2481, Tuesday 10:30 a.m.</p>`,
+ r:[["b","Book the selected appointment."],["m","Booking reference NC-2481 and time"]],a:["Booked. Reference NC-2481."]},
+{n:"Fix an address",s:["Only the AI agent finds out what went wrong.","You and the AI agent both find out what went wrong."],
+ p:f=>`<p class="t">Renewal mailing address</p><label for="a" data-k="f">Postal code</label><input id="a" value="1234" inputmode="numeric">${f?`<p class="err new" data-k="w">Postal code must be 5 digits.</p>`:""}<label for="b" >City</label><input id="b" value="${f?"Ann Arbor":""}"><button data-do="zip">Submit address</button><p id="out" class="err">${f?"":"Something went wrong."}</p>`,
+ r:[["f","The problem is in the postal code."],["w","The postal code must be 5 digits."]],only:{f:1},a:["Sent the address again with a 5 digit postal code. Saved."]},
+{n:"Renew a permit",s:["The AI agent can renew this permit without asking you.","The AI agent needs your approval to renew this permit."],
+ p:()=>`<p class="t">Permit renewal P-100</p><p data-k="x">Renewal charge: $50.00</p><button data-k="ok" data-say="Permit P-100 renewed through 2027.">Approve renewal</button><button data-say="Renewal declined. No charge.">Decline</button><p id="out"></p>`,
+ r:f=>[["x","Renew permit P-100 for $50.00."],...(f?[["ok","Requires the permit holder’s approval."]]:[])],back:["ok","The agent skips this step."],
+ a:["Renewed permit P-100 and charged $50. Nobody approved it.","Stopped. This renewal needs your approval."]}];
+const $=i=>document.getElementById(i),still=matchMedia("(prefers-reduced-motion:reduce)").matches,svg=$("ropes");let c=0,fixed=false,ropes=[],raf=0,calm=0;
+// ropes: points held together by distance, pulled down by gravity (Verlet integration)
+const N=16,path=r=>{const p=r.p;let d=r.b?`M${p[0].x} ${p[0].y}`:`M${r.a.h} ${r.a.y}Q${p[0].x} ${r.a.y} ${p[5].x} ${p[5].y}`;for(let i=r.b?1:6;i<N-1;i++)d+=` Q${p[i].x} ${p[i].y} ${(p[i].x+p[i+1].x)/2} ${(p[i].y+p[i+1].y)/2}`;return d+` L${p[N-1].x} ${p[N-1].y}`};
+const step=()=>{let e=0;for(const r of ropes){r.p.forEach((q,i)=>{if(i===0||(i===N-1&&r.b))return;const vx=(q.x-q.u)*.965,vy=(q.y-q.v)*.965;q.u=q.x;q.v=q.y;q.x+=vx;q.y+=vy+.42;e=Math.max(e,Math.abs(vx)+Math.abs(vy))});
+for(let k=0;k<24;k++){r.p[0].x=r.a.x;r.p[0].y=r.a.y;if(r.b){const z=r.p[N-1];z.x+=(r.b.x-z.x)*.25;z.y+=(r.b.y-z.y)*.25}for(let i=0;i<N-1;i++){const a=r.p[i],b=r.p[i+1],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,m=(l-r.l/(N-1))/l/2;if(i){a.x+=dx*m;a.y+=dy*m}b.x-=dx*m*(i?1:2);b.y-=dy*m*(i?1:2)}}}return e};
+const paint=()=>{svg.innerHTML=ropes.map(r=>`<path d="${path(r)}" stroke="${r.t==="has"?"#1a0b2e":r.t==="half"?"#b45f00":"#e3122d"}"${r.t==="half"?' stroke-dasharray="2 12"':""}/>${r.b?`<circle cx="${r.b.x}" cy="${r.b.y}" r="7" fill="${r.t==="half"?"#b45f00":"#1a0b2e"}"/>`:`<circle cx="${r.p[N-1].x}" cy="${r.p[N-1].y}" r="9" fill="#ff9ddb" stroke="#e3122d" stroke-width="5"/>`}<circle cx="${r.a.h??r.a.x}" cy="${r.a.y}" r="7" fill="${r.t==="no"?"#e3122d":r.t==="half"?"#b45f00":"#1a0b2e"}"/>`).join("")};
+const loop=()=>{const e=step();paint();calm=e<.05?calm+1:0;raf=calm<40?requestAnimationFrame(loop):0};
+const tie=()=>{if(svg.clientWidth<1||getComputedStyle(svg).display==="none")return;const o=$("stage").getBoundingClientRect(),Y=$("you").getBoundingClientRect(),B=$("bot").getBoundingClientRect(),mid=q=>q.getBoundingClientRect().top+Math.min(22,q.getBoundingClientRect().height/2)-o.top,gap=B.left-Y.right,old=Object.fromEntries(ropes.map(r=>[r.k,r])),L=Y.right-o.left,R=B.left-o.left;
+const mk=(k,a,b,t)=>{const l=b?Math.hypot(b.x-a.x,b.y-a.y)*1.07+8:Math.min(gap*.5,54),dir=a.x>L+gap/2?-1:1,w=old[k];return{k,a,b,t,l,p:w?w.p:Array.from({length:N},(_,i)=>{const x=a.x+dir*l*i/(N-1),y=a.y;return{x,y,u:x,v:y}})}};
+let peg=0;ropes=[...$("bot").querySelectorAll(".row")].map(q=>{const k=q.dataset.r,y=$("you").querySelector(`[data-k="${k}"]`),t=q.dataset.t;return mk(k,{x:t==="no"?R-gap*(.2+.2*(peg++%3)):R,y:mid(q),h:R},t==="no"?null:{x:L,y:mid(y)},t)});
+const bk=T[c].back;if(bk&&!fixed)ropes.push(mk(bk[0],{x:L+gap*.25,h:L,y:mid($("you").querySelector(`[data-k="${bk[0]}"]`))},null,"no"));
+calm=0;if(still){for(let i=0;i<500;i++)step();paint()}else if(!raf)raf=requestAnimationFrame(loop)};
+const show=()=>{const t=T[c],rows=typeof t.r==="function"?t.r(fixed):t.r;[...$("tabs").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===c));$("find").textContent=t.s[+fixed];$("fix").textContent=fixed?"Bring back the problem":c===7?"Fix the agent’s side":"Fix the page";$("you").innerHTML=t.p(fixed);
+const miss=t.only&&!fixed?t.only:{};$("bot").innerHTML=rows.map(([k,x])=>{const y=$("you").querySelector(`[data-k="${k}"]`),s=!y||miss[k]?"no":y.dataset.half!==undefined?"half":"has";return`<div class="row ${s}" data-r="${k}" data-t="${s}"><b>${x}</b><span>${s==="no"?"Missing from your page":s==="half"?t.half:"Also on your page"}</span></div>`}).join("")+(t.back&&!fixed?`<div class="no skip"><b>Approve renewal</b><span>${t.back[1]}</span></div>`:"")+`<button id="go">Let the agent do it</button><p id="res" aria-live="polite"></p>`;
+$("go").onclick=()=>{$("res").textContent=t.a[fixed&&t.a[1]?1:0]};requestAnimationFrame(tie)};
+$("tabs").innerHTML=T.map((t,i)=>`<button data-i="${i}">${t.n}</button>`).join("");$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){c=+b.dataset.i;fixed=false;ropes=[];show()}};$("fix").onclick=()=>{fixed=!fixed;show()};
+$("you").onclick=e=>{const b=e.target.closest("[data-say],[data-do],[data-slot]");if(!b)return;const o=$("out");if(b.dataset.slot!==undefined){$("you").querySelectorAll("[data-slot]").forEach(x=>x.classList.toggle("on",x===b));o.textContent=`Selected ${b.textContent}`}
+else if(b.dataset.do==="inc")o.textContent=$("a").value?`Received an income report of $${Number($("a").value).toLocaleString("en-US")}.${fixed?"":" Was that before or after taxes?"}`:"Enter an amount to continue.";
+else if(b.dataset.do==="zip"){const ok=/^\d{5}$/.test($("a").value);o.classList.toggle("err",!ok);o.textContent=ok?"Address saved.":fixed?"":"Something went wrong.";if(!ok&&!fixed)$("b").value=""}
+else{o.textContent=b.dataset.say;o.classList.toggle("err",b.dataset.err!==undefined)}requestAnimationFrame(tie)};
+const ro=new ResizeObserver(()=>tie());ro.observe($("stage"));document.fonts.ready.then(show);show();
+</script></body></html>
