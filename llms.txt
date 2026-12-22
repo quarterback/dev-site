@@ -24,6 +24,7 @@ This is ronbronson.dev.
 - [Cap Buffet](https://ronbronson.dev/projects/draft-lab.html)
 - [What Finnish Baseball Taught Me About Game Design](https://ronbronson.dev/projects/finnish-baseball-game-design.html)
 - [Glowrm](https://ronbronson.dev/projects/glowrm.html)
+- [kidpermissions](https://ronbronson.dev/kidpermissions/)
 - [Leafroll](https://ronbronson.dev/projects/leafroll.html)
 - [Mallo](https://ronbronson.dev/projects/mallo.html)
 - [Nolla](https://ronbronson.dev/projects/nolla.html)

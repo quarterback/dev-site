@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>kidpermissions: log data sharing permissions</title>
+<meta name="description" content="A free JS library that provides schools, camps, nonprofits and other groups dealing with kids’ data a central record on data sharing approvals across families.">
+<link rel="canonical" href="https://ronbronson.dev/kidpermissions/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ronbronson.dev/kidpermissions/">
+<meta property="og:title" content="A tool to help community organizations log data sharing permissions"><meta property="og:description" content="A free JS library that provides schools, camps, nonprofits and other groups dealing with kids’ data a central record on data sharing approvals across families.">
+<meta property="og:image" content="https://ronbronson.dev/kidpermissions/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Headline: A tool to help community organizations log data sharing permissions, above a timeline of who has a child’s information.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Switzer;src:url(/assets/fonts/switzer/switzer-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Switzer;src:url(/assets/fonts/switzer/switzer-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:RX100;src:url(/assets/fonts/rx100-regular.woff2)}
+:root{color-scheme:light dark;--sun:#ffd60a;--ink:#1b0f3b;--bg:light-dark(#fff,#150b2e);--fg:light-dark(#1b0f3b,#fff);--yes:#12c971;--no:#ff4f70;--maybe:#55c8ff;--field:light-dark(#f1edff,#2a1b52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Switzer,Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,6vw,80px) max(16px,calc((100vw - 1120px)/2),4vw)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,6.4vw,74px);line-height:1.02;letter-spacing:-.04em;max-width:19ch;text-wrap:balance}h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.03em}h3{font-size:25px;line-height:1.15;letter-spacing:-.02em}
+p{max-width:64ch}a{color:inherit;text-underline-offset:3px}
+button,select{font:700 16px/1.2 Switzer,Helvetica,Arial,sans-serif;min-height:46px;border-radius:8px;border:2px solid currentColor;padding:10px 16px;color:inherit;background:transparent;cursor:pointer;max-width:100%}
+select{background:var(--bg);color:var(--fg);width:100%}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #6a35ff;outline-offset:2px}
+.yes{--a:var(--yes)}.no{--a:var(--no)}.not_confirmed{--a:var(--maybe)}
+.ans{background:var(--a);color:#1b0f3b;padding:20px;border-radius:8px}.ans b{display:block;font-size:38px;line-height:1.05;letter-spacing:-.03em;margin-bottom:6px}
+code,pre{font-family:RX100,Menlo,monospace;font-size:15px}pre{overflow-x:auto;margin:0;line-height:1.55}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<style>
+.hero{background:var(--sun);color:var(--ink);padding-top:28px}.hero .top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;justify-content:space-between;margin-bottom:clamp(28px,4vw,44px)}.name{font-size:22px;letter-spacing:-.02em}
+.hero .top nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:700}.hero h1{font-size:clamp(36px,5.4vw,62px);max-width:25ch}.hero .say{font-size:clamp(19px,2vw,23px);line-height:1.35;margin:14px 0 clamp(28px,4vw,44px);max-width:62ch}
+#now{font-size:clamp(21px,2.5vw,29px);line-height:1.22;letter-spacing:-.015em;font-weight:700;max-width:54ch;min-height:2.5em;margin-bottom:18px}
+#year{display:block;width:100%;touch-action:pan-y;font-family:Switzer,Helvetica,Arial,sans-serif}#year text{fill:var(--ink)}#year .grab{cursor:ew-resize;outline-offset:4px}.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;margin-top:10px}.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-2px;background:var(--k)}.key .x::before{content:"×";background:none;font:700 22px/14px Switzer,Arial;vertical-align:-3px}
+</style>
+<header class="band hero"><div class="top"><b class="name">kidpermissions</b><nav><a href="https://www.npmjs.com/package/kidpermissions">npm</a><a href="https://github.com/quarterback/kidpermissions">GitHub</a><a href="https://github.com/quarterback/kidpermissions/blob/main/SPEC.md">Record format</a><a href="/">Ron Bronson</a></nav></div>
+<h1>A tool to help community organizations log data sharing permissions</h1>
+<p class="say">A free JS library that provides schools, camps, nonprofits and other groups dealing with kids’ data a central record on data sharing approvals across families.</p>
+<p id="now" aria-live="polite"></p><svg id="year" role="group" aria-label="Which organizations had Mia’s information during 2026"></svg>
+<p style="margin-top:6px">Drag the line to pick a date. Mia and these organizations are fictional.</p><p class="key"><span style="--k:var(--yes)">Has permission</span><span style="--k:var(--no)">Lost permission, hasn’t confirmed deleting its copy</span><span class="x">Asked and was told no</span></p></header>
+
+<style>
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 64px;align-items:start}.how>div{display:grid;gap:18px}
+#rules{list-style:none;margin:0;padding:0;font-size:19px}#raw{white-space:pre-wrap}#rules b{margin-left:auto;padding-left:16px}#rules li{display:flex;gap:14px;align-items:center;padding:7px 0}#rules i{flex:none;width:26px;height:26px;border-radius:5px;background:var(--a)}#rules .skip{opacity:.42}#rules .skip i{background:var(--fg)}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how"><div><h2>How the library checks a request</h2><p>When an organization asks for a child’s information, the library compares the request with what the family allowed. The answer is yes only when it passes every check.</p>
+<label for="req">Choose a request</label><select id="req"></select><div id="reqans" aria-live="polite"></div><p>Your code gets this back:</p><pre id="raw"></pre></div><ol id="rules"></ol></section>
+<section class="band how" style="padding-top:0"><div><h2>How to tell if someone changed the record</h2><p>The library can check the whole record for you. It tells you which entry someone edited or removed.</p><label for="tam">Choose a change</label><select id="tam"><option value="none">Change nothing</option><option value="purpose">Change what the photo can be used for</option><option value="delete">Delete the family’s permission</option><option value="forge" selected>Change a “no” to a “yes”</option></select></div><div id="to" aria-live="polite"></div></section>
+
+<style>
+.ex{background:var(--field)}.ex>h2{margin-bottom:8px}.ex article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 64px;padding-top:clamp(36px,5vw,64px);align-items:start}.ex article>div{display:grid;gap:16px}.acts{display:flex;flex-wrap:wrap;gap:10px}
+.lines{list-style:none;padding:0;margin:0}.lines li{padding:6px 0 6px 26px;position:relative}.lines li::before{content:"";position:absolute;left:0;top:12px;width:13px;height:13px;border-radius:3px;background:var(--c,var(--fg))}
+.acts label{display:flex;gap:10px;align-items:center;min-height:46px;margin-right:14px;font-weight:700}input[type=checkbox]{width:24px;height:24px;accent-color:#6a35ff}
+@media(max-width:760px){.ex article{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ex"><h2>When you might need this</h2><p>Use the library when people can change their minds about who has their information.</p>
+<article><div><h3>A parent takes back permission for a photo</h3><p>In 2026, California passed a law about children’s photos. Youth programs must get a parent’s written permission before they use a child’s photo in marketing. Parents can take back that permission. You can leave up anything you published before then, so you need to know when you used each photo.</p><p><a href="https://calmatters.digitaldemocracy.org/bills/b-29721">California’s law on children’s photos in youth programs</a></p><label for="use">When did you use the photo?</label><select id="use"><option value="2026-05-04">May 4, in a brochure</option><option value="2026-07-20" selected>July 20, on your website</option></select></div><div id="uo" aria-live="polite"></div></article>
+<article><div><h3>You need to show who checked an ID</h3><p>In 2021, a grandmother told a Florida TV station that day care staff never asked for her ID at pickup. A staff member first told the county inspector that she had asked.</p><p><a href="https://www.tampabay28.com/money/consumer/taking-action-for-you/tampa-bay-daycare-cited-for-serious-violations-after-report-stating-staffer-released-2-children-to-a-stranger">Tampa Bay 28 report on the day care</a></p><p>In this example, Mia’s parent has said that Rosa can pick her up.</p><div class="acts"><button id="proof">Record an ID check</button><button id="proof0">Start over</button></div></div><div id="po" aria-live="polite"></div></article>
+<article><div><h3>Other organizations still have copies</h3><p>In San Diego, people can tell a homeless services database to stop sharing their information. The form says this doesn’t affect information that other organizations already have.</p><p><a href="https://www.rtfhsd.org/wp-content/uploads/2024/09/HMIS_PP_Appendices_revocation_7.6.2022.pdf">San Diego form to stop sharing information</a></p><p>The Federal Trade Commission (FTC) says a school software company, Illuminate Education, kept student data that it had agreed to delete.</p><p><a href="https://www.ftc.gov/system/files/ftc_gov/pdf/2223105illuminatecomplaint.pdf">FTC complaint against Illuminate Education</a></p><p>When someone takes back permission, the library lists each organization that hasn’t confirmed deleting its copy. Select an organization to confirm.</p><div class="acts" id="ag"></div></div><div id="co" aria-live="polite"></div></article></section>
+
+
+<style>
+.start{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px 64px;align-items:start}.start>div{display:grid;gap:18px}.start .cmd{font-size:20px;color:var(--sun)}.start button{justify-self:start}
+@media(max-width:760px){.start{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band start"><div><h2>Install the library</h2><p>You can use it in a web browser or with Node.js 20 or later. It doesn’t need any other packages.</p><pre class="cmd">npm install kidpermissions</pre><button id="copy">Copy example code</button></div>
+<pre id="code">import { Ledger } from "kidpermissions";
+
+const ledger = new Ledger();
+
+ledger.append({
+  type: "consent",
+  id: "album-1",
+  subject: "child-1",
+  recipients: ["photo-service"],
+  data: ["photo"],
+  purpose: "private album",
+  wording: "The camp may send my child’s photo…",
+  requires: ["family"],
+  by: "camp-registration",
+});
+ledger.append({
+  type: "approve", consent: "album-1",
+  party: "family", by: "parent-1",
+});
+
+ledger.check({
+  from: "photo-service",
+  subject: "child-1",
+  data: ["photo"],
+  purpose: "advertising",
+}).answer; // no</pre></section>
+
+<style>
+.more{display:grid;gap:clamp(40px,6vw,72px)}.more section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px 64px}.more h2{font-size:32px}
+dl{margin:0;display:grid;gap:18px}dt{font-weight:700;font-size:19px}dd{margin:0;max-width:62ch}
+@media(max-width:760px){.more section{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band more">
+<section><h2>Read more</h2><dl><div><dt><a href="https://github.com/quarterback/kidpermissions/blob/main/SPEC.md">Record format</a></dt><dd>See what each entry in the record contains.</dd></div><div><dt><a href="https://github.com/quarterback/kidpermissions/blob/main/test/ledger.test.js">Tests</a></dt><dd>See the 11 tests that check the library’s answers.</dd></div></dl></section>
+<section><h2>What you need to do</h2><dl><div><dt>Follow the answers</dt><dd>Set up your software to share information only when the library says yes.</dd></div><div><dt>Check who gives permission</dt><dd>The library saves the name you enter. It can’t tell whether that person is the child’s parent.</dd></div><div><dt>Follow up on deleted copies</dt><dd>The library saves what each organization tells you. Ask for proof if you need it.</dd></div></dl></section>
+<section><h2>Other tools by <a href="/">Ron Bronson</a></h2><dl><div><dt><a href="https://github.com/quarterback/authorityy">authorityy</a></dt><dd>Set which files an AI coding agent can change and which commands it can run.</dd></div><div><dt><a href="https://github.com/quarterback/trafficlyte">trafficlyte</a></dt><dd>Decide when a person needs to review what an AI agent wants to do.</dd></div><div><dt><a href="https://github.com/quarterback/closedtab">closedtab</a></dt><dd>Compare what an AI coding agent says it did with what it changed.</dd></div></dl></section>
+<section><h2>Cite this library</h2><pre>@misc{bronson2026kidpermissions,
+  title  = {kidpermissions},
+  author = {Ron Bronson},
+  year   = {2026},
+  url    = {https://github.com/quarterback/kidpermissions}
+}</pre></section></main>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script type="module">
+import {Ledger,link} from "https://cdn.jsdelivr.net/npm/kidpermissions@0.1.0/dist/index.js";
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const names={mia:"Mia",photo:"Photo company",ads:"Ad agency",club:"Soccer club",district:"School district",donor:"Donor database",camp:"Camp",parent:"Dana",neighbor:"Lee",aunt:"Rosa",staff:"Camp staff",tutor:"Tutoring company",after:"After-school program",granny:"Rosa",shelter:"Shelter",clinic:"Clinic",school:"School",family:"the family",program:"the program"};
+const word={yes:"Yes",no:"No",not_confirmed:"Not confirmed"};
+const make=()=>{let n=0;return new Ledger([],{names,clock:()=>new Date(Date.UTC(2026,5,1,9,n++))})};
+const ans=(d,why)=>`<div class="ans ${d.answer}"><b>${word[d.answer]}</b>${esc(why)}</div>`; // the answer comes from the library, the explanation is written for this page
+const lines=a=>`<ul class="lines">${a.map(([t,c])=>`<li style="--c:var(--${c||"fg"})">${esc(t)}</li>`).join("")}</ul>`;
+const consent=(l,o={})=>l.append({type:"consent",id:"album-1",subject:"mia",recipients:["photo"],data:["photo"],purpose:"private album",wording:"The camp may send my child’s photo to the photo service only for the private camp album.",requires:["family"],by:"camp",...o});
+const album=()=>{const l=make();consent(l);l.append({type:"approve",consent:"album-1",party:"family",by:"parent"});return l};
+const Q=(from="photo",data=["photo"],purpose="private album")=>({from,subject:"mia",data,purpose});
+{ // one child's year, replayed through the library
+const at=d=>new Date(d+"T12:00:00Z"),fmt=d3.utcFormat("%B %-d"),L=make(),c=(id,to,data,purpose,from,expires)=>[from,l=>{l.append({type:"consent",id,subject:"mia",recipients:[to],data,purpose,wording:purpose,requires:["family"],by:"parent",at:at(from).toISOString(),...(expires?{expires}:{})});l.append({type:"approve",consent:id,party:"family",by:"parent",at:at(from).toISOString()});l.decide({from:to,subject:"mia",data,purpose},"staff",at(from).toISOString())}];
+const ask=(d,from,data,purpose)=>[d,l=>l.decide({from,subject:"mia",data,purpose},"staff",at(d).toISOString())],out=(d,id)=>[d,l=>l.append({type:"withdraw",consent:id,party:"family",by:"parent",at:at(d).toISOString()})],gone=(d,id,r)=>[d,l=>l.append({type:"confirm",consent:id,recipient:r,by:r,at:at(d).toISOString()})];
+[c("tutor-1","tutor",["grades"],"tutoring","2026-01-15"),c("club-1","club",["name","birthday"],"registration","2026-02-03"),c("camp-1","camp",["allergies","emergency contact"],"summer camp","2026-03-02"),out("2026-08-28","camp-1"),out("2026-05-08","tutor-1"),c("photo-1","photo",["photo"],"private album","2026-06-10"),ask("2026-07-08","ads",["photo"],"advertising"),c("after-1","after",["name","emergency contact"],"enrollment","2026-09-01"),out("2026-09-14","photo-1"),gone("2026-10-20","photo-1","photo"),ask("2026-11-12","donor",["name"],"fundraising")].sort((a,b)=>a[0]<b[0]?-1:1).forEach(e=>e[1](L));
+const upto=t=>new Ledger(L.entries.filter(e=>new Date(e.at)<=t),{names}),consents=L.entries.filter(e=>e.type==="consent");
+// what each organization holds at a moment: "yes" (allowed), "no" (kept after permission ended) or nothing
+const state=(e,t)=>{const l=upto(t);if(!l.consent(e.id))return"";const r=l.receipt(e.id,t);return r.notices[0].status!=="received"?"":r.status==="active"?"yes":"no"};
+const t0=at("2026-01-01"),t1=at("2026-12-31"),days=d3.utcDay.range(t0,d3.utcDay.offset(t1,1)).map(d=>new Date(+d+432e5));
+const rows=consents.map(e=>{const seg=[];for(const d of days){const k=state(e,d),q=seg.at(-1);if(q&&q.k===k)q.b=d;else seg.push({k,a:d,b:d})}return{who:e.recipients[0],what:e.data.join(", "),seg:seg.filter(x=>x.k)}});
+for(const e of L.entries)if(e.type==="decision"&&e.answer==="no")rows.push({who:e.request.from,what:`asked for ${e.request.data[0]}`,seg:[],x:new Date(e.at)});
+const num=n=>["No","One","Two","Three","Four","Five","Six"][n];let T=at("2026-10-03");
+const svg=d3.select("#year");
+const say=()=>{const k=consents.map(e=>state(e,T)),n=k.filter(Boolean).length,b=k.filter(x=>x==="no").length;$("now").textContent=`On ${fmt(T)}, ${num(n).toLowerCase()} ${n===1?"organization has":"organizations have"} Mia’s information.${b?` ${num(b)} of them no longer ${b===1?"has":"have"} permission.`:""}`};
+const draw=()=>{const W=svg.node().clientWidth,small=W<640,left=small?0:190,rh=small?50:42,top=30,H=top+rows.length*rh+26,x=d3.scaleUtc([t0,t1],[left,W-8]);svg.attr("viewBox",`0 0 ${W} ${H}`).attr("height",H).selectAll("*").remove();
+svg.append("g").selectAll("text").data(d3.utcMonth.range(at("2025-12-31"),t1).filter((_,i)=>!small||i%2===0)).join("text").attr("x",d=>x(d)).attr("y",14).attr("font-size",14).text(d3.utcFormat("%b"));
+const g=svg.append("g").selectAll("g").data(rows).join("g").attr("transform",(_,i)=>`translate(0,${top+i*rh})`),by=small?20:4,bh=small?24:32;
+g.append("text").attr("y",small?14:26).attr("font-size",small?14:16).attr("font-weight",700).text(d=>names[d.who]);
+g.selectAll("rect").data(d=>d.seg.map(q=>({...q,what:d.what}))).join("rect").attr("x",d=>x(d.a)).attr("y",by).attr("width",d=>Math.max(3,x(d.b)-x(d.a))).attr("height",bh).attr("rx",3).attr("fill",d=>d.k==="yes"?"var(--yes)":"var(--no)");
+g.each(function(d){const s=d.seg[0],e=d3.select(this);if(s){const w=x(d.seg.at(-1).b)-x(s.a);const t=e.append("text").attr("x",x(s.a)+9).attr("y",by+bh/2+5).attr("font-size",14).text(d.what);if(t.node().getComputedTextLength()>w-14)t.remove()}else{e.append("text").attr("x",x(d.x)).attr("y",by+bh/2+10).attr("text-anchor","middle").attr("font-size",30).attr("font-weight",700).text("×");e.append("text").attr("x",x(d.x)-14).attr("y",by+bh/2+5).attr("text-anchor","end").attr("font-size",14).text(d.what)}});
+const h=svg.append("g").attr("class","grab").attr("tabindex",0).attr("role","slider").attr("aria-label","Date").attr("aria-valuemin",0).attr("aria-valuemax",364);
+h.append("rect").attr("x",-22).attr("y",0).attr("width",44).attr("height",H).attr("fill","transparent");h.append("line").attr("y1",22).attr("y2",H).attr("stroke","var(--ink)").attr("stroke-width",3);h.append("circle").attr("cy",H-11).attr("r",11).attr("fill","var(--ink)");
+const move=d=>{T=new Date(Math.min(+t1,Math.max(+t0,+d)));T.setUTCHours(12,0,0,0);h.attr("transform",`translate(${x(T)},0)`).attr("aria-valuenow",d3.utcDay.count(t0,T)).attr("aria-valuetext",fmt(T));g.attr("opacity",r=>r.x||r.seg.some(q=>q.a<=T&&q.b>=T)?1:.38);say()};
+svg.on(".drag",null).call(d3.drag().on("start drag",e=>move(x.invert(e.x))));
+h.on("keydown",e=>{const k={ArrowLeft:-7,ArrowRight:7}[e.key];if(k){e.preventDefault();move(d3.utcDay.offset(T,k))}});move(T)};
+let lastW=0;const ro=new ResizeObserver(()=>{const w=svg.node().clientWidth;if(w!==lastW){lastW=w;draw()}});ro.observe(svg.node());document.fonts.ready.then(draw);
+}
+{ // mechanism
+const w=album();w.append({type:"withdraw",consent:"album-1",party:"family",by:"parent"});
+const p=make();consent(p);
+const C=[["The photo company wants Mia’s photo for the album",album(),Q(),"The family said the photo company can use Mia’s photo in the album."],["The photo company wants Mia’s photo for an ad",album(),Q("photo",["photo"],"advertising"),"The family said the photo company can use Mia’s photo only in the album."],["The photo company wants Mia’s photo and home address",album(),Q("photo",["photo","home address"]),"The family didn’t agree to share Mia’s home address."],["An ad agency wants Mia’s photo",album(),Q("ads"),"The family didn’t give the ad agency permission."],["The family hasn’t answered yet",p,Q(),"The camp is waiting for the family to answer."],["The family took back permission",w,Q(),"The family took back permission."]];
+$("req").innerHTML=C.map((c,i)=>`<option value="${i}"${i===1?" selected":""}>${c[0]}</option>`).join("");
+const draw=()=>{const [,l,q,why]=C[$("req").value],c=l.consent("album-1"),s=l.receipt("album-1");
+const t=[["Is this the right child?",c.subject===q.subject],["Did the family name this organization?",c.recipients.includes(q.from)],["Did they agree to share this information?",q.data.every(d=>c.data.includes(d))],["Did they agree to this use?",c.purpose===q.purpose],["Has everyone who must agree said yes?",!s.waitingFor.length],["Does the family still agree?",!s.withdrawn],["Is it before the end date?",s.status!=="expired"]];
+const stop=t.findIndex(x=>!x[1]);
+$("rules").innerHTML=t.map(([n,ok],i)=>{const skip=stop>=0&&i>stop;return`<li class="${skip?"skip":ok?"yes":"no"}"><i></i><span>${n}</span><b>${skip?"Not checked":ok?"Yes":"No"}</b></li>`}).join("");const d=l.check(q);$("reqans").innerHTML=ans(d,why);$("raw").textContent=`answer: "${d.answer}"\nrule: "${d.rule}"`};
+$("req").onchange=draw;draw();
+}
+{ // California: same photo, before and after the parent revokes
+const draw=()=>{const d=$("use").value+"T12:00:00Z",l=make(),q=Q("camp",["photo"],"marketing");l.append({type:"consent",id:"marketing-1",subject:"mia",recipients:["camp"],data:["photo"],purpose:"marketing",wording:"The camp may use my child’s photo in brochures and on its website.",requires:["family"],by:"camp",at:"2026-03-02T12:00:00Z"});l.append({type:"approve",consent:"marketing-1",party:"family",by:"parent",at:"2026-03-02T12:00:00Z"});
+if(d>"2026-06-15")l.append({type:"withdraw",consent:"marketing-1",party:"family",by:"parent",at:"2026-06-15T12:00:00Z"});$("uo").innerHTML=ans(l.check(q,d),d>"2026-06-15"?"The family took back permission on June 15.":"The family had given permission by May 4.")};$("use").onchange=draw;draw();
+}
+{ // pickup
+let l;const reset=()=>{l=make();consent(l,{id:"camp-1",recipients:["camp"],data:["name"],purpose:"enrollment"});l.append({type:"approve",consent:"camp-1",party:"family",by:"parent"});l.append({type:"grant",id:"G-3",actor:"granny",subject:"mia",scopes:["pickup"],grantedBy:"parent",source:"the signup form",proof:"required",by:"staff"});draw()};
+const draw=()=>{const d=l.check({from:"camp",subject:"mia",action:"pickup",actor:"granny"});$("proof").disabled=d.answer==="yes";$("po").innerHTML=ans(d,d.answer==="yes"?"Camp staff checked Rosa’s driver’s license.":"Nobody has recorded checking Rosa’s ID.")};
+$("proof").onclick=()=>{l.append({type:"proof",grant:"G-3",evidence:"driver’s license",checkedBy:"staff",by:"staff"});draw()};$("proof0").onclick=reset;reset();
+}
+{ // copies
+const A=["shelter","clinic","school"],l=make(),q=a=>Q(a,["name"],"services");consent(l,{id:"services-1",recipients:A,data:["name"],purpose:"services"});l.append({type:"approve",consent:"services-1",party:"family",by:"parent"});for(const a of A)l.decide(q(a),"staff");l.append({type:"withdraw",consent:"services-1",party:"family",by:"parent"});
+const draw=()=>{const w=l.openWithdrawals()[0]?.waitingOn??[];$("ag").innerHTML=A.map(a=>`<button data-a="${a}"${w.includes(a)?"":" disabled"}>${names[a]}</button>`).join("");$("co").innerHTML=`<div class="ans ${w.length?"not_confirmed":"yes"}"><b>${w.length?`Waiting for ${w.length} organization${w.length===1?"":"s"}`:"Everyone has confirmed"}</b>${w.map(a=>names[a]).join(", ")}</div>`};
+$("ag").onclick=e=>{const a=e.target.dataset.a;if(a){l.append({type:"confirm",consent:"services-1",recipient:a,by:a});draw()}};draw();
+}
+{ // changed record
+const draw=()=>{const l=album();l.decide(Q(),"staff");l.decide(Q("photo",["photo"],"advertising"),"staff");let e=structuredClone(l.entries);const v=$("tam").value;
+if(v==="purpose")e[0].purpose="advertising";if(v==="delete")e.splice(1,1);
+if(v==="forge"){e[3].answer="yes";const out=[];for(const x of e){const {seq,prev,hash,...b}=x;out.push(link(b,out.at(-1)))}e=out}
+const ok=new Ledger(e,{names}).verify().ok,why={none:"Nobody edited or removed an entry.",purpose:"Someone edited entry 1, which says what the photo can be used for.",delete:"Someone removed entry 2, where the family gave permission.",forge:"Entry 4 says yes to an ad. The family never agreed to that."}[v];$("to").innerHTML=`<div class="ans ${ok?"yes":"no"}"><b>${ok?"No problems found":"Problem found"}</b>${why}</div>`};
+$("tam").onchange=draw;draw();
+}
+$("copy").onclick=async e=>{try{await navigator.clipboard.writeText($("code").textContent);e.target.textContent="Copied"}catch{e.target.textContent="Select the code to copy it"}};
+</script></body></html>
