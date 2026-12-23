@@ -24,3 +24,9 @@ Give VarsityApex a release page at ronbronson.dev/varsityapex that shows how res
 - varsityapex links "Central" to Central High School when Central Catholic High School is also on the list. The README describes the opposite.
 - The live demo has no imported results, and 11 of 202 Prep Network tests fail.
 - The `track_16` and `swim_16` scoring tables fail the team totals check on the test files.
+
+## Follow-up, same day
+
+- The file visualization now covers eight sports: basketball, football, baseball, hockey, volleyball, tennis, swimming and track. The four new ones use the scorebook fixtures in prep-network (`scorebook-{football,baseball,hockey,volleyball}-boxscore.csv`). Scores, period lines, checks and fingerprints come from running the SDK on each file.
+- Football, baseball and hockey report `box_totals` as `not_checked` because their files carry more than one stat table. The page shows that status as returned.
+- The "Hand-typed copies fall out of date" section is removed. It did not show anything the chart above it had not shown.
