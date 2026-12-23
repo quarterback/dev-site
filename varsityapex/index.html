@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>VarsityApex: open infrastructure for high school sports results</title>
+<meta name="description" content="A school, conference and state association can publish the same result on their own websites without sharing a CMS. VarsityApex is free.">
+<link rel="canonical" href="https://ronbronson.dev/varsityapex/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ronbronson.dev/varsityapex/">
+<meta property="og:title" content="Free, open infrastructure for high school sports results"><meta property="og:description" content="A school, conference and state association can publish the same result on their own websites without sharing a CMS. VarsityApex is free.">
+<meta property="og:image" content="https://ronbronson.dev/varsityapex/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nine sports linked to the eight tools their state associations assign, under the headline Free, open infrastructure for high school sports results.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Obj;src:url(/assets/fonts/gallery/PPObjectSans-HeavySlanted.woff2)}@font-face{font-family:Sw;src:url(/assets/fonts/switzer/switzer-latin-400-normal.woff2);font-weight:400}@font-face{font-family:Sw;src:url(/assets/fonts/switzer/switzer-latin-700-normal.woff2);font-weight:700}
+:root{color-scheme:light dark;--or:#ff6a1a;--navy:#0b0a3d;--lime:#d8ff3e;--bg:light-dark(#fff,#0b0a3d);--fg:light-dark(#0b0a3d,#fff)}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 Sw,Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,5.5vw,76px) max(16px,calc((100vw - 1160px)/2),4vw)}h1,h2,h3,p{margin:0}h1,h2{font-family:Obj,Helvetica,Arial,sans-serif;font-weight:400;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(35px,5.6vw,68px);max-width:18ch}h2{font-size:clamp(28px,3.7vw,44px);max-width:22ch}h3{font-size:19px;line-height:1.25}p{max-width:64ch}a{color:inherit;text-underline-offset:3px}
+button,select{font:700 17px/1.2 Sw,Helvetica,Arial,sans-serif;min-height:46px;padding:10px 18px;border:2px solid currentColor;border-radius:4px;background:none;color:inherit;cursor:pointer;max-width:100%}:focus-visible{outline:3px solid #2a7bff;outline-offset:3px}
+pre{margin:0;font:15px/1.55 ui-monospace,Menlo,monospace;overflow-x:auto}.lede{font-size:clamp(18px,1.9vw,22px);line-height:1.42;margin-top:16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--or);color:var(--navy);padding-top:26px;padding-bottom:28px}.top{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;font-weight:700;margin-bottom:clamp(26px,4vw,48px)}.top nav{display:flex;flex-wrap:wrap;gap:6px 20px}.top>span{font:22px/1.2 Obj}
+.viz{background:var(--navy);color:#fff;padding-top:26px}.bar{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:end;justify-content:space-between}.grp{display:grid;gap:8px}.grp>span{font-weight:700;font-size:15px}.btns{display:flex;flex-wrap:wrap;gap:8px}.viz button[aria-pressed=true]{background:var(--lime);color:var(--navy);border-color:var(--lime)}
+#cap{font-size:clamp(18px,1.9vw,22px);line-height:1.4;max-width:60ch;margin:22px 0 18px;min-height:3em}@media(max-width:800px){#cap{min-height:7.2em}}
+#stage{position:relative;transition:height .6s;overflow:hidden}.ly{position:absolute;inset:0 0 auto 0;opacity:0;transition:opacity .45s;pointer-events:none;padding:22px}.ly.on{opacity:1;pointer-events:auto}
+.sl{font-style:normal;color:transparent;padding:0 3px;white-space:pre}.fl{position:absolute;left:0;top:0;background:var(--lime);color:var(--navy);padding:0 3px;white-space:pre;transition:transform .85s cubic-bezier(.5,0,.15,1),font-size .85s,opacity .4s;will-change:transform}.nt .fl,.nt#stage{transition:none}
+.f0{background:#fff;color:#16161d;font:15px/1.9 ui-monospace,Menlo,monospace;white-space:pre-wrap}.f0 b{font-weight:400;color:#8a8a99}
+.f1,.f2{background:#15145a;font-size:17px;line-height:1.7}.f1 h3,.f2 h3{font-size:15px;margin:14px 0 2px;color:#b9b9d6}.f1 h3:first-child,.f2 h3:first-child{margin-top:0}.big{font:clamp(22px,3vw,34px)/1.35 Obj}.ok{color:var(--lime);font-weight:700}.na{color:#b9b9d6;font-weight:700}.row{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.f3{background:#fff;color:var(--navy);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.w{border-top:14px solid var(--c);padding:0 20px 22px}.w+.w{box-shadow:-1px 0 0 #d5d6e6}.w h4{font:700 20px/1.2 Sw,sans-serif;margin:14px 0 2px;color:var(--c)}.w dl{margin:8px 0 12px;font-size:13.5px;display:grid;grid-template-columns:auto 1fr;gap:1px 10px}.w dt{font-weight:700}.w dd{margin:0}.w .k{font-weight:700;font-size:15px;margin:4px 0 6px}.w .v{font-size:16px;line-height:1.8}
+.note{font-size:15px;margin-top:16px;color:#b9b9d6}
+@media(max-width:800px){.f3{grid-template-columns:minmax(0,1fr)}.w+.w{box-shadow:none}.f0{font-size:10.5px}.ly{padding:14px}.f3{padding:0}.f1,.f2{font-size:15.5px}.big{font-size:17px}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px 64px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}.two>div{display:grid;gap:16px;align-content:start}
+</style>
+<header class="band hero"><div class="top"><span>VarsityApex</span><nav><a href="https://varsityapex.com/demo/">Demo</a><a href="https://pypi.org/project/varsityapex/">PyPI</a><a href="https://github.com/quarterback/varsity-apex-sdk">GitHub</a><a href="https://ronbronson.dev/">Ron Bronson</a></nav></div>
+<h1>Free, open infrastructure for high school sports results</h1>
+<p class="lede">A school, conference and state association can publish the same result on their own websites without sharing a CMS. Each organization controls its own records and website. VarsityApex is free.</p></header>
+<style>
+.cmp h2{max-width:24ch}.cmp .lede{margin-bottom:20px}.tg{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.tg button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}#mapcap{font-size:clamp(18px,1.8vw,21px);line-height:1.4;max-width:62ch;min-height:3em;margin:10px 0 6px}#map{display:block;width:100%;overflow:visible}#map text{font:700 15px Sw,sans-serif;fill:var(--fg)}#map .s{font-weight:400}
+.ev{margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 56px;font-size:17px;line-height:1.45}.ev b{display:block;font:clamp(20px,2.1vw,25px)/1.2 Obj;margin-bottom:4px}@media(max-width:800px){.ev{grid-template-columns:minmax(0,1fr)}#map text{font-size:12.5px}#mapcap{min-height:7.4em}}
+.dr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin-top:22px}@media(max-width:800px){.dr{grid-template-columns:minmax(0,1fr)}}.dr h3{margin-bottom:10px}.cp{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:9px 0;align-items:baseline}.cp span{font-size:17px}.cp b{font:26px/1 Obj;font-variant-numeric:tabular-nums;transition:background .4s}.cp i{grid-column:1/-1;font-style:normal;font-size:15px;min-height:1.4em}.cp.bad b{background:#ffd1c2}.cp.good b{background:var(--lime);color:var(--navy)}
+</style>
+<section class="band cmp"><h2>Each sport reports results to its own tool</h2><p class="lede">Three state associations assign these tools to their sports. Each tool stores results in a different format.</p>
+<div class="tg" role="group" aria-label="Compare"><button id="t0" aria-pressed="true">Today</button><button id="t1" aria-pressed="false">With VarsityApex</button></div><p id="mapcap" aria-live="polite"></p>
+<svg id="map" role="img" aria-label="Nine sports in Kentucky, Oregon and Illinois, each linked to the tool its state association names. With VarsityApex, all nine link to one set of records that a school, conference and state website share."></svg>
+<ul class="ev">
+<li><b>Kentucky keeps one roster in two systems</b><a href="https://khsaa.org/category/wrestling">State guidance for wrestling programs</a> names the state’s system and Trackwrestling.</li>
+<li><b>Georgia lacks 1,500 scores before playoffs</b><a href="https://ajc.com/sports/high-school/missing-scores-needed-to-create-playoffs-brackets-for-georgia-high-school-sports/F3LALYQFKBDJPBFUFQMQV5LZ2E">The Atlanta Journal-Constitution reported</a> the gap 10 days ahead of the 2025 spring brackets.</li>
+<li><b>Illinois requires coaches to enter every score</b><a href="https://www.ihsa.org/documents/MaxPreps_Reporting_Procedures.pdf">The state’s reporting rules</a> send those scores to MaxPreps.</li>
+<li><b>MileSplit charges for results</b>Kentucky named the company its <a href="https://ky.milesplit.com/articles/349827/milesplit-and-khsaa-enter-exclusive-partnership">exclusive provider of live track results</a>. <a href="https://www.milesplit.com/join">The subscription page</a> lists event results as a paid feature.</li>
+<li><b>TennisReporting charges $14.99 a year to see results</b>About a dozen states use the site for high school tennis. Parents pay to see rankings and their children’s results.</li>
+<li><b>Athletic.net rejects PDF uploads</b><a href="https://support.athletic.net/article/f4sxvkuyhe-uploading-results-hy-tek-delimited-example">The upload guide</a> asks for an export file from the meet software.</li>
+<li><b>8.3 million students play high school sports</b><a href="https://nfhs.org/stories/record-participation-numbers-indicate-importance-of-high-school-sports-in-students-lives">The national federation’s survey</a> counted them in 2024-25.</li>
+</ul>
+<h2 style="margin-top:clamp(44px,6vw,72px)">Hand-typed copies fall out of date</h2><p class="lede">A scorebook printed the wrong total for Norview. Select the button to see which copies change.</p><button id="fixb"></button>
+<div class="dr"><div><h3>Today</h3><div id="d0"></div></div><div><h3>With VarsityApex</h3><div id="d1"></div></div></div></section>
+<script type="module">
+const $=i=>document.getElementById(i),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// Each row is a tool a state association names for that sport. Sources are linked in the list under the chart.
+const ROWS=[["Field hockey","Ky.",0],["Wrestling","Ky.",1],["Track and field","Ky.",2],["Cross-country","Ky.",2],["Archery","Ky.",3],["Golf","Ore.",4],["Tennis","Ore.",5],["Track and field","Ore.",6],["Football","Ill.",7]],
+TOOLS=[["KHSAA360","#ff6a1a"],["Trackwrestling","#e3122d"],["MileSplit","#1622b8"],["Arrowscores","#0a8f5b"],["iWanamaker","#8a4b00"],["TennisReporting","#7a2bd6"],["Athletic.net","#00809d"],["MaxPreps","#b3126f"]],SITES=["School website","Conference website","State association website"];
+let T=0,raf=0;const map=$("map");
+const draw=t=>{const W=map.clientWidth||1000,sm=W<600,rh=sm?38:44,H=ROWS.length*rh+10,Lx=sm?132:250,Rx=W-(sm?118:250),Mx=(Lx+Rx)/2,yc=H/2,ty=j=>(j+.5)*(H/TOOLS.length),sy=k=>(k+1)*(H/4),e=t*t*(3-2*t);let o="";
+ROWS.forEach(([n,stt,j],i)=>{const y=(i+.5)*rh+5,x2=Rx+(Mx-Rx)*e,y2=ty(j)+(yc-ty(j))*e,c=(Lx+x2)/2;o+=`<text x="0" y="${y+5}">${n}<tspan class="s">, ${stt}</tspan></text><path d="M${Lx} ${y}C${c} ${y} ${c} ${y2} ${x2} ${y2}" fill="none" stroke="${e>.5?"#0b0a3d":TOOLS[j][1]}" stroke-width="${sm?3:4}" style="stroke:${e>.5?"var(--fg)":TOOLS[j][1]}"/>`});
+TOOLS.forEach(([n,c],j)=>{o+=`<g opacity="${1-e}"><circle cx="${Rx}" cy="${ty(j)}" r="7" fill="${c}"/><text x="${Rx+14}" y="${ty(j)+5}" style="fill:${c}">${n}</text></g>`});
+o+=`<g opacity="${e}">${SITES.map((s,k)=>`<path d="M${Mx} ${yc}C${(Mx+Rx)/2} ${yc} ${(Mx+Rx)/2} ${sy(k)} ${Rx} ${sy(k)}" fill="none" style="stroke:var(--fg)" stroke-width="${sm?3:4}"/><circle cx="${Rx}" cy="${sy(k)}" r="7" style="fill:var(--fg)"/><text x="${Rx+14}" y="${sy(k)+5}">${sm?s.replace(" website","").replace(" association",""):s}</text>`).join("")}<rect x="${Mx-(sm?44:74)}" y="${yc-22}" width="${sm?88:148}" height="44" fill="#d8ff3e" stroke="#0b0a3d" stroke-width="3"/><text x="${Mx}" y="${yc+5}" text-anchor="middle" style="fill:#0b0a3d">${sm?"Records":"One set of records"}</text></g>`;
+map.setAttribute("viewBox",`0 0 ${W} ${H}`);map.style.height=H+"px";map.innerHTML=o};
+const CAP=["Nine sports use eight tools. A school that wants those results on its website retypes them.","VarsityApex stores every result in one format, using the files that meet and scoring software already makes. Each organization publishes those records on its website."];
+const to=g=>{$("t0").setAttribute("aria-pressed",g===0);$("t1").setAttribute("aria-pressed",g===1);$("mapcap").textContent=CAP[g];cancelAnimationFrame(raf);if(still){T=g;return draw(T)}const tick=()=>{T+=(g-T)*.12;if(Math.abs(g-T)<.004)T=g;draw(T);if(T!==g)raf=requestAnimationFrame(tick)};tick()};
+$("t0").onclick=()=>to(0);$("t1").onclick=()=>to(1);new ResizeObserver(()=>draw(T)).observe(map.parentElement);document.fonts.ready.then(()=>draw(T));to(0);
+// The score comes from the SDK's test scorebook: the printed total said 58 and the player points add up to 53.
+let fixed=false;const cp=(n,v,note,c)=>`<div class="cp ${c}"><span>${n}</span><b>${v}</b><i>${note}</i></div>`;
+const drift=()=>{$("fixb").textContent=fixed?"Bring back the wrong score":"Correct the score to 53-49";
+$("d0").innerHTML=cp("The tool the state requires",fixed?"53-49":"58-49",fixed?"Corrected":"",fixed?"good":"")+["School website","Conference website","Local news website"].map(n=>cp(n,"58-49",fixed?"Out of date":"",fixed?"bad":"")).join("");
+$("d1").innerHTML=cp("The checked record",fixed?"53-49":"58-49",fixed?"Corrected":"The player points add up to 53, so VarsityApex flagged this score",fixed?"good":"bad")+["School website","Conference website","State association website"].map((n,i)=>cp(n,fixed?"53-49":"Not published",fixed?"Updated":i?"":"Waiting for a person to review the score",fixed?"good":"")).join("")};
+$("fixb").onclick=()=>{fixed=!fixed;drift()};drift();
+</script>
+
+<section class="band viz"><h2 style="margin-bottom:22px;max-width:24ch">One results file feeds three websites</h2><div class="bar"><div class="grp"><span>Results file</span><div class="btns" id="src"></div></div><div class="grp"><span>Step</span><div class="btns" id="stp"></div></div></div>
+<p id="cap" aria-live="polite"></p><div id="stage"></div></section>
+<section class="band two"><h2>Install VarsityApex</h2><div><p>You need Python 3.10 or later. VarsityApex runs on your computer.</p><pre>pip install varsityapex
+varsityapex import scorebook.csv --out results.json</pre><p><a href="https://github.com/quarterback/varsity-apex-sdk#readme">Read the import guide</a></p><p><a href="https://varsityapex.com/demo/">Open the demo</a></p></div></section>
+<section class="band two" style="padding-top:0"><h2>Cite this project</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere">@misc{bronson2026varsityapex,
+  title  = {Shared Records and Source Validation for Interscholastic Athletic Results},
+  author = {Ron Bronson},
+  year   = {2026},
+  url    = {https://ronbronson.dev/varsityapex/}
+}</pre></section>
+<script type="module">
+const $=i=>document.getElementById(i),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// [[id|text]] marks one piece of data. The same id in the next step is where that piece lands.
+// File text, checks and fingerprints come from the SDK's test files and the track PDF, run through varsityapex.
+const W=(name,c,org,src,head,v)=>`<section class="w" style="--c:${c}"><h4>${name}</h4><dl><dt>Records</dt><dd>${org} repository</dd><dt>CMS</dt><dd>${org} choice</dd><dt>Source</dt><dd>File ${src}</dd></dl><p class="k">${head}</p><div class="v">${v}</div></section>`;
+const SRC=[
+{tab:"Basketball scorebook",
+cap:["A scorebook app exports this file after a game. The highlighted pieces are the data.",
+"VarsityApex stores each piece under a name: teams, scores, quarters and player points.",
+"The quarters and the player points each add up to the final score, so the record passes.",
+"Each organization’s website shows the part of the record it needs."],
+L:[`<div class="ly f0"><b>GAME,JHSAA-BB-2027-05422,</b>[[d|2027-01-12]]<b>,</b>[[sp|Boys Basketball]]<b>,Varsity</b>
+<b>TEAM,home,</b>[[h|Ansotegui Siding]]<b>,ANS,</b>[[hs|53]]
+<b>TEAM,away,</b>[[a|Copper Lake East]]<b>,CLE,</b>[[as|65]]
+<b>LINESCORE,ANS,</b>[[h1|12]]<b>,</b>[[h2|15]]<b>,</b>[[h3|13]]<b>,</b>[[h4|13]]<b>,,53</b>
+<b>LINESCORE,CLE,</b>[[a1|18]]<b>,</b>[[a2|14]]<b>,</b>[[a3|17]]<b>,</b>[[a4|16]]<b>,,65</b>
+<b>PLAYER,CLE,3,"</b>[[p1|Ashworth, Devin]]<b>",12,1,31,7-14,2-5,2-2,</b>[[q1|18]]
+<b>PLAYER,CLE,11,"Bhatt, Rohan",11,1,29,5-11,3-6,1-2,</b>[[q2|14]]
+<b>PLAYER,CLE,24,"Castellanos, Mateo",12,1,30,4-9,</b>[[q3|11]]
+<b>PLAYER,CLE,5,"Doyle, Fintan",10,1,27,4-8,1-2,0-0,</b>[[q4|9]]
+<b>PLAYER,CLE,32,"Ferraro, Luca",11,1,22,3-7,0-1,0-0,</b>[[q5|6]]
+<b>PLAYER,CLE,10,"Gundersen, Erik",12,0,14,2-4,0-0,</b>[[q6|4]]
+<b>PLAYER,CLE,21,"Haddad, Karim",10,0,4,1-2,1-2,0-0,</b>[[q7|3]]
+<b>PLAYER,CLE,44,"Ivanov, Dmitri",12,0,3,0-3,0-2,0-1,</b>[[q8|0]]</div>`,
+`<div class="ly f1"><h3>Type</h3><p>Game, [[sp|boys basketball]], [[d|Jan. 12, 2027]]</p><h3>Away team and score</h3><p class="big">[[a|Copper Lake East]] [[as|65]]</p><h3>Home team and score</h3><p class="big">[[h|Ansotegui Siding]] [[hs|53]]</p><h3>Copper Lake East by quarter</h3><p class="row">[[a1|18]][[a2|14]][[a3|17]][[a4|16]]</p><h3>Ansotegui Siding by quarter</h3><p class="row">[[h1|12]][[h2|15]][[h3|13]][[h4|13]]</p><h3>Copper Lake East points by player</h3><p class="row">[[p1|Devin Ashworth]][[q1|18]][[q2|14]][[q3|11]][[q4|9]][[q5|6]][[q6|4]][[q7|3]][[q8|0]]</p></div>`,
+`<div class="ly f2"><h3>Do the quarters add up to the final score?</h3><p class="row big">[[a1|18]] + [[a2|14]] + [[a3|17]] + [[a4|16]] = [[as|65]] <span class="ok">Passed</span></p><p class="row big">[[h1|12]] + [[h2|15]] + [[h3|13]] + [[h4|13]] = [[hs|53]] <span class="ok">Passed</span></p><h3>Do the player points add up to the team total?</h3><p class="row big">[[q1|18]] + [[q2|14]] + [[q3|11]] + [[q4|9]] + [[q5|6]] + [[q6|4]] + [[q7|3]] + [[q8|0]] = 65 <span class="ok">Passed</span></p><h3>Are both schools on your list?</h3><p class="row">[[a|Copper Lake East]] [[h|Ansotegui Siding]] <span class="ok">Passed</span></p><h3>Source file fingerprint</h3><p>2fc033cc4c33, marked “needs review”</p></div>`,
+`<div class="ly f3">${W("Copper Lake East Athletics","#7f1d1d","The school’s","2fc033cc4c33","Boys basketball schedule","<p>[[d|Jan. 12]] at [[h|Ansotegui Siding]]</p><p>Won [[as|65]]-[[hs|53]]</p><p>[[p1|Devin Ashworth]] scored [[q1|18]]</p>")}${W("Ashbury Suburban League","#1d5b4c","The conference’s","2fc033cc4c33","Boys basketball standings","<p>1. Copper Lake, 7-0</p><p>2. [[a|Copper Lake East]], 6-1</p><p>3. Hawk Lake, 5-2</p>")}${W("Jefferson state association","#1622b8","The association’s","2fc033cc4c33","Class 5A championship bracket","<p>No. 12 seed: [[a|Copper Lake East]]</p><p>Record: 7-1</p>")}</div>`]},
+{tab:"Tennis match card",
+cap:["A match card lists nine matches and which team won each.",
+"VarsityApex stores the dual with both schools, the team score and each match winner.",
+"Five home wins and four away wins equal the printed 5-4 score.",
+"The dual appears in the school’s results, the conference’s schedule and the state scoreboard."],
+L:[`<div class="ly f0"><b>JHSAA TENNIS — OFFICIAL DUAL MATCH CARD</b>
+<b>Date    : </b>[[d|03/19/2027]]
+<b>Home    : </b>[[h|Vista Terrace]]
+<b>Visitor : </b>[[a|Academy of Arts and Communication]]
+<b>S1  Marchetti, Enzo      Delgado, Ruben     </b>[[w1|HOME]]<b>  6-3, 6-4</b>
+<b>S2  Lindgren, Anders     Farouk, Yusuf      </b>[[w2|AWAY]]<b>  4-6, 6-7 (5)</b>
+<b>S3  Osei, Kwame          Brennan, Cillian   </b>[[w3|HOME]]<b>  6-2, 6-2</b>
+<b>S4  Petrenko, Vadym      Nakashima, Ren     </b>[[w4|AWAY]]<b>  3-6, 6-4, 8-10</b>
+<b>S5  Haddad, Karim        Oyelaran, Tunde    </b>[[w5|HOME]]<b>  6-4, 7-5</b>
+<b>S6  Gundersen, Erik      Sabatini, Paolo    </b>[[w6|AWAY]]<b>  2-6, 4-6</b>
+<b>D1  Marchetti/Lindgren   Delgado/Farouk     </b>[[w7|HOME]]<b>  6-4, 6-3</b>
+<b>D2  Osei/Petrenko        Brennan/Nakashima  </b>[[w8|AWAY]]<b>  5-7, 6-3, 6-10</b>
+<b>D3  Haddad/Ferraro       Oyelaran/Sabatini  </b>[[w9|HOME]]<b>  6-1, 6-2</b>
+<b>TEAM RESULT : Vista Terrace </b>[[hp|5]]<b>, Academy of Arts and Communication </b>[[ap|4]]</div>`,
+`<div class="ly f1"><h3>Type</h3><p>Dual, boys tennis, [[d|March 19, 2027]]</p><h3>Home team and score</h3><p class="big">[[h|Vista Terrace]] [[hp|5]]</p><h3>Visiting team and score</h3><p class="big">[[a|Academy of Arts and Communication]] [[ap|4]]</p><h3>Winner of singles 1 through 6</h3><p class="row">[[w1|Home]][[w2|Away]][[w3|Home]][[w4|Away]][[w5|Home]][[w6|Away]]</p><h3>Winner of doubles 1 through 3</h3><p class="row">[[w7|Home]][[w8|Away]][[w9|Home]]</p></div>`,
+`<div class="ly f2"><h3>Do the match winners add up to the printed team score?</h3><p class="row big">[[w1|Home]][[w3|Home]][[w5|Home]][[w7|Home]][[w9|Home]] = [[hp|5]] <span class="ok">Passed</span></p><p class="row big">[[w2|Away]][[w4|Away]][[w6|Away]][[w8|Away]] = [[ap|4]] <span class="ok">Passed</span></p><h3>Are both schools on your list?</h3><p class="row">[[h|Vista Terrace]] [[a|Academy of Arts and Communication]] <span class="ok">Passed</span></p><h3>Source file fingerprint</h3><p>ac91535a01e3, marked “needs review”</p></div>`,
+`<div class="ly f3">${W("Vista Terrace Athletics","#333d29","The school’s","ac91535a01e3","Boys tennis results","<p>[[d|March 19]], home</p><p>Won [[hp|5]]-[[ap|4]]</p><p>vs. [[a|Academy of Arts and Communication]]</p>")}${W("Greater Ashbury Conference","#8a4b00","The conference’s","ac91535a01e3","Composite schedule","<p>[[h|Vista Terrace]] 5</p><p>Academy of Arts and Communication 4</p><p>A nonconference dual</p>")}${W("Jefferson state association","#1622b8","The association’s","ac91535a01e3","Boys tennis scoreboard","<p>[[h|Vista Terrace]] 5</p><p>Academy of Arts and Communication 4</p><p>Counts toward championship seeding</p>")}</div>`]},
+{tab:"Swim meet report",
+cap:["Meet software prints this report with every event and the team totals.",
+"VarsityApex stores each result. The disqualified relay stays in the record without a place.",
+"The “DQ” entry carries no score. Team totals wait for your scoring table.",
+"Vista Terrace’s relay win reaches all three websites."],
+L:[`<div class="ly f0"><b>2027 JHSAA 7A-5A Swimming & Diving State Championships</b>
+[[ev|Event 1  Girls 200 Yard Medley Relay]]
+<b>  1 </b>[[s1|Vista Terrace]]<b>        A   1:48.22   </b>[[m1|1:47.05]]<b>   40</b>
+<b>  2 </b>[[s2|Copper Lake East]]<b>     A   1:49.10   </b>[[m2|1:48.63]]<b>   34</b>
+<b>  3 </b>[[s3|Port Meridian South]]<b>  A   1:50.44   </b>[[m3|1:49.77]]<b>   32</b>
+<b>  4 </b>[[s4|Norview]]<b>              A   1:51.02   </b>[[m4|1:50.18]]<b>   30</b>
+<b> -- </b>[[s5|Sage Summit]]<b>          A   1:52.66        </b>[[m5|DQ]]
+<b>Girls - 7A-5A - Team Rankings - Through Event 22</b>
+<b>  1) Vista Terrace </b>[[t1|331]]<b>   2) Copper Lake East </b>[[t2|298]]
+<b>  3) Norview </b>[[t3|266]]<b>         4) Port Meridian South 185</b></div>`,
+`<div class="ly f1"><h3>Type</h3><p>Meet, girls swimming and diving, Feb. 19-20, 2027</p><h3>Event</h3><p>[[ev|Girls 200-yard medley relay]]</p><h3>Results, in order of finish</h3><p class="big">1. [[s1|Vista Terrace]] [[m1|1:47.05]]</p><p class="row">2. [[s2|Copper Lake East]] [[m2|1:48.63]]</p><p class="row">3. [[s3|Port Meridian South]] [[m3|1:49.77]]</p><p class="row">4. [[s4|Norview]] [[m4|1:50.18]]</p><p class="row">No place: [[s5|Sage Summit]] [[m5|DQ]]</p><h3>Team totals as printed</h3><p class="row">[[t1|331]][[t2|298]][[t3|266]]</p></div>`,
+`<div class="ly f2"><h3>Is each mark a time?</h3><p class="row big">[[m1|1:47.05]][[m2|1:48.63]][[m3|1:49.77]][[m4|1:50.18]] <span class="ok">Passed</span></p><p class="row big">[[m5|DQ]] <span class="na">Kept as printed, unscored</span></p><h3>Are the schools on your list?</h3><p class="row">[[s1|Vista Terrace]][[s2|Copper Lake East]][[s3|Port Meridian South]][[s4|Norview]][[s5|Sage Summit]] <span class="ok">Passed</span></p><h3>Do the team totals match the results?</h3><p class="row big">[[t1|331]][[t2|298]][[t3|266]] <span class="na">Not checked</span></p><h3>Source file fingerprint</h3><p>226731e8632a, marked “needs review”</p></div>`,
+`<div class="ly f3">${W("Vista Terrace Athletics","#333d29","The school’s","226731e8632a","Girls swimming and diving","<p>State 200 medley relay</p><p>First place, [[m1|1:47.05]]</p><p>Team total: [[t1|331]]</p>")}${W("Greater Ashbury Conference","#8a4b00","The conference’s","226731e8632a","Conference schools at state","<p>[[s1|Vista Terrace]]</p><p>First of 10 teams</p>")}${W("Jefferson state association","#1622b8","The association’s","226731e8632a","Class 7A-5A girls team scores","<p>1. [[s1|Vista Terrace]], [[t1|331]]</p><p>2. [[s2|Copper Lake East]], [[t2|298]]</p><p>3. [[s4|Norview]], [[t3|266]]</p>")}</div>`]},
+{tab:"Track PDF",
+cap:["This PDF holds seven meets, and each restarts its event numbers. Three events are numbered 77.",
+"A change in the page header tells VarsityApex where a new meet starts. The school name cut off at the column edge matches its full name on your list.",
+"The file yields 7,192 results. Checks that need a scoring table are labeled “not checked.”",
+"Hem’s relay appears on all three websites, including the state final."],
+L:[`<div class="ly f0">[[h1|2026 WHSAA 1A-2A East Regional Meet]]
+[[e1|Event 77  Boys 4x400 Meter Relay 1A]]
+<b>  1  Niobrara County High School          3:47.35   10</b>
+<b>  2  </b>[[s|Hem High School]]<b>                      </b>[[m|3:48.83]]<b>    8</b>
+<b>  3  </b>[[c|Lingle Ft. Laramie  High Schoo]]<b>       </b>[[cm|3:52.12]]<b>    6</b>
+[[h2|2026 WHSAA 1A-2A West Regional Meet]]
+[[e2|Event 77  Boys 4x400 Meter Relay 1A]]
+<b>  ...</b>
+[[h3|2026 WHSAA State Track & Field Championships]]
+[[e3|Event 77  Boys 4x400 Meter Relay 1A]]
+<b>  1  Saratoga High School                 3:33.12</b>
+<b>  5  </b>[[ss|Hem High School]]<b>                      </b>[[sm|3:45.28]]</div>`,
+`<div class="ly f1"><h3>Meet 1 of 7</h3><p class="big">[[h1|1A-2A East Regional]]</p><p>[[e1|Boys 4x400 relay, Class 1A]]</p><p class="row">Second: [[s|Hem]] [[m|3:48.83]]</p><p class="row">Third: [[c|Lingle Ft. Laramie]] [[cm|3:52.12]]</p><h3>Meet 2 of 7</h3><p class="big">[[h2|1A-2A West Regional]]</p><p>[[e2|Boys 4x400 relay, Class 1A]]</p><h3>Meet 7 of 7</h3><p class="big">[[h3|State Championships]]</p><p>[[e3|Boys 4x400 relay, Class 1A]]</p><p class="row">Fifth: [[ss|Hem]] [[sm|3:45.28]]</p></div>`,
+`<div class="ly f2"><h3>Does each of the seven meets have results?</h3><p class="row big">[[h1|East]][[h2|West]][[h3|State]] and four more = 7,192 results <span class="ok">Passed</span></p><h3>Is each mark a time?</h3><p class="row big">[[m|3:48.83]][[cm|3:52.12]][[sm|3:45.28]] <span class="ok">Passed</span></p><h3>Does a cut-off school name still match?</h3><p class="row">[[c|Lingle Ft. Laramie]] <span class="ok">One match on a list of schools</span></p><h3>Do the team totals match the results?</h3><p class="row"><span class="na">Not checked. This needs your scoring table.</span></p><h3>Source file fingerprint</h3><p>c944e408cca2, marked “needs review”</p></div>`,
+`<div class="ly f3">${W("Hem High School","#7b1e2b","The school’s","c944e408cca2","Boys track and field","<p>Regional 4x400 relay</p><p>Second, [[m|3:48.83]]</p><p>State final: fifth, [[sm|3:45.28]]</p>")}${W("Class 1A East region","#1d5b4c","The region’s","c944e408cca2","Boys 4x400 relay","<p>2. [[s|Hem]], 3:48.83</p><p>3. [[c|Lingle Ft. Laramie]], [[cm|3:52.12]]</p>")}${W("Wyoming state association","#1622b8","The association’s","c944e408cca2","Class 1A boys 4x400 relay final","<p>1. Saratoga, 3:33.12</p><p>5. [[ss|Hem]], 3:45.28</p>")}</div>`]}];
+const STEPS=["File","Record","Checks","Websites"],st=$("stage");let si=0,step=0,slots=[],fls=[],timer=0;
+const build=()=>{st.classList.add("nt");st.innerHTML=SRC[si].L.map(h=>h.replace(/\[\[(\w+)\|([^\]]*)\]\]/g,'<i class="sl" data-t="$1">$2</i>')).join("");const ly=[...st.children];slots=ly.map(l=>{const m={};l.querySelectorAll(".sl").forEach(e=>(m[e.dataset.t]??=[]).push(e));return m});
+const max={};slots.forEach(m=>Object.entries(m).forEach(([k,v])=>max[k]=Math.max(max[k]||0,v.length)));fls=[];Object.entries(max).forEach(([id,n])=>{for(let k=0;k<n;k++){const f=document.createElement("span");f.className="fl";f.setAttribute("aria-hidden","true");st.append(f);fls.push([id,k,f])}});
+ly.forEach(l=>l.querySelectorAll(".sl").forEach(e=>e.style.color="transparent"));};
+const place=()=>{const ly=st.children[step],o=st.getBoundingClientRect();[...st.querySelectorAll(".ly")].forEach((l,i)=>l.classList.toggle("on",i===step));st.style.height=ly.offsetHeight+"px";
+fls.forEach(([id,k,f],n)=>{const s=slots[step][id];if(!s){f.style.opacity=0;return}const e=s[Math.min(k,s.length-1)],r=e.getBoundingClientRect(),cs=getComputedStyle(e);f.textContent=e.textContent;f.style.font=cs.font;f.style.lineHeight=r.height+"px";f.style.transitionDelay=still?"0s":(n%14)*18+"ms";f.style.transform=`translate(${r.left-o.left}px,${r.top-o.top}px)`;f.style.opacity=k<s.length?1:0})};
+const ui=()=>{[...$("src").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===si));[...$("stp").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===step));$("cap").textContent=SRC[si].cap[step]};
+const go=(s,quiet)=>{step=s;ui();if(quiet){st.classList.add("nt");place();requestAnimationFrame(()=>requestAnimationFrame(()=>st.classList.remove("nt")))}else place()};
+const play=()=>{clearInterval(timer);if(still)return;timer=setInterval(()=>{if(step>=3)return clearInterval(timer);go(step+1)},3200)};
+const pick=i=>{si=i;build();go(0,true);play()};
+$("src").innerHTML=SRC.map(s=>`<button>${s.tab}</button>`).join("");[...$("src").children].forEach((b,i)=>b.onclick=()=>pick(i));
+$("stp").innerHTML=STEPS.map(s=>`<button>${s}</button>`).join("");[...$("stp").children].forEach((b,i)=>b.onclick=()=>{clearInterval(timer);go(i)});
+let w=0;new ResizeObserver(()=>{if(st.clientWidth!==w){w=st.clientWidth;go(step,true)}}).observe(st);document.fonts.ready.then(()=>go(step,true));pick(0);
+</script></body></html>
