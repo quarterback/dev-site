@@ -9,6 +9,7 @@ Give Human-Equivalent Interfaces a release page at ronbronson.dev/hei. ronbronso
 - `assets/fonts/gallery/PPNeueMontreal-Regular.woff2`: added for body text.
 - `index.html`: the HEI title in the package list opens the page. GitHub and npm keep their own links.
 - `llms.txt`: page added.
+- The citation has a formal title that names the method and what it applies to.
 
 ## 3. Judgment
 - The tasks come from benchmark cases AD-001 to AD-008. Some wording is shortened into plain English. The page acts out each case and doesn't run hei-web.
