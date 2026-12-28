@@ -129,3 +129,31 @@ footer a{font-weight:700;color:var(--accent)}
   #loads{font-size:21px}
   #actors{letter-spacing:-.02em}
 }
+/* M represents the three records together. */
+.terms button:nth-of-type(2) span::before,.terms button:last-child span::after{position:absolute;color:white;font-size:.78em;top:.12em}
+.terms span{position:relative}
+.terms button:nth-of-type(2) span::before{content:"(";right:100%;margin-right:.15em}
+.terms button:last-child span::after{content:")";left:100%;margin-left:.1em}
+.terms button:nth-of-type(2) span,.terms button:last-child span{width:fit-content;margin-inline:auto}
+#bank label{font-weight:700;font-size:20px}
+#response{display:block;width:100%;color:var(--fg);background:var(--bg);border:2px solid var(--accent);border-radius:8px;font:inherit;font-weight:700;padding:10px;margin-top:8px}
+#accounts{display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(2px,.35vw,5px);max-width:510px;margin:24px auto 16px}
+#accounts span{aspect-ratio:1;border:1.5px solid var(--accent);border-radius:12%;transition:background .2s}
+#accounts .pays{background:var(--accent)}
+#accounts span:nth-child(-n+20){margin-bottom:6px}
+#bank h3{margin:20px 0 14px}
+#bank .distance{margin-top:6px;font-weight:400;font-variant-numeric:tabular-nums}
+#bank .distance b{white-space:nowrap}
+#bank #net{border-top:1px solid currentColor;padding-top:8px;font-weight:700;color:var(--accent)}
+#compare{margin-top:16px}
+#bank{grid-template-rows:auto 1fr;gap:16px 64px}
+#bank figure{grid-row:1/3;grid-column:2}
+#bank figcaption .fine{margin-top:18px}
+#record dt{padding-top:12px;border-top:1px solid currentColor;font-weight:700}
+#record dd{margin:4px 0 14px}
+#record a{color:var(--accent);font-weight:700}
+@media(max-width:860px){
+  #bank{grid-template-rows:auto;gap:24px}
+  #bank figure{grid-column:auto;grid-row:auto}
+  #accounts{margin:18px 0 12px}
+}

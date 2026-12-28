@@ -18,7 +18,18 @@
         ['The city still manages the curb', 'Suppose the city converts parking spaces to loading zones. Even if the carrier moves on, the city has to maintain the signs and markings or pay to change the street again.']
       ]
     };
-  const examples = [parcelExample,rentalExample];
+  const bankExample = { actors:['Checking', 'Bank & clients', 'Others', 'Town'], pages:[] };
+  const examples = [parcelExample,rentalExample,bankExample];
+  const caseNames = ['parcels','rental','bank'];
+  const models = ['parcels','contract','bank'];
+  function saveCase() {
+    const url = new URL(location.href);
+    url.searchParams.set('case',caseNames[example]);
+    if (example === 2) url.searchParams.set('response',response.value);
+    else url.searchParams.delete('response');
+    if (['#parcels','#contract','#bank','#study','#record'].includes(url.hash)) url.hash=models[example];
+    history.replaceState(null,'',url);
+  }
   const cases = [...byId('cases').querySelectorAll('button')];
   const terms = [...document.querySelectorAll('.terms button')];
   const chart = byId('routes');
@@ -90,19 +101,19 @@
     byId('page').textContent = (page+1)+' / 4';
     byId('story').textContent = pages[page][0];
     byId('detail').textContent = pages[page][1];
-    const rental = example === 1;
-    byId('contract').hidden = byId('rentalMethod').hidden = !rental;
-    byId('parcels').hidden = byId('study').hidden = byId('parcelMethod').hidden = rental;
-    byId('modelLink').href = rental ? '#contract' : '#parcels';
+    byId('contract').hidden = byId('rentalMethod').hidden = example !== 1;
+    byId('parcels').hidden = byId('study').hidden = byId('parcelMethod').hidden = example !== 0;
+    byId('bank').hidden = byId('bankMethod').hidden = example !== 2;
+    byId('modelLink').href = '#'+models[example];
     highlight(animate);
   }
-  cases.forEach((btn,i) => btn.addEventListener('click', () => show(i, page)));
+  cases.forEach((btn,i) => btn.addEventListener('click', () => {show(i,page);saveCase()}));
   terms.forEach((btn,i) => btn.addEventListener('click', () => show(example,i)));
   byId('prev').addEventListener('click', () => show(example,page-1));
   byId('next').addEventListener('click', () => show(example,page+1));
   byId('cases').hidden = false;
   document.querySelector('.pager').hidden = false;
-  show(0,0,false);
+
   new ResizeObserver(draw).observe(chart);
 
   // Fictional contract. Keep all 60 months visible so canceling a payment
@@ -197,4 +208,64 @@
   fleet.forEach((button,i)=>button.addEventListener('click',()=>{personal=Boolean(i);dispatch()}));
   volume.addEventListener('input',dispatch);
   dispatch();
+  // A monthly counterfactual. Keep the covered bank and account balances fixed.
+  const response = byId('response');
+  const choices = {
+    absorb:  {fee:0, hours:0},
+    partial: {fee:3, hours:0},
+    all:     {fee:1, hours:0},
+    minimum: {fee:5, hours:0},
+    hours:   {fee:0, hours:30}
+  };
+  const accounts = 1000, belowMinimum = 200, lost = 1000;
+  const cells = Array.from({length:accounts/10}, () => {
+    const cell = document.createElement('span');
+    byId('accounts').append(cell);
+    return cell;
+  });
+  const explanation = {
+    absorb:'The bank leaves its fee schedule and payroll alone. Its earnings fall by the full amount.',
+    partial:'The bank recovers 60% of the lost revenue. The 800 accounts at or above the minimum stay free.',
+    all:'Compared with the $5 fee, 800 customers each pay $1 more. The other 200 each save $4.',
+    minimum:'Compared with the $1 fee, the bank collects the same amount. Customers below the minimum pick up an extra $4 each, or $800 in all.',
+    hours:'The bank cuts 30 teller hours at $20 an hour. It saves as much as the $3 fee brings in. The tellers lose the pay.'
+  };
+  function bank() {
+    const key = response.value;
+    const {fee, hours} = choices[key];
+    const count = fee === 0 ? 0 : key === 'all' ? accounts : belowMinimum;
+    const fees = fee * count, savings = hours * 20;
+    const net = fees + savings - lost;
+    const change = net < 0 ? '−'+cash(-net) : cash(net);
+    cells.forEach((cell,i) => cell.classList.toggle('pays',i*10<count));
+    byId('charged').textContent = fee ? count.toLocaleString('en-US')+' accounts × '+cash(fee)+' each' : 'All 1,000 accounts stay free';
+    byId('fees').textContent = cash(fees);
+    byId('savings').textContent = cash(savings);
+    byId('earnings').textContent = change;
+    byId('compare').textContent = explanation[key];
+    const capture = (fee ? (count === accounts ? 'All 1,000 customers pay ' : 'The 200 customers below $500 pay ')+cash(fee)+' each. ' : 'Customers pay no checking fees. ')+
+      (hours ? 'Tellers lose '+cash(savings)+' in wages. ' : '')+
+      (net ? 'The bank earns '+cash(-net)+' less than before the cap.' : 'The bank earns as much as before the cap.');
+    const outside = hours ?
+      'Suppose 12 customers now need rides during the day. If a friend spends half an hour on each trip, the friends give up six hours this month.' :
+      'The fee schedule tells me what customers pay. I’d need evidence of a cost to someone outside those accounts to record one here.';
+    const obligation = hours ?
+      'The rides take time. Before assigning any of it to the town, I’d check whether the town agreed to provide transportation and how long that agreement lasts.' :
+      'I haven’t identified a public bill that outlasts these accounts. A change in bank earnings alone can’t establish one.';
+    for (const [id,value] of Object.entries({capture,outside,obligation})) byId(id).textContent=value;
+    bankExample.pages = [
+      [response.selectedOptions[0].textContent,'The same cap reduces the bank’s monthly debit card revenue by $1,000 in every scenario. '+explanation[key]],
+      [fee ? cash(fees)+' in new checking fees' : 'Checking stays free', capture],
+      [hours ? 'Friends spend six hours giving rides' : 'What happens outside the account?',outside],
+      ['What would the town still owe?',obligation]
+    ];
+    if (example===2) show(2,page,false);
+  }
+  const params = new URLSearchParams(location.search);
+  if (Object.hasOwn(choices,params.get('response'))) response.value = params.get('response');
+  bank();
+  response.addEventListener('change',()=>{bank();saveCase()});
+  const requested = caseNames.indexOf(params.get('case'));
+  const initial = requested >= 0 ? requested : location.hash === '#bank' ? 2 : location.hash === '#contract' ? 1 : 0;
+  show(initial,0,false);
 })();

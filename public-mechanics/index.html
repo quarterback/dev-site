@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>The carrying costs of everyday life — Public Mechanics — Ron Bronson</title>
-  <meta name="description" content="Ron Bronson’s interactive Public Mechanics formula traces who gets paid for a parcel delivery or a short-term rental and who covers the costs that follow.">
+  <meta name="description" content="Ron Bronson’s interactive Public Mechanics formula traces who gets paid for parcel delivery, short-term rentals or bank fees and who covers the costs that follow.">
   <link rel="canonical" href="https://ronbronson.dev/public-mechanics/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ronbronson.dev/public-mechanics/">
   <meta property="og:title" content="The carrying costs of everyday life — Ron Bronson">
-  <meta property="og:description" content="Compare a delivery van with drivers using their own cars. Then follow a rental from the booking to the town’s last payment.">
+  <meta property="og:description" content="Change a bank’s fee schedule, compare delivery routes or follow a town’s last payment on a rental contract.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/switzer/switzer-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="case.css">
@@ -20,22 +20,23 @@
 <header class="band hero">
   <div class="top">
     <b class="name">Public Mechanics</b>
-    <nav aria-label="Case study"><a id="modelLink" href="#parcels">Try the model</a><a href="#method">Method</a><a href="/">Ron Bronson</a></nav>
+    <nav aria-label="Case study"><a id="modelLink" href="#parcels">Try the model</a><a href="#method">Method</a><a href="addendum/">Read the addendum</a><a href="/">Ron Bronson</a></nav>
   </div>
   <h1>The carrying costs of everyday life</h1>
-  <p class="say">I use this formula to trace who gets paid, who bears the hidden costs and what the public still owes years later.</p>
+  <p class="say">I follow a decision through a service to see who gets paid, who else bears a cost and what the public still owes when the work ends.</p>
   <div id="cases" class="switch" role="group" aria-label="Example" hidden>
     <button type="button" aria-pressed="true">Parcel delivery</button>
     <button type="button" aria-pressed="false">Short-term rental</button>
+    <button type="button" aria-pressed="false">Bank fees</button>
   </div>
-  <figure id="formula" aria-label="Value from an activity, private capture, externalized costs and residual public obligation">
+  <figure id="formula" aria-label="Revised formula. For a given activity, time, rule and decision, trace private capture, externalized costs and residual public obligation.">
     <div class="terms" role="group" aria-label="Explore each term of the formula">
-      <button type="button" aria-pressed="true"><span>V<sub>a</sub></span>Value from<br>the activity</button>
-      <i>=</i>
+      <button type="button" aria-pressed="true"><span>M</span>Activity &amp;<br>decision</button>
+      <i aria-hidden="true">=</i>
       <button type="button" aria-pressed="false"><span>V<sub>p</sub></span>Private<br>capture</button>
-      <i>+</i>
+      <i aria-hidden="true">,</i>
       <button type="button" aria-pressed="false"><span>V<sub>e</sub></span>Externalized<br>costs</button>
-      <i>+</i>
+      <i aria-hidden="true">,</i>
       <button type="button" aria-pressed="false"><span>V<sub>r</sub></span>Residual public<br>obligation</button>
     </div>
     <svg id="routes" aria-hidden="true"></svg>
@@ -54,6 +55,43 @@
   </figure>
 </header>
 <main>
+  <section class="band two" id="bank" hidden>
+    <div>
+      <h2>Who pays for free checking?</h2>
+      <p>A cap on debit card fees cuts this fictional bank’s revenue by <strong>$1,000 a month</strong>. The same 1,000 customers make the same purchases. Two hundred accounts hold less than $500.</p>
+      <p>Compare the $1 and $5 fees. Watch who pays when the bank changes the terms of free checking.</p>
+    </div>
+    <figure>
+      <label for="response">The bank’s response</label>
+      <select id="response">
+        <option value="absorb">Keep checking free</option>
+        <option value="partial">Charge $3 below $500</option>
+        <option value="all">Charge everyone $1</option>
+        <option value="minimum" selected>Charge $5 below $500</option>
+        <option value="hours">Cut evening hours</option>
+      </select>
+      <div id="accounts" aria-hidden="true"></div>
+      <p class="fine">Each square represents 10 accounts. Solid squares pay a fee. The first row holds less than $500 per account.</p>
+      <figcaption role="status" aria-atomic="true">
+        <h3 id="charged"></h3>
+        <div class="distance">Debit fee revenue <b>−$1,000</b></div>
+        <div class="distance">New checking fees <b id="fees"></b></div>
+        <div class="distance">Payroll savings <b id="savings"></b></div>
+        <div class="distance" id="net">Monthly change in earnings <b id="earnings"></b></div>
+        <p id="compare"></p>
+        <p class="fine">I made up the amounts and staffing choices. <a href="addendum/#required">Read about the actual debit fee cap.</a></p>
+      </figcaption>
+    </figure>
+  <section id="record">
+    <h3>One month under the same rule</h3>
+    <dl aria-live="polite" aria-atomic="true">
+      <dt>V<sub>p</sub> · Private capture</dt><dd id="capture"></dd>
+      <dt>V<sub>e</sub> · Externalized costs</dt><dd id="outside"></dd>
+      <dt>V<sub>r</sub> · Public obligation</dt><dd id="obligation"></dd>
+    </dl>
+    <p><a href="addendum/#formula">How to read the revised formula</a></p>
+  </section>
+  </section>
   <section class="band two" id="contract" hidden>
     <div>
       <h2>What the town owes after the platform leaves</h2>
@@ -120,9 +158,20 @@
   </section>
   <section id="method" class="band two method">
     <div>
-      <h2>What the formula can tell me</h2>
+      <h2>How I changed the formula</h2>
       <p>When I introduced this in my Public Mechanics class at Michigan, I wanted a way to follow a transaction long after the people who made it had moved on.</p>
-      <p>The plus signs remind me to look for all three consequences. They don’t give me a dollar total. For instance, I can count extra trips without knowing what a delay cost someone else.</p>
+      <p>In January I wrote <b>V<sub>a</sub> = V<sub>p</sub> + V<sub>e</sub> + V<sub>r</sub></b>. In this revision I keep separate records for the people in the transaction, the costs others bear and the work the public inherits.</p>
+      <p><b>M(a, t | p, d) = (V<sub>p</sub>, V<sub>e</sub>, V<sub>r</sub>)</b></p>
+      <p>I follow one activity at a particular time under a given rule and decision. I can change the decision and compare each record in its own units.</p>
+      <p><a href="addendum/">Read the addendum to the January essay</a></p>
+    </div>
+    <div id="bankMethod" hidden>
+      <h3>What stays the same</h3>
+      <p>The bank gets a share of what merchants pay to accept debit cards. I’m comparing one month under the cap with the same month without it. The bank receives $1,000 less from those transactions. I haven’t assumed how much of that saving reaches shoppers.</p>
+      <h3>What the bank decides</h3>
+      <p>All fees post once. Nobody changes their balance or closes an account. In the evening hours example, the bank cuts 30 paid hours at $20 an hour. I hold other costs and revenue fixed and compare earnings before taxes.</p>
+      <h3>What I’d check</h3>
+      <p>I’d compare statements on either side of the $500 minimum. I’d also check which customers left. They’re easy to miss if I only look at accounts the bank still has.</p>
     </div>
     <div id="rentalMethod" hidden>
       <h3>What the town agreed to</h3>
