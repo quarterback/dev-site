@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The carrying costs of everyday life — Public Mechanics — Ron Bronson</title>
+  <meta name="description" content="Ron Bronson’s interactive Public Mechanics formula traces who gets paid for a parcel delivery or a short-term rental and who covers the costs that follow.">
+  <link rel="canonical" href="https://ronbronson.dev/public-mechanics/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ronbronson.dev/public-mechanics/">
+  <meta property="og:title" content="The carrying costs of everyday life — Ron Bronson">
+  <meta property="og:description" content="Compare a delivery van with drivers using their own cars. Then follow a rental from the booking to the town’s last payment.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/switzer/switzer-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="case.css">
+  <script src="case.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" async></script>
+</head>
+<body>
+<header class="band hero">
+  <div class="top">
+    <b class="name">Public Mechanics</b>
+    <nav aria-label="Case study"><a id="modelLink" href="#parcels">Try the model</a><a href="#method">Method</a><a href="/">Ron Bronson</a></nav>
+  </div>
+  <h1>The carrying costs of everyday life</h1>
+  <p class="say">I use this formula to trace who gets paid, who bears the hidden costs and what the public still owes years later.</p>
+  <div id="cases" class="switch" role="group" aria-label="Example" hidden>
+    <button type="button" aria-pressed="true">Parcel delivery</button>
+    <button type="button" aria-pressed="false">Short-term rental</button>
+  </div>
+  <figure id="formula" aria-label="Value from an activity, private capture, externalized costs and residual public obligation">
+    <div class="terms" role="group" aria-label="Explore each term of the formula">
+      <button type="button" aria-pressed="true"><span>V<sub>a</sub></span>Value from<br>the activity</button>
+      <i>=</i>
+      <button type="button" aria-pressed="false"><span>V<sub>p</sub></span>Private<br>capture</button>
+      <i>+</i>
+      <button type="button" aria-pressed="false"><span>V<sub>e</sub></span>Externalized<br>costs</button>
+      <i>+</i>
+      <button type="button" aria-pressed="false"><span>V<sub>r</sub></span>Residual public<br>obligation</button>
+    </div>
+    <svg id="routes" aria-hidden="true"></svg>
+    <div id="actors" aria-hidden="true"></div>
+    <figcaption>
+      <div class="pager" hidden>
+        <button type="button" id="prev" aria-label="Previous term">←</button>
+        <span id="page"></span>
+        <button type="button" id="next" aria-label="Next term">→</button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="story">One load of packages leaves the depot</h2>
+        <p id="detail">A van leaves the depot with 250 packages. Now split that load among five people driving their own cars. The same 250 packages arrive. I want to know how much of the work we just repeated.</p>
+      </div>
+    </figcaption>
+  </figure>
+</header>
+<main>
+  <section class="band two" id="contract" hidden>
+    <div>
+      <h2>What the town owes after the platform leaves</h2>
+      <p>The town hires a company to match rental listings to permits. It agrees to pay $1,000 a month for five years. When the only rental platform pulls out, the town has no listings left to check.</p>
+      <p>This is a fictional town with a fictional contract. Move the date the platform leaves, then give the town a cancellation clause.</p>
+    </div>
+    <figure class="model">
+      <div class="controls" hidden>
+        <label for="exit">Platform leaves <output id="when" for="exit"></output></label>
+        <input id="exit" type="range" min="1" max="60" value="24" step="1">
+        <label class="cancel"><input id="cancel" type="checkbox"> The town can cancel at no cost when the platform leaves</label>
+      </div>
+      <div id="months" aria-hidden="true"></div>
+      <div class="legend" hidden><span>In use</span><span>Still owed</span><span>Canceled</span></div>
+      <figcaption role="status" aria-atomic="true">
+        <strong id="bill">$36,000</strong>
+        <span id="math">36 months left × $1,000 per month</span>
+      </figcaption>
+      <p class="fine">Each square represents one month. The model assumes payments run through the month the platform leaves.</p>
+    </figure>
+  </section>
+  <section class="band two" id="parcels">
+    <div>
+      <h2>How much of the route gets repeated?</h2>
+      <p>Start with one depot and one neighborhood. Each driver picks up a load and covers the same stretch of road before the first stop.</p>
+      <p>In this example a van carries up to 250 packages. A personal car carries 50. Switch vehicles to see how often drivers cover that first stretch of road.</p>
+      <p class="fine">I adapted the load sizes from the <a href="#study">Metropolitan Council’s Twin Cities freight study</a>. The routes here are illustrative. One trip means one load leaving the depot. A driver can make more than one trip.</p>
+    </div>
+    <figure class="freight">
+      <div id="fleet" class="switch" role="group" aria-label="Choose a delivery method" hidden>
+        <button type="button" aria-pressed="false">Delivery van</button>
+        <button type="button" aria-pressed="true">Personal cars</button>
+      </div>
+      <div class="dispatch" hidden>
+        <label for="volume">Packages <output for="volume" id="units">250</output></label>
+        <input type="range" min="50" max="250" step="50" value="250" id="volume">
+      </div>
+      <svg id="loads" viewBox="0 0 520 284" aria-hidden="true">
+        <text x="0" y="23">Depot</text>
+        <text x="520" y="23" text-anchor="end">Neighborhood</text>
+        <g id="roads"></g>
+        <g id="boxes"></g>
+      </svg>
+      <figcaption role="status" aria-atomic="true">
+        <h3 id="trips">Five trips from the depot</h3><p id="repeat">Four additional trips to the same area.</p>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="band two study" id="study">
+    <div>
+      <h2>How far the vehicles travel</h2>
+      <p>The Metropolitan Council modeled two ways one carrier delivered packages in the Twin Cities. Vans averaged 0.24 vehicle miles per package. Drivers using their own cars averaged 1.51.</p>
+      <p>Those averages include the routes through the neighborhood. The researchers modeled routes using delivery data and assumptions about how many packages each vehicle carried.</p>
+    </div>
+    <figure>
+      <figcaption id="mileage">Estimated vehicle miles for 250 packages</figcaption>
+      <div class="distance"><span>Van</span><b id="vanMiles">60 miles</b></div>
+      <div class="track" aria-hidden="true"><div id="vanBar"></div></div>
+      <div class="distance"><span>Personal cars</span><b id="carMiles">377.5 miles</b></div>
+      <div class="track" aria-hidden="true"><div id="carBar"></div></div>
+      <p class="fine">I multiplied the package count above by each regional average. These are estimates for comparison. They can’t tell us how many hours of work went into a particular route.</p>
+      <p class="fine"><a href="https://metrocouncil.org/Transportation/Publications-And-Resources/FREIGHT/2024-Urban-Freight-Distribution-Study/2024-Part-I-Report-E-Commerce-Trends-and-Sustainab.aspx#page=41">Urban Freight Distribution Study</a>, Part I, pp. 27–31, especially figure 32.</p>
+    </figure>
+  </section>
+  <section id="method" class="band two method">
+    <div>
+      <h2>What the formula can tell me</h2>
+      <p>When I introduced this in my Public Mechanics class at Michigan, I wanted a way to follow a transaction long after the people who made it had moved on.</p>
+      <p>The plus signs remind me to look for all three consequences. They don’t give me a dollar total. For instance, I can count extra trips without knowing what a delay cost someone else.</p>
+    </div>
+    <div id="rentalMethod" hidden>
+      <h3>What the town agreed to</h3>
+      <p>A booking doesn’t obligate a town to spend $60,000. The town chose to buy a service and commit to five years. That decision connects the weekend rental to the public expense.</p>
+      <h3>What the town can change</h3>
+      <p>A cancellation clause can eliminate the remaining bill. It won’t give the neighbors their sleep back. And if people start renting through another platform, the town still has to decide how to enforce its rules.</p>
+      <h3>What I’d check in a real town</h3>
+      <p>I’d start with a guest receipt and the host’s payout statement. Then I’d look at complaints by address, the town’s contract and the invoices it paid after listings disappeared.</p>
+    </div>
+    <div id="parcelMethod">
+      <h3>Who pays for the vehicle</h3>
+      <p>In a traditional fleet, the carrier supplies and maintains the van. A driver taking delivery shifts in a personal car generally pays for gas, insurance and repairs. I’d subtract those expenses before comparing take-home pay. <a href="https://www.uspsoig.gov/sites/default/files/reports/2026-10/risc-wp-27-002.pdf#page=11">The U.S. Postal Service inspector general describes that shift</a>.</p>
+      <h3>Which work gets repeated</h3>
+      <p>I’d count how often someone had to check in, load a vehicle and drive out to the same neighborhood. I’d also check the promised delivery times. Five drivers can work at once. The customer might get a package sooner even if the deliveries take more labor in total.</p>
+      <h3>What the public takes on</h3>
+      <p>I’d look at the curb outside the building. If the city added loading spaces, I’d check what it spent to install and maintain them. More miles alone don’t tell me the size of that bill.</p>
+    </div>
+  </section>
+  <footer class="band two">
+    <h2>More on Public Mechanics</h2>
+    <div>
+      <p><a href="https://masthead.ronbronson.com/blog/the-carrying-costs-of-everyday-life/">The Carrying Costs of Everyday Life</a> is where I wrote about the original formula in January 2026.</p>
+      <p><a href="https://masthead.ronbronson.com/public-mechanics.html">Public Mechanics at Michigan</a> covers how public services get funded, organized and delivered.</p>
+      <p><a href="/">Ron Bronson</a></p>
+    </div>
+  </footer>
+</main>
+</body>
+</html>
