@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>The carrying costs of everyday life — Public Mechanics — Ron Bronson</title>
-  <meta name="description" content="Ron Bronson’s interactive Public Mechanics formula traces who gets paid for parcel delivery, short-term rentals or bank fees and who covers the costs that follow.">
+  <meta name="description" content="Ron Bronson maps who pays for parcel delivery, short-term rentals and banking services, including costs that outlast the transaction.">
   <link rel="canonical" href="https://ronbronson.dev/public-mechanics/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ronbronson.dev/public-mechanics/">
   <meta property="og:title" content="The carrying costs of everyday life — Ron Bronson">
-  <meta property="og:description" content="Change a bank’s fee schedule, compare delivery routes or follow a town’s last payment on a rental contract.">
+  <meta property="og:description" content="Compare delivery routes, change a bank’s fees or see what a town owes after a rental platform leaves.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/switzer/switzer-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="case.css">
@@ -20,18 +20,18 @@
 <header class="band hero">
   <div class="top">
     <b class="name">Public Mechanics</b>
-    <nav aria-label="Case study"><a id="modelLink" href="#parcels">Try the model</a><a href="#method">Method</a><a href="addendum/">Read the addendum</a><a href="/">Ron Bronson</a></nav>
+    <nav aria-label="Case study"><a id="modelLink" href="#parcels">Try the model</a><a href="#method">The formula</a><a href="addendum/">Read the addendum</a><a href="/">Ron Bronson</a></nav>
   </div>
   <h1>The carrying costs of everyday life</h1>
-  <p class="say">I follow a decision through a service to see who gets paid, who else bears a cost and what the public still owes when the work ends.</p>
+  <p class="say">I want to know who pays for a service and who’s still paying for it after it ends. Choose an example, then select a part of the map.</p>
   <div id="cases" class="switch" role="group" aria-label="Example" hidden>
     <button type="button" aria-pressed="true">Parcel delivery</button>
     <button type="button" aria-pressed="false">Short-term rental</button>
     <button type="button" aria-pressed="false">Bank fees</button>
   </div>
-  <figure id="formula" aria-label="Revised formula. For a given activity, time, rule and decision, trace private capture, externalized costs and residual public obligation.">
+  <figure id="formula" aria-label="The map shows an activity at a particular time, given the policy in effect and the decision someone made under it. It tracks private capture, externalized costs and residual public obligation.">
     <div class="terms" role="group" aria-label="Explore each term of the formula">
-      <button type="button" aria-pressed="true"><span>M</span>Activity &amp;<br>decision</button>
+      <button type="button" aria-pressed="true"><span>M</span>Map of the<br>activity</button>
       <i aria-hidden="true">=</i>
       <button type="button" aria-pressed="false"><span>V<sub>p</sub></span>Private<br>capture</button>
       <i aria-hidden="true">,</i>
@@ -48,8 +48,8 @@
         <button type="button" id="next" aria-label="Next term">→</button>
       </div>
       <div aria-live="polite" aria-atomic="true">
-        <h2 id="story">One load of packages leaves the depot</h2>
-        <p id="detail">A van leaves the depot with 250 packages. Now split that load among five people driving their own cars. The same 250 packages arrive. I want to know how much of the work we just repeated.</p>
+        <h2 id="story">Two ways to deliver 250 packages</h2>
+        <p id="detail">One driver can take the whole load in a van. Split it among five drivers using their own cars, and each has to cover the same stretch of road before the first stop.</p>
       </div>
     </figcaption>
   </figure>
@@ -58,36 +58,36 @@
   <section class="band two" id="bank" hidden>
     <div>
       <h2>Who pays for free checking?</h2>
-      <p>A cap on debit card fees cuts this fictional bank’s revenue by <strong>$1,000 a month</strong>. The same 1,000 customers make the same purchases. Two hundred accounts hold less than $500.</p>
-      <p>Compare the $1 and $5 fees. Watch who pays when the bank changes the terms of free checking.</p>
+      <p>My fictional bank offers free checking to 1,000 customers. Of those, 200 have less than $500 in their accounts. A cap on debit card fees cuts the bank’s revenue by <strong>$1,000 a month</strong>.</p>
+      <p>Try charging everyone $1. Then charge $5 only on balances under $500. The bank collects $1,000 either way. See how $800 of that bill shifts from one group of customers to the other.</p>
     </div>
     <figure>
       <label for="response">The bank’s response</label>
       <select id="response">
         <option value="absorb">Keep checking free</option>
-        <option value="partial">Charge $3 below $500</option>
-        <option value="all">Charge everyone $1</option>
-        <option value="minimum" selected>Charge $5 below $500</option>
+        <option value="partial">$3 on balances under $500</option>
+        <option value="all">$1 for everyone</option>
+        <option value="minimum" selected>$5 on balances under $500</option>
         <option value="hours">Cut evening hours</option>
       </select>
       <div id="accounts" aria-hidden="true"></div>
-      <p class="fine">Each square represents 10 accounts. Solid squares pay a fee. The first row holds less than $500 per account.</p>
+      <p class="fine">Each square represents 10 accounts. The first row shows accounts with less than $500. Filled squares show which customers pay a fee.</p>
       <figcaption role="status" aria-atomic="true">
         <h3 id="charged"></h3>
-        <div class="distance">Debit fee revenue <b>−$1,000</b></div>
+        <div class="distance">Debit card fee revenue <b>−$1,000</b></div>
         <div class="distance">New checking fees <b id="fees"></b></div>
         <div class="distance">Payroll savings <b id="savings"></b></div>
-        <div class="distance" id="net">Monthly change in earnings <b id="earnings"></b></div>
+        <div class="distance" id="net">Change in monthly earnings <b id="earnings"></b></div>
         <p id="compare"></p>
-        <p class="fine">I made up the amounts and staffing choices. <a href="addendum/#required">Read about the actual debit fee cap.</a></p>
+        <p class="fine">I chose these amounts to illustrate the trade-offs. <a href="addendum/#required">See what banks did after Congress capped debit card fees.</a></p>
       </figcaption>
     </figure>
   <section id="record">
-    <h3>One month under the same rule</h3>
+    <h3>Who pays this month</h3>
     <dl aria-live="polite" aria-atomic="true">
       <dt>V<sub>p</sub> · Private capture</dt><dd id="capture"></dd>
       <dt>V<sub>e</sub> · Externalized costs</dt><dd id="outside"></dd>
-      <dt>V<sub>r</sub> · Public obligation</dt><dd id="obligation"></dd>
+      <dt>V<sub>r</sub> · Residual public obligation</dt><dd id="obligation"></dd>
     </dl>
     <p><a href="addendum/#formula">How to read the revised formula</a></p>
   </section>
@@ -95,14 +95,14 @@
   <section class="band two" id="contract" hidden>
     <div>
       <h2>What the town owes after the platform leaves</h2>
-      <p>The town hires a company to match rental listings to permits. It agrees to pay $1,000 a month for five years. When the only rental platform pulls out, the town has no listings left to check.</p>
-      <p>This is a fictional town with a fictional contract. Move the date the platform leaves, then give the town a cancellation clause.</p>
+      <p>A town hires a company to check short-term rental listings against local permits. The town agrees to pay $1,000 a month for five years. When the only rental platform in town pulls out, the company has no listings left to check.</p>
+      <p>In this fictional example, you decide when the platform leaves. Then give the town the right to cancel the contract and compare the bills.</p>
     </div>
     <figure class="model">
       <div class="controls" hidden>
-        <label for="exit">Platform leaves <output id="when" for="exit"></output></label>
+        <label for="exit">Time until the platform leaves <output id="when" for="exit"></output></label>
         <input id="exit" type="range" min="1" max="60" value="24" step="1">
-        <label class="cancel"><input id="cancel" type="checkbox"> The town can cancel at no cost when the platform leaves</label>
+        <label class="cancel"><input id="cancel" type="checkbox"> Let the town cancel the contract at no cost when the platform leaves.</label>
       </div>
       <div id="months" aria-hidden="true"></div>
       <div class="legend" hidden><span>In use</span><span>Still owed</span><span>Canceled</span></div>
@@ -110,15 +110,15 @@
         <strong id="bill">$36,000</strong>
         <span id="math">36 months left × $1,000 per month</span>
       </figcaption>
-      <p class="fine">Each square represents one month. The model assumes payments run through the month the platform leaves.</p>
+      <p class="fine">Each square represents one month. If the town cancels, it still pays for the month the platform leaves.</p>
     </figure>
   </section>
   <section class="band two" id="parcels">
     <div>
-      <h2>How much of the route gets repeated?</h2>
-      <p>Start with one depot and one neighborhood. Each driver picks up a load and covers the same stretch of road before the first stop.</p>
-      <p>In this example a van carries up to 250 packages. A personal car carries 50. Switch vehicles to see how often drivers cover that first stretch of road.</p>
-      <p class="fine">I adapted the load sizes from the <a href="#study">Metropolitan Council’s Twin Cities freight study</a>. The routes here are illustrative. One trip means one load leaving the depot. A driver can make more than one trip.</p>
+      <h2>How many trips does it take?</h2>
+      <p>All the packages are going to the same neighborhood. A driver can fit 250 packages in the company van or 50 in a personal car.</p>
+      <p>Compare the van with personal cars. Then try it with 50 packages. The number of trips is the same. Who pays to keep the vehicle on the road still matters.</p>
+      <p class="fine">I based the load sizes on the <a href="#study">Metropolitan Council’s Twin Cities freight study</a>. I count a trip each time a driver leaves the depot with a load. One driver can make several trips.</p>
     </div>
     <figure class="freight">
       <div id="fleet" class="switch" role="group" aria-label="Choose a delivery method" hidden>
@@ -136,65 +136,70 @@
         <g id="boxes"></g>
       </svg>
       <figcaption role="status" aria-atomic="true">
-        <h3 id="trips">Five trips from the depot</h3><p id="repeat">Four additional trips to the same area.</p>
+        <h3 id="trips">5 trips for 250 packages</h3><p id="repeat">That’s four more trips to the neighborhood than the van would make.</p>
       </figcaption>
     </figure>
   </section>
   <section class="band two study" id="study">
     <div>
-      <h2>How far the vehicles travel</h2>
-      <p>The Metropolitan Council modeled two ways one carrier delivered packages in the Twin Cities. Vans averaged 0.24 vehicle miles per package. Drivers using their own cars averaged 1.51.</p>
-      <p>Those averages include the routes through the neighborhood. The researchers modeled routes using delivery data and assumptions about how many packages each vehicle carried.</p>
+      <h2>How far the drivers travel</h2>
+      <p>The Metropolitan Council estimated how far one carrier’s drivers traveled to deliver a package in the Twin Cities. They averaged 0.24 miles per package in vans and 1.51 miles in their own cars.</p>
+      <p>The diagram above stops at the edge of the neighborhood. The mileage estimates include the drive from house to house. Researchers used delivery records and estimated how many packages each vehicle carried.</p>
     </div>
     <figure>
-      <figcaption id="mileage">Estimated vehicle miles for 250 packages</figcaption>
+      <figcaption id="mileage">Estimated mileage for 250 packages</figcaption>
       <div class="distance"><span>Van</span><b id="vanMiles">60 miles</b></div>
       <div class="track" aria-hidden="true"><div id="vanBar"></div></div>
       <div class="distance"><span>Personal cars</span><b id="carMiles">377.5 miles</b></div>
       <div class="track" aria-hidden="true"><div id="carBar"></div></div>
-      <p class="fine">I multiplied the package count above by each regional average. These are estimates for comparison. They can’t tell us how many hours of work went into a particular route.</p>
-      <p class="fine"><a href="https://metrocouncil.org/Transportation/Publications-And-Resources/FREIGHT/2024-Urban-Freight-Distribution-Study/2024-Part-I-Report-E-Commerce-Trends-and-Sustainab.aspx#page=41">Urban Freight Distribution Study</a>, Part I, pp. 27–31, especially figure 32.</p>
+      <p class="fine">I multiplied the number of packages by each regional average. Those averages can’t tell me how many hours a driver worked.</p>
+      <p class="fine"><a href="https://metrocouncil.org/Transportation/Publications-And-Resources/FREIGHT/2024-Urban-Freight-Distribution-Study/2024-Part-I-Report-E-Commerce-Trends-and-Sustainab.aspx#page=41">“Urban Freight Distribution Study,”</a> Part I, pages 27-31. See Figure 32.</p>
     </figure>
   </section>
   <section id="method" class="band two method">
     <div>
-      <h2>How I changed the formula</h2>
-      <p>When I introduced this in my Public Mechanics class at Michigan, I wanted a way to follow a transaction long after the people who made it had moved on.</p>
-      <p>In January I wrote <b>V<sub>a</sub> = V<sub>p</sub> + V<sub>e</sub> + V<sub>r</sub></b>. In this revision I keep separate records for the people in the transaction, the costs others bear and the work the public inherits.</p>
+      <h2>How to read the map</h2>
+      <p>In January, I wrote <b>V<sub>a</sub> = V<sub>p</sub> + V<sub>e</sub> + V<sub>r</sub></b>. That left me trying to add a driver’s wages to the minutes passengers lost when a delivery held up their bus.</p>
+      <p>I’ve dropped V<sub>a</sub>, the total value of the activity. Here’s the version I’m trying now.</p>
       <p><b>M(a, t | p, d) = (V<sub>p</sub>, V<sub>e</sub>, V<sub>r</sub>)</b></p>
-      <p>I follow one activity at a particular time under a given rule and decision. I can change the decision and compare each record in its own units.</p>
-      <p><a href="addendum/">Read the addendum to the January essay</a></p>
+      <p><i>M</i> is a map of an activity (<i>a</i>) at a particular time (<i>t</i>). The vertical line means “given.” It separates the activity and time from the policy in effect (<i>p</i>) and the decision someone made under that policy (<i>d</i>).</p>
+      <p>The commas let me keep three separate records. I can count wages in dollars, measure delays in minutes and look up the date a contract expires.</p>
+      <p><b>V<sub>p</sub> · Private capture.</b> I record what each person or company gets and what it costs them to take part.</p>
+      <p><b>V<sub>e</sub> · Externalized costs.</b> I look for costs that fall on people outside the transaction.</p>
+      <p><b>V<sub>r</sub> · Residual public obligation.</b> I name the public agency that still has work to do or bills to pay after the activity ends.</p>
+      <p><a href="addendum/#formula">Read why I changed the formula</a></p>
     </div>
     <div id="bankMethod" hidden>
       <h3>What stays the same</h3>
-      <p>The bank gets a share of what merchants pay to accept debit cards. I’m comparing one month under the cap with the same month without it. The bank receives $1,000 less from those transactions. I haven’t assumed how much of that saving reaches shoppers.</p>
+      <p>The bank gets a share of what merchants pay to accept debit cards. Whichever option you choose, the cap cuts the bank’s share by $1,000 a month. Customers make the same purchases and keep the same balances. Everyone keeps their account.</p>
       <h3>What the bank decides</h3>
-      <p>All fees post once. Nobody changes their balance or closes an account. In the evening hours example, the bank cuts 30 paid hours at $20 an hour. I hold other costs and revenue fixed and compare earnings before taxes.</p>
-      <h3>What I’d check</h3>
-      <p>I’d compare statements on either side of the $500 minimum. I’d also check which customers left. They’re easy to miss if I only look at accounts the bank still has.</p>
+      <p>The bank can leave fees and hours alone, charge a monthly fee or cut evening hours. I compare the bank’s monthly earnings before taxes with what it would have earned without the cap. All other costs and revenue stay the same.</p>
+      <h3>What I’d check at a real bank</h3>
+      <p>I’d compare statements for customers just above and just below the $500 minimum. I’d also check who closed an account. Those customers are easy to miss if I start with this month’s statements.</p>
     </div>
     <div id="rentalMethod" hidden>
-      <h3>What the town agreed to</h3>
-      <p>A booking doesn’t obligate a town to spend $60,000. The town chose to buy a service and commit to five years. That decision connects the weekend rental to the public expense.</p>
+      <h3>When the town took on the bill</h3>
+      <p>I’d put two dates on the map. The town took on a five-year commitment when it signed the $60,000 contract. The day the platform left, the town learned how much of that commitment would outlast the service.</p>
       <h3>What the town can change</h3>
-      <p>A cancellation clause can eliminate the remaining bill. It won’t give the neighbors their sleep back. And if people start renting through another platform, the town still has to decide how to enforce its rules.</p>
+      <p>A cancellation clause can wipe out the remaining bill. It won’t give the neighbor back a night’s sleep. If listings turn up on another platform, the town still has to decide how to enforce its rules.</p>
       <h3>What I’d check in a real town</h3>
-      <p>I’d start with a guest receipt and the host’s payout statement. Then I’d look at complaints by address, the town’s contract and the invoices it paid after listings disappeared.</p>
+      <p>I’d compare the guest’s receipt with the host’s payout and look up complaints about the property. Then I’d match each invoice to the town’s contract so I don’t count the same payment twice.</p>
     </div>
     <div id="parcelMethod">
       <h3>Who pays for the vehicle</h3>
-      <p>In a traditional fleet, the carrier supplies and maintains the van. A driver taking delivery shifts in a personal car generally pays for gas, insurance and repairs. I’d subtract those expenses before comparing take-home pay. <a href="https://www.uspsoig.gov/sites/default/files/reports/2026-10/risc-wp-27-002.pdf#page=11">The U.S. Postal Service inspector general describes that shift</a>.</p>
-      <h3>Which work gets repeated</h3>
-      <p>I’d count how often someone had to check in, load a vehicle and drive out to the same neighborhood. I’d also check the promised delivery times. Five drivers can work at once. The customer might get a package sooner even if the deliveries take more labor in total.</p>
-      <h3>What the public takes on</h3>
-      <p>I’d look at the curb outside the building. If the city added loading spaces, I’d check what it spent to install and maintain them. More miles alone don’t tell me the size of that bill.</p>
+      <p>The company supplies and maintains the van. When drivers use their own cars, they generally pay for gas, insurance and repairs. I’d check how much the company reimburses before comparing take-home pay.</p>
+      <p class="fine">The <a href="https://www.uspsoig.gov/sites/default/files/reports/2026-10/risc-wp-27-002.pdf#page=11">U.S. Postal Service inspector general’s report</a> describes the expenses drivers take on when they use their own cars.</p>
+      <h3>When the clock starts</h3>
+      <p>I’d ask both drivers whether they get paid while they wait to load up. Five drivers can finish a route sooner than one driver working alone. Add up their hours, though, and the same deliveries could take more work.</p>
+      <h3>Who maintains the loading zone</h3>
+      <p>If the city adds a loading zone, I’d check what it costs to maintain the signs and repaint the curb. I’d also want to know how much time the bus riders save.</p>
     </div>
   </section>
   <footer class="band two">
     <h2>More on Public Mechanics</h2>
     <div>
-      <p><a href="https://masthead.ronbronson.com/blog/the-carrying-costs-of-everyday-life/">The Carrying Costs of Everyday Life</a> is where I wrote about the original formula in January 2026.</p>
-      <p><a href="https://masthead.ronbronson.com/public-mechanics.html">Public Mechanics at Michigan</a> covers how public services get funded, organized and delivered.</p>
+      <p><a href="https://masthead.ronbronson.com/blog/the-carrying-costs-of-everyday-life/">“The Carrying Costs of Everyday Life”</a> was my January 2026 essay introducing the formula.</p>
+      <p><a href="https://masthead.ronbronson.com/public-mechanics.html">Public Mechanics at the University of Michigan</a> is my course on how agencies fund, organize and deliver public services.</p>
       <p><a href="/">Ron Bronson</a></p>
     </div>
   </footer>
