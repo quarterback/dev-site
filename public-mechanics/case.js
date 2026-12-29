@@ -1,24 +1,35 @@
 (() => {
   const byId = id => document.getElementById(id);
   const rentalExample = {
-      actors: ['Weekend stay', 'Host & platform', 'Neighbors', 'Town'],
-      pages: [
-        ['A guest rents a house for the weekend', 'Imagine a small town with one vacation rental platform. A few owners list spare rooms. Within a year, entire houses on the same block turn over every weekend.'],
-        ['The booking pays two parties', 'The host gets the rent. The platform keeps a service fee. I can trace both payments by comparing the guest’s receipt with the host’s payout statement.'],
-        ['The party next door lasts until 3 a.m.', 'The guests go home on Sunday. The neighbor who had to be at work at 6 a.m. loses a night’s sleep. Nobody asked her to agree to that part of the deal.'],
-        ['The listings disappear before the bills do', 'The town hires a company to check listings against its permits. The platform leaves two years later. The town still has three years left on the contract unless it negotiated a way out.']
-      ]
-    };
+    actors: ['Weekend stay', 'Host and platform', 'Neighbor', 'Town'],
+    pages: [
+      ['A guest rents a house for the weekend', 'In this town, people list their homes on one rental platform. The town signs a five-year contract with a company that checks whether each host has a permit.'],
+      ['Where the guest’s money goes', 'The host gets the rent, and the platform keeps a service fee. I’d compare the guest’s receipt with the host’s payout to see how much each kept.'],
+      ['The party next door lasts until 3 a.m.', 'The guest checks out Sunday morning. Next door, a neighbor heads to work on three hours of sleep. The guest’s receipt won’t tell me about those lost hours.'],
+      [] // The contract controls supply the remaining bill.
+    ]
+  };
   const parcelExample = {
-      actors: ['Packages', 'Carrier & driver', 'Street users', 'City'],
-      pages: [
-        ['One load of packages leaves the depot', 'A van leaves the depot with 250 packages. Now split that load among five people driving their own cars. The same 250 packages arrive. I want to know how much of the work we just repeated.'],
-        ['The driver brings a car to work', 'A carrier can pay someone for a shift and get the use of a vehicle in the bargain. To compare that payment with a fleet driver’s wage, I’d want to see both drivers’ expenses.'],
-        ['Other people share the road', 'Imagine the driver double-parks outside an apartment building. The people waiting behind the car had no part in the transaction. I’d measure their delay separately from the driver’s expenses.'],
-        ['The city still manages the curb', 'Suppose the city converts parking spaces to loading zones. Even if the carrier moves on, the city has to maintain the signs and markings or pay to change the street again.']
-      ]
-    };
-  const examples = [parcelExample,rentalExample];
+    actors: ['Delivery', 'Carrier and driver', 'Bus riders', 'City'],
+    pages: [
+      [], // The package count determines the number of trips.
+      ['Who supplies the vehicle?', 'The company pays to keep its van on the road. If I use my own car, I want to know how much of my pay I’ll spend on gas, insurance and repairs.'],
+      ['A delivery holds up a bus', 'Suppose the driver double-parks outside an apartment building. The passengers have nothing to do with the delivery, but they all have to wait. I’d count the minutes each passenger loses.'],
+      ['The city puts in a loading zone', 'The bus gets through faster. Even if the carrier stops delivering to that block, the city still has to maintain the signs and markings or pay to remove them.']
+    ]
+  };
+  const bankExample = { actors:['Checking', 'You and the bank', 'Unknown', 'Unknown'], pages:[] };
+  const examples = [parcelExample,rentalExample,bankExample];
+  const caseNames = ['parcels','rental','bank'];
+  const models = ['parcels','contract','bank'];
+  function saveCase() {
+    const url = new URL(location.href);
+    url.searchParams.set('case',caseNames[example]);
+    if (example === 2) url.searchParams.set('response',response.value);
+    else url.searchParams.delete('response');
+    if (['#parcels','#contract','#bank','#study','#record'].includes(url.hash)) url.hash=models[example];
+    history.replaceState(null,'',url);
+  }
   const cases = [...byId('cases').querySelectorAll('button')];
   const terms = [...document.querySelectorAll('.terms button')];
   const chart = byId('routes');
@@ -90,19 +101,19 @@
     byId('page').textContent = (page+1)+' / 4';
     byId('story').textContent = pages[page][0];
     byId('detail').textContent = pages[page][1];
-    const rental = example === 1;
-    byId('contract').hidden = byId('rentalMethod').hidden = !rental;
-    byId('parcels').hidden = byId('study').hidden = byId('parcelMethod').hidden = rental;
-    byId('modelLink').href = rental ? '#contract' : '#parcels';
+    byId('contract').hidden = byId('rentalMethod').hidden = example !== 1;
+    byId('parcels').hidden = byId('study').hidden = byId('parcelMethod').hidden = example !== 0;
+    byId('bank').hidden = byId('bankMethod').hidden = example !== 2;
+    byId('modelLink').href = '#'+models[example];
     highlight(animate);
   }
-  cases.forEach((btn,i) => btn.addEventListener('click', () => show(i, page)));
+  cases.forEach((btn,i) => btn.addEventListener('click', () => {show(i,page);saveCase()}));
   terms.forEach((btn,i) => btn.addEventListener('click', () => show(example,i)));
   byId('prev').addEventListener('click', () => show(example,page-1));
   byId('next').addEventListener('click', () => show(example,page+1));
   byId('cases').hidden = false;
   document.querySelector('.pager').hidden = false;
-  show(0,0,false);
+
   new ResizeObserver(draw).observe(chart);
 
   // Fictional contract. Keep all 60 months visible so canceling a payment
@@ -110,23 +121,27 @@
   const months = 60, rate = 1000;
   const exit = byId('exit'), cancel = byId('cancel'), grid = byId('months');
   const cash = n => '$' + n.toLocaleString('en-US');
+  const words = ['zero','one','two','three','four','five','six','seven','eight','nine'];
+  const quantity = (n, unit) => (words[n] ?? n)+' '+unit+(n===1?'':'s');
   function account() {
     const used = exit.valueAsNumber;
     const left = months - used;
     const owed = cancel.checked ? 0 : left;
-    const when = 'After '+used+' month'+(used===1?'':'s');
+    const when = quantity(used,'month');
     byId('when').textContent = when;
     exit.setAttribute('aria-valuetext',when);
     byId('bill').textContent = cash(owed*rate);
-    byId('math').textContent = left===0 ? 'The contract ended when the platform left.' :
-      cancel.checked ? left+' monthly payment'+(left===1?'':'s')+' canceled. The town avoids '+cash(left*rate)+'.' :
+    byId('math').textContent = left===0 ? 'The contract ends when the platform leaves.' :
+      cancel.checked ? 'The town cancels the contract and saves '+cash(left*rate)+'.' :
       owed+' month'+(owed===1?'':'s')+' left × '+cash(rate)+' per month';
     const state = i => i < used ? 'used' : cancel.checked ? 'void' : 'owed';
     const bill = cash(owed*rate);
     rentalExample.pages[3] = [
       owed ? 'The town still owes '+bill : 'The remaining bill is $0',
-      'The town signed a five-year deal to check listings against permits. The platform leaves after '+used+' month'+(used===1?'':'s')+'. '+
-      (left === 0 ? 'The contract ends at the same time.' : cancel.checked ? 'The town can cancel immediately and owes no further payments.' : 'The town still has '+left+' monthly payment'+(left===1?'':'s')+' of $1,000 left.')
+      'The platform leaves after '+when+'. '+
+      (left === 0 ? 'The town makes its last payment that month.' :
+        cancel.checked ? 'The town cancels the contract and saves '+cash(left*rate)+'.' :
+        'The town has to make '+quantity(left,'more payment')+' of $1,000 for a service it can no longer use.')
     ];
     if (example===1 && page===3) show(1,3,false);
     if (window.d3) {
@@ -180,21 +195,85 @@
       box.style.transform = 'translate('+x+'px,'+y+'px)';
       box.style.fill = color;
     });
-    byId('trips').textContent = loads+' depot '+(loads===1?'trip':'trips')+' for '+n+' packages';
-    byId('repeat').textContent = loads>1 ? 'Drivers cover the first stretch '+(loads-1)+' more '+(loads===2?'time':'times')+' than with one van.' : 'One vehicle can carry the whole load in one trip.';
-    byId('mileage').textContent = 'Estimated vehicle miles for '+n+' packages';
+    byId('trips').textContent = loads+' trip'+(loads===1?'':'s')+' for '+n+' packages';
+    byId('repeat').textContent = loads>1 ?
+      'That’s '+quantity(loads-1,'more trip')+' to the neighborhood than the van would make.' :
+      n===50 ? 'Either vehicle can carry all 50 packages.' : 'The van can carry the whole load in one trip.';
+    byId('mileage').textContent = 'Estimated mileage for '+n+' packages';
     for(const [type,rate] of [['van',.24],['car',1.51]]) {
       const miles = rate*n;
       byId(type+'Miles').textContent = format.format(miles)+' miles';
       byId(type+'Bar').style.width = 100*miles/(1.51*250)+'%';
     }
     parcelExample.pages[0] = ['Two ways to deliver '+n+' packages',
-      n===50 ? 'Either vehicle can carry this load. The number of pickups stays the same. Who supplies the vehicle and pays for its upkeep can still change.' :
-        'One driver can take the whole load in a van. Split it among '+['','one','two','three','four','five'][n/50]+' people using their own cars and each has to make the trip from the depot. I want to know who pays for the extra miles.'];
+      n===50 ? 'Either vehicle can carry all 50 packages in one trip. The company supplies the van. The driver supplies the car.' :
+        'One driver can take the whole load in a van. Split it among '+words[n/50]+' drivers using their own cars, and each has to cover the same stretch of road before the first stop.'];
     if (example===0 && page===0) show(0,0,false);
   }
   byId('fleet').hidden = document.querySelector('.dispatch').hidden = false;
   fleet.forEach((button,i)=>button.addEventListener('click',()=>{personal=Boolean(i);dispatch()}));
   volume.addEventListener('input',dispatch);
   dispatch();
+  // A monthly counterfactual. Keep the covered bank and account balances fixed.
+  const response = byId('response');
+  const choices = {
+    absorb:  {fee:0, hours:0},
+    partial: {fee:3, hours:0},
+    all:     {fee:1, hours:0},
+    minimum: {fee:5, hours:0},
+    hours:   {fee:0, hours:30}
+  };
+  const accounts = 1000, belowMinimum = 200, lost = 1000;
+  const cells = Array.from({length:accounts/10}, () => {
+    const cell = document.createElement('span');
+    byId('accounts').append(cell);
+    return cell;
+  });
+  const explanation = {
+    absorb:'The bank keeps checking free and gives tellers the same hours. Its monthly earnings fall by $1,000.',
+    partial:'The bank recovers 60% of the lost revenue. The 800 customers with at least $500 in checking still pay nothing.',
+    all:'Compared with the $5 fee, 800 customers pay $1 more apiece. The 200 customers with the lowest balances each save $4.',
+    minimum:'The bank collects as much as it would by charging everyone $1. The 200 customers with the lowest balances pay an extra $4 apiece, or $800 in all.',
+    hours:'The bank cuts 30 hours of evening work for tellers who earn $20 an hour. It saves as much as it would collect with the $3 fee.'
+  };
+  function bank() {
+    const key = response.value;
+    const {fee, hours} = choices[key];
+    const count = fee === 0 ? 0 : key === 'all' ? accounts : belowMinimum;
+    const fees = fee * count, savings = hours * 20;
+    const net = fees + savings - lost;
+    const change = net < 0 ? '−'+cash(-net) : cash(net);
+    cells.forEach((cell,i) => cell.classList.toggle('pays',i*10<count));
+    byId('charged').textContent = fee ? count.toLocaleString('en-US')+' accounts × '+cash(fee)+' each' : 'All 1,000 accounts stay free';
+    byId('fees').textContent = cash(fees);
+    byId('savings').textContent = cash(savings);
+    byId('earnings').textContent = change;
+    byId('compare').textContent = explanation[key];
+    const capture = (fee ? (count === accounts ? 'All 1,000 customers pay ' : 'The 200 customers with less than $500 in checking pay ')+cash(fee)+' each. ' : 'Nobody pays a checking fee. ')+
+      (hours ? 'Tellers lose '+cash(savings)+' in wages. ' : '')+
+      (net ? 'The bank earns '+cash(-net)+' less than before the cap.' : 'The bank earns as much as before the cap.');
+    const outside = hours ?
+      'Suppose 12 customers now need a ride to the bank during the day. If friends drive them and each trip takes 30 minutes, the friends give up six hours this month.' :
+      'Unknown. I can tell what the bank charges its customers. I’d have to look beyond their statements to find out whether anyone else bears a cost.';
+    const obligation = hours ?
+      'Unknown. I’d need to know whether the town agreed to provide rides and how long that agreement lasts.' :
+      'Unknown. I’d need to find a law or an agreement that leaves a public agency with work to do or bills to pay after the account closes.';
+    bankExample.actors[1] = hours ? 'Bank and tellers' : 'You and the bank';
+    bankExample.actors[2] = hours ? 'Friends' : 'Unknown';
+    for (const [id,value] of Object.entries({capture,outside,obligation})) byId(id).textContent=value;
+    bankExample.pages = [
+      [response.selectedOptions[0].textContent,'The cap costs the bank $1,000 a month in debit card revenue. '+explanation[key]],
+      [fee ? cash(fees)+' in new checking fees' : 'Checking stays free', capture],
+      [hours ? 'Friends give customers a ride' : 'Who else bears a cost?',outside],
+      ['Does the public still owe anything?',obligation]
+    ];
+    if (example===2) show(2,page,false);
+  }
+  const params = new URLSearchParams(location.search);
+  if (Object.hasOwn(choices,params.get('response'))) response.value = params.get('response');
+  bank();
+  response.addEventListener('change',()=>{bank();saveCase()});
+  const requested = caseNames.indexOf(params.get('case'));
+  const initial = requested >= 0 ? requested : location.hash === '#bank' ? 2 : location.hash === '#contract' ? 1 : 0;
+  show(initial,0,false);
 })();
