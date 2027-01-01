@@ -9,3 +9,7 @@
 ## Checks
 
 - The structured data parses as JSON.
+
+## Follow-up: Zeroback out of the home page rule
+
+- `EDITORIAL.md` describes the introduction as his professional identity and Vloora. Zeroback no longer appears in the introduction on any of the three sites.

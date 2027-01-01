@@ -81,7 +81,7 @@ Conventions taken from Ron's existing corpus, not imposed on it.
 
 **Decisions an agent may not revise on its own:**
 
-- Positioning. Masthead is the personal introduction; .design is the professional practice and record; .dev is the independent research and writing platform. The 29 November 2026 direction supersedes the earlier shipped-software campaign. On 1 December 2026 Ron set the home page order: introduction (his professional identity and Zeroback), open source and developer tools, research and practice, writing and talks, with GitHub and npm beside the main contact links. Each tool entry carries its install command, published version and what it needs to run, checked against the npm registry; update them when a package is released.
+- Positioning. Masthead is the personal introduction; .design is the professional practice and record; .dev is the independent research and writing platform. The 29 November 2026 direction supersedes the earlier shipped-software campaign. On 1 December 2026 Ron set the home page order: introduction (his professional identity and Vloora; Zeroback came out of the introduction on 31 December 2026), open source and developer tools, research and practice, writing and talks, with GitHub and npm beside the main contact links. Each tool entry carries its install command, published version and what it needs to run, checked against the npm registry; update them when a package is released.
 - Any claim of authority held: headcount set, hiring approved, who he advised, what he was accountable for.
 - Any project's status. "Live" is a claim about the world, not a style choice.
 - Any number. A figure may be carried from existing copy or from the career register. It may not be rounded, upgraded, or invented.
