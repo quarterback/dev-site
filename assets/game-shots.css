@@ -1,0 +1,29 @@
+.game-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 22px 0 0;
+  font: 600 16px/1.35 var(--mono);
+}
+.game-downloads b { margin-right: 6px; }
+.game-downloads a {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  min-height: 44px;
+  color: #0b0b14;
+  background: #fff;
+  text-decoration: none;
+}
+.game-downloads .game-source { background: transparent; color: inherit; text-decoration: underline; }
+body.pg-blue .game-downloads a:hover { background: #d7ff3d; color: #0b0b14; }
+.project > .game-shot { aspect-ratio: auto; overflow: visible; }
+.project__body .game-shot { margin: 38px 0; }
+.game-shot > a { display: block; cursor: zoom-in; }
+.game-shot img { width: 100%; height: auto; }
+@media (max-width: 600px) {
+  .game-downloads b { width: 100%; }
+  .game-downloads a { padding: 8px 10px; }
+  .game-downloads { font-size: 14px; gap: 8px; }
+}
