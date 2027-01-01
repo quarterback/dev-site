@@ -35,3 +35,16 @@ body.arcade {
 
 
 .arcade .foot { border-top-color: var(--hair); }
+
+.cab__screen > a { display: block; height: 100%; }
+.cab__screen > a:focus-visible { outline-offset: -4px; }
+.cab__downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  width: 100%;
+  font: 400 15px/1.4 var(--mono);
+}
+.cab__downloads b { width: 100%; }
+.cab__downloads a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); }
+.cab__downloads a:hover { color: var(--ink); }

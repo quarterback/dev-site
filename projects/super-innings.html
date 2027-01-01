@@ -26,6 +26,7 @@
 <link rel="site.standard.document" href="at://did:plc:odgxwakrg5r2zjetnrkxuh5c/site.standard.document/3mpfibvp4zt27" />
 <!-- /standard.site -->
 <link rel="stylesheet" href="../assets/slabs.css" />
+<link rel="stylesheet" href="../assets/game-shots.css" />
 <script src="../assets/contact.js" defer></script>
 </head>
 <body class="pg-blue">
@@ -45,31 +46,28 @@
       <span class="sep">·</span>
       <span>2026</span>
       <span class="sep">·</span>
-      <a class="live-link" href="https://superinnin.gs" target="_blank" rel="noopener">superinnin.gs</a>
+      <a class="live-link" href="https://github.com/quarterback/hybrid-baseball">Source code</a>
     </div>
 
-    <figure class="figure">
-      <svg class="ph" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <pattern id="ph-a" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
-            <rect width="16" height="16" fill="#a8dadc"/>
-            <line x1="0" y1="0" x2="0" y2="16" stroke="#457b9d" stroke-width="6"/>
-          </pattern>
-        </defs>
-        <rect width="1400" height="800" fill="url(#ph-a)"/>
-      </svg>
-      <img src="../assets/superinnings/home.webp" alt="Screenshot of the SuperInnings league news front" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;" />
+    <div class="game-downloads" id="downloads">
+      <b>Download</b>
+      <a href="https://github.com/quarterback/hybrid-baseball/releases/download/desktop-latest/Superinnings-mac-apple-silicon.zip" aria-label="Download SuperInnings for Mac (Apple silicon)">Mac (Apple silicon)</a>
+      <a href="https://github.com/quarterback/hybrid-baseball/releases/download/desktop-latest/Superinnings-windows.zip" aria-label="Download SuperInnings for Windows">Windows</a>
+    </div>
+
+    <figure class="figure game-shot">
+      <a href="../assets/superinnings/box-score.webp" title="Open full-size screenshot"><img src="../assets/superinnings/box-score.webp" alt="SuperInnings box score with scoring grouped by outs and both teams’ batting and pitching records" width="1944" height="1215" fetchpriority="high" /></a>
     </figure>
 
     <div class="project__body">
 
-      <p>Cricket figured something out with T20: keep the sport, compress the structure, and a new strategic shape falls out of it. I&rsquo;d been carrying around the baseball version of that thought for years: what happens if you keep all 27 outs but play them as a single arc? Each side bats once, straight through, until they record 27 outs. The starter takes the mound at out 0 and pitches as long as he can hold the line. The top of the order comes up six or seven times.</p>
+      <p>Cricket figured something out with T20: keep the sport, compress the structure, and a new strategic shape falls out of it. I&rsquo;d been carrying around the baseball version of that thought for years: <a href="https://blog.ronbronson.dev/3mkymyk3fwc2r">what happens if you keep all 27 outs but play them as a single arc?</a> Each side bats once, straight through, until they record 27 outs. The starter takes the mound at out 0 and pitches as long as he can hold the line. The top of the order comes up six or seven times.</p>
 
       <p>I&rsquo;d built a fake computer sport before (<a href="https://github.com/quarterback/viperball" target="_blank" rel="noopener">Viperball</a>), so I knew the order: write the rules down, build the engine, and let the results tell you whether the sport works. After months of iteration, it does. Pitcher fatigue accumulates across one continuous voyage, so a manager&rsquo;s decisions matter. Lineup construction becomes a question of who gets the most plate appearances across the arc. And the players modern baseball has marginalized (the contact specialist, the workhorse, the junkballer, the knuckleballer) have jobs here. Every pitcher in this sport throws sidearm or submarine. That&rsquo;s just the sport&rsquo;s history.</p>
 
       <h2>The sport</h2>
 
-      <p>A few rules do most of the work. Lineups run 12 deep, and every roster carries three <b>jokers</b>, tactical hitters a manager can drop into any spot in the order, once per trip through the lineup. Batters who make contact can choose to <b>stay</b> at the plate, trading a strike to advance their runners. The mechanic is borrowed from pes&auml;pallo, and skilled hitters lean on it all game. A home run triggers the <b>Walk-Back</b>: the hitter returns to third as a live bonus runner who stays in play until he&rsquo;s driven in or put out. A manager can also end his half early and bank the unused outs, a risk/reward call named <b>Declared Seconds</b> that buys a second trip through the lineup later in the game.</p>
+      <p>A few rules do most of the work. The batting order has nine players. The manager also picks three <a href="https://blog.ronbronson.dev/3movp5ffvwk2e">Jokers</a>, tactical hitters who can bat anywhere in the order after the first trip through it. Batters who make contact can choose to <b>stay</b> at the plate, trading a strike to advance their runners. The mechanic is borrowed from pes&auml;pallo, and skilled hitters lean on it all game. A home run triggers the <b>Walk-Back</b>: the hitter returns to third as a live bonus runner who stays in play until he&rsquo;s driven in or put out. A manager can also end his half early and bank the unused outs, a risk/reward call named <b>Declared Seconds</b> that buys a second trip through the lineup later in the game.</p>
 
       <p>Pitching staffs are organized as a <b>nautical crew</b>, because the game is one continuous voyage: the Helms steers it out, the watch changes relieve him, the Bosun carries bulk, the Anchor holds late, the Pilot lands the final outs. Roles are derived from skill and relative to the staff: the same arm is a Helms on a thin team and a Skidder on a deep one. The pitch catalog runs 17 deep, and the sport&rsquo;s structure brings back pitches baseball left behind: the knuckleball, the eephus, the spitter, the screwball.</p>
 
@@ -85,7 +83,14 @@
 
       <h2>How it works</h2>
 
-      <p>Every game is seed-deterministic: same seed, same roster state, same result. A stat-invariant suite runs nine assertions before any release. Roughly 85 after-action reports in the repo document the decisions, failed attempts, and checks behind the systems.</p>
+      <p>Every game is seed-deterministic: same seed, same roster state, same result. The engine checks that individual statistics add up to the team totals. <a href="https://github.com/quarterback/hybrid-baseball/blob/main/docs/aar-front-office-roles.md">After-action reports</a> in the repo document the decisions, failed attempts, and checks behind the systems.</p>
+
+      <p>I wanted the same player to be able to do different jobs over a career. The old code treated a temporary assignment as a permanent attribute. The <a href="https://github.com/quarterback/hybrid-baseball/blob/main/o27v2/positions.py">lineup code</a> now scores each player for each job and solves the assignments together. It favors incumbents during the season and drops that preference in the offseason. I can let a player change jobs without rewriting his history.</p>
+
+      <figure class="game-shot">
+        <a href="../assets/superinnings/scouting.webp" title="Open full-size screenshot"><img src="../assets/superinnings/scouting.webp" alt="Alex Hoekstra’s scouting report showing left field as his position and Joker as his projected role" width="1944" height="1215" loading="lazy" /></a>
+        <figcaption>The <a href="https://github.com/quarterback/hybrid-baseball/blob/main/o27v2/ratings.py">scouting model</a> estimates a player&rsquo;s value from his skills. It grades him against the players in that saved league. His box scores don&rsquo;t set his rating.</figcaption>
+      </figure>
 
       <p>When the live stats pages took 25 to 52 seconds to load, the first fix added database indexes. Profiling showed that database queries were fast. The slow pages were recalculating whole leaderboards on every request. The eventual fix cached the rendered HTML until the data changed. The <a href="https://github.com/quarterback/hybrid-baseball/blob/main/docs/aar-perf-html-result-cache.md">performance report</a> keeps the wrong turn alongside the measurements that changed the approach.</p>
 
@@ -105,7 +110,7 @@
         <li><b>Read the methodology</b>: the full stats reference, the design AARs, and the month-long project trajectory.</li>
       </ul>
 
-      <p><a class="live-link" href="https://superinnin.gs" target="_blank" rel="noopener">Play it at superinnin.gs</a></p>
+      <p><a class="live-link" href="#downloads">Download SuperInnings</a></p>
 
     </div>
 
